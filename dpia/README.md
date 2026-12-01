@@ -1,4 +1,6 @@
-# DPIA record prototype
+# DPIA record prototype (parked)
+
+**Parked 2026-12-01**, git tag `record-prototype`. Not maintained. The current plan is an intake check, see `DPIA-tool-plan.md`.
 
 Keeps a DPIA as linked items in EDPB structure, checks it and fills the official
 EDPB Word template. No AI is called by this code. The example product is fictional.
