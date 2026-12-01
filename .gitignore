@@ -1,0 +1,5 @@
+# Track only our own work. Third-party templates and filled documents stay out
+# of history unless added here on purpose.
+/*
+!/.gitignore
+!/DPIA-tool-plan.md
