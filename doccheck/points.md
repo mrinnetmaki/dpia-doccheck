@@ -196,7 +196,7 @@ A point is documented when all its needs are stated.
   - How is consent collected?
   - How can it be withdrawn?
 - **Processor agreements** (only when processors are used)
-  - Is it said that there is a data processing agreement with each processor and sub-processor?
+  - Is it stated for each processor and sub-processor whether there is a data processing agreement?
 - **Transfer safeguards** (only when data is transferred outside the EEA)
   - What is the transfer basis for each transfer?
   - Which additional safeguards are used?

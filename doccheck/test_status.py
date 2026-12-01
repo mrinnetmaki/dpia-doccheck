@@ -25,6 +25,8 @@ CASES = [  # point, answers, condition, other version, expected, why
  ("contract-end", [E, S], None, False, "partial", "time stated, way elsewhere"),
  ("sec-continuity", [S, S], None, True, "partial", "only for another version"),
  ("retention-other", [N, S], None, False, "partial", "backups but not logs"),
+ ("processor-contracts", ["partly"], "met", False, "partial", "agreement with some"),
+ ("joint", ["partly", N], "not stated", False, "partial", "partly stated"),
 ]
 BAD = [("controller", [S], None), ("controller", [S, "maybe"], None), ("controller", [S, D], None), ("joint", [S, S], None), ("controller", [S, S], "met"), ("processors", [N, D, D], None)]
 fail = 0

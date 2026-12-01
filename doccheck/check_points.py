@@ -41,6 +41,7 @@ if [order.get(p["section"], 999) for p in points] != sorted(order.get(p["section
 needs = sum(len(p["needs"]) for p in points)
 print(len(points), "points,", needs, "needs,", len(leaf), "EDPB sections,", sum(p["section"] == "X" for p in points), "additions"); print("\n".join(err) or "OK")
 if not err:
+    (D / "sections.json").write_text(__import__("json").dumps(heads, ensure_ascii=False, indent=1), encoding="utf-8")
     out = ["# Points for review", "", f"Generated from `points.yaml` version {data['version']}. {len(points)} points, {needs} needs. Draft, not reviewed by a DPIA expert.", "", "A point is documented when all its needs are stated."]
     for sec in leaf + ["X"]:
         out += ["", f"## {sec} {heads.get(sec, 'Additions beyond EDPB') if sec != 'X' else 'Additions beyond EDPB'}", ""]

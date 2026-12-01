@@ -1,7 +1,7 @@
 """Status of a point from the answers to its needs. Code decides, so that the same answers always give the same status."""
-ANSWERS = ("stated", "not stated", "conflicting", "elsewhere", "does not arise")
+ANSWERS = ("stated", "partly", "not stated", "conflicting", "elsewhere", "does not arise")
 STATUS = ("documented", "partial", "contradictory", "described elsewhere", "not found", "not applicable", "not raised")
-said = ("stated", "conflicting", "elsewhere")
+said = ("stated", "partly", "conflicting", "elsewhere")
 
 def status(point, answers, condition=None, other_version=False):
     """answers: one per need. condition: met | not met | not stated, only for points with `when`.
@@ -17,6 +17,6 @@ def status(point, answers, condition=None, other_version=False):
     live = [a for a in answers if a != "does not arise"]
     if "conflicting" in live: return "contradictory"
     if all(a == "stated" for a in live): return "partial" if other_version else "documented"
-    if "stated" in live: return "partial"
+    if "stated" in live or "partly" in live: return "partial"
     if "elsewhere" in live: return "described elsewhere"
     return "not found"

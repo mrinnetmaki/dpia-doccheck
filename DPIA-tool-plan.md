@@ -1,6 +1,6 @@
 # DPIA document check: plan for discussion
 
-Status: draft 13, 2026-12-01. **Step 1 done** (`doccheck/`, awaiting review); the rest is not implemented. Earlier prototype parked under the git tag `record-prototype`.
+Status: draft 14, 2026-12-01. **Steps 1–2 built** (`doccheck/README.md`); the point list awaits review, and stability is not tested. Earlier prototype parked under the git tag `record-prototype`.
 
 Labels: **[checked]** = tested or read in the files. Effort figures are guesses and exclude expert review.
 
@@ -37,7 +37,7 @@ documents → read → AI goes through each point → code checks → report
 
 **Points:** 79 in `doccheck/points.yaml` (readable: `doccheck/points.md`), covering all 33 lowest-level EDPB sections plus five marked additions [checked by code]. The old list of 55 missed 2.3.d and 3.1, seven of the eight principles, and most of section 4.
 
-Each point has one to five **needs**: yes/no questions about what the documents say, such as "How long are backups kept?". AI answers each need (stated, not stated, conflicting, elsewhere, does not arise) with a quote, and **code derives the status**. Wording is checked so that it names no party and asks for no judgement.
+Each point has one to five **needs**: yes/no questions about what the documents say, such as "How long are backups kept?". AI answers each need (stated, partly, not stated, conflicting, elsewhere, does not arise) with a quote, and **code derives the status**. Wording is checked so that it names no party and asks for no judgement.
 
 | Status | Meaning |
 |---|---|
@@ -58,8 +58,8 @@ A bare "N/A", template text and doubtful ticks are not answers.
 1. **Coverage:** counts by status, in total and by EDPB section. **No single score:** a set that mentions everything and settles little would look good or hopeless depending on the formula.
 2. **Attention:** contradictions, unclear version, transfers without a basis, anything not read, text aimed at AI.
 3. **Point by point:** status, what is said, quotes.
-4. **Open questions:** one plain list, in EDPB order, not divided by person or role.
-5. **Leftovers**, and how much of the content found a place in EDPB. A low share is not bad in itself.
+4. **Open questions:** one plain list, in EDPB order, not divided by person or role. Written by code from the needs that are not met, one entry per point; whether an answer holds for another version is asked once.
+5. **Leftovers:** every passage that no point uses, found by code, and how much of the content found a place in EDPB. A low share is not bad in itself.
 
 One self-contained HTML file. A verdict ("enough to start") is left out for now: it needs agreed rules and stable results. Add it only if readers miss it.
 
@@ -87,17 +87,20 @@ If results vary more than the limit, show findings without counts.
 - So this tool must be better in **consistency, checkable evidence and comparable reports**. If the tests do not show it, use a good prompt instead.
 - The test pack is easy, short and written by the same AI. Its answers are in this repository. The old answer key uses owner labels and must be redone for the new list.
 
+- First report on Haavakaari [checked]: 78 points counted, 6 documented, 38 partial, 9 contradictory, 1 described elsewhere, 24 not found. It shows that the pipeline works, **not** that the answers are right: the AI that ran it wrote the documents.
+- "Partial" is large because every need must be stated and because much is described only for version 3.6. If real sets look the same, "partial" needs to be divided, for example by showing other-version points separately.
+
 ## 7. Work plan
 
 | Step | Content | Done when | Effort |
 |---|---|---|---|
 | 1 | Point list without owners | **Built.** Rules tested for both role cases; wording not yet tried on documents or reviewed | done |
-| 2 | Skill, checks, report | Haavakaari gives a report with all quotes verified | 1–1.5 d |
+| 2 | Skill, checks, report | **Built.** One run on Haavakaari by the author AI, who knew the answers: all quotes verified | done |
 | 3 | Reading gaps; THL codes | Test files show nothing is skipped silently | 0.5–1 d |
 | 4 | Tests in section 5 | Limits met, or counts dropped | 0.5–1 d |
 | 5 | Try with a person on real or rewritten documents | They would use it again | their time |
 
-Steps 2–4: roughly 2–3.5 days. **Stop** after step 4 if results are unstable, or after step 5 if the report changes nothing.
+Steps 3–4: roughly 1–2 days. **Stop** after step 4 if results are unstable, or after step 5 if the report changes nothing.
 
 **Reused:** text reading, quote, cell and picture evidence, passage accounting, one HTML page. **Parked:** linked record, Word export, audiences, shared content, AI permission control, roles and owners. The parked files stay in `dpia/`, unmaintained.
 

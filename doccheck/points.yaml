@@ -1,8 +1,9 @@
 # The yardstick: what a document set can say on each EDPB DPIA point.
 # Based on the EDPB template v1.0 (consultation version). DRAFT, not reviewed by a DPIA expert.
 #
-# needs: yes/no questions about what the documents SAY. Each is answered: stated | not stated | conflicting | elsewhere.
+# needs: yes/no questions about what the documents SAY. Each is answered: stated | partly | not stated | conflicting | elsewhere.
 #   "stated" also when the documents say that there is none (e.g. "no transfers outside the EEA").
+#   "partly" when only some of what is asked is stated (e.g. for one processor of three).
 #   A need that starts with "If" is answered "does not arise" when the documents say that the condition is not met.
 #   A bare "N/A", template text or a ticked box with a doubt is not a statement.
 # when: condition of the point: met | not met | not stated. Not met (with a quote) = not applicable.
@@ -63,7 +64,7 @@ points:
 - {id: right-restriction, section: "2.3.b", name: Right to restriction, needs: ["How is processing restricted?"]}
 - {id: automated, section: "2.3.b", name: Automated decisions, needs: ["Are decisions made solely by automated means, or is it said that they are not?", "If they are: which safeguards are there?"]}
 - {id: consent, section: "2.3.c", name: Consent, when: "consent is used as a legal basis", needs: ["How is consent collected?", "How can it be withdrawn?"]}
-- {id: processor-contracts, section: "2.3.c", name: Processor agreements, when: "processors are used", needs: ["Is it said that there is a data processing agreement with each processor and sub-processor?"]}
+- {id: processor-contracts, section: "2.3.c", name: Processor agreements, when: "processors are used", needs: ["Is it stated for each processor and sub-processor whether there is a data processing agreement?"]}
 - {id: transfer-safeguards, section: "2.3.c", name: Transfer safeguards, when: "data is transferred outside the EEA", needs: ["What is the transfer basis for each transfer?", "Which additional safeguards are used?"]}
 - {id: by-design, section: "2.3.d", name: Data protection by design and by default, needs: ["Which design choices protect data?", "What are the default settings?"]}
 - {id: sec-authentication, section: "2.3.e", name: Authentication, needs: ["How do users sign in?"]}
