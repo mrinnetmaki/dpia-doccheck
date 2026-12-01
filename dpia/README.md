@@ -12,14 +12,18 @@ EDPB Word template. No AI is called by this code. The example product is fiction
 | `schema.py` | Kinds, fields and **who owns them**. A record cannot change ownership |
 | `check.py` | ERROR = record is wrong, export refused. OPEN = work remains, draft only |
 | `export_word.py` | EDPB Word file for an audience: public, internal or restricted |
+| `export_page.py`, `page.css`, `page.js` | One self-contained, read-only HTML page for one or more products |
+| `actors.py`, `labels.py` | Who should act on an open point; readable names |
 | `tests/` | Changes that must make the checks fail; checks of the Word output |
 
 ```
 uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python check.py records/haavakaari --brief
 .venv/bin/python export_word.py records/haavakaari out/haavakaari.docx --audience internal
+.venv/bin/python export_page.py out/haavakaari.html records/haavakaari --audience internal
 .venv/bin/python tests/test_check.py
 .venv/bin/python tests/test_export.py
+.venv/bin/python tests/test_page.py
 ```
 
 The EDPB template must lie in the parent folder (not in git; address in the plan).
@@ -43,5 +47,8 @@ The EDPB template must lie in the parent folder (not in git; address in the plan
 - Permissions stop the scripts, not an AI that can open files itself.
 - One processing per record. Item types and link rules are a first version.
 - Confidentiality hides items marked so. Free text in a shown item is not scanned.
+- The page is a file: anyone who has it can read everything in it. Choose the audience before sharing.
+- The public page and document still show the product's name, version and draft status.
+- Who should act is a rule of thumb in `actors.py`, not a decision.
 - Tables of contents are not refreshed: in Word, right-click, Update Field.
 - Not opened in Microsoft Word by the author; checked by code and macOS preview.

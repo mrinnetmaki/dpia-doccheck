@@ -1,6 +1,6 @@
 # DPIA records: plan for discussion
 
-Status: draft 9, 2026-12-01. First slice of the record, checks and EDPB Word output built (`dpia/README.md`) with a fictional product. Phase 0 dry-run once (not a result). Section structure now checked against the official EDPB file. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
+Status: draft 10, 2026-12-01. First slice of the record, checks, EDPB Word output and web page built (`dpia/README.md`) with a fictional product. Phase 0 dry-run once (not a result). Section structure now checked against the official EDPB file. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
 
 Labels: **[checked]** = tested or read in the files of `06_työtiedostot`. **[source]** = from a cited page. **[judgement]** = opinion. Effort figures are guesses and exclude expert review.
 
@@ -208,6 +208,8 @@ Phases 0–5: roughly 15–23 days. Useful from phase 2.
 
 - The linked structure fits the template. Items the template does not hold (data subject categories, extensions) go to annexes.
 - Open points are many and repetitive (55 are "not reviewed"). A person needs them **grouped by who should act**, not as a list.
+- The web page groups open points by supplier, process owner, DPO, IT and reviewer, one row per item. The process owner's list is still the longest (59 items); most are decisions only they can make.
+- Links show what prose hides, e.g. a processor with production access that is linked to no data.
 - Writing the record by hand or by AI in YAML works; **editing by non-technical people is still untested** and remains the main risk.
 - Position-based accounting caught risk scores that a simpler text search missed. Headers, footers and comments of sources are still not read.
 - The official file carries the EDPB logo, "Adopted" and a signature. A filled copy must not, and the export removes them.
