@@ -76,6 +76,9 @@ def anonymise(path):
     if "docProps/core.xml" in parts:
         parts["docProps/core.xml"] = re.sub(rb"(<(dc:creator|cp:lastModifiedBy)>)[^<]*(</)", rb"\1Fictional example\3", parts["docProps/core.xml"])
     if "docProps/app.xml" in parts: parts["docProps/app.xml"] = re.sub(rb"(<(Company|Manager)>)[^<]*(</)", rb"\1\3", parts["docProps/app.xml"])
+    for n in parts:
+        if re.fullmatch(r"xl/comments\d*\.xml", n): parts[n] = re.sub(rb"<author>[^<]*</author>", b"<author>Form</author>", parts[n])
+        if n == "xl/workbook.xml": parts[n] = re.sub(rb"<(?:\w+:)?absPath [^>]*/>", b"", parts[n])
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as o:
         for n, b in parts.items(): o.writestr(n, b)
 
