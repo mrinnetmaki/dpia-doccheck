@@ -1,6 +1,6 @@
 # DPIA records: plan for discussion
 
-Status: draft 8, 2026-12-01. Phase 0 material built and dry-run once (not a result); THL formats added. Section structure now checked against the official EDPB file. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
+Status: draft 9, 2026-12-01. First slice of the record, checks and EDPB Word output built (`dpia/README.md`) with a fictional product. Phase 0 dry-run once (not a result). Section structure now checked against the official EDPB file. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
 
 Labels: **[checked]** = tested or read in the files of `06_työtiedostot`. **[source]** = from a cited page. **[judgement]** = opinion. Effort figures are guesses and exclude expert review.
 
@@ -203,6 +203,14 @@ One record, several generated versions:
 Phases 0–5: roughly 15–23 days. Useful from phase 2.
 
 **Dry run (not a result):** both AI arms passed all 17 traps, so the first pack is too easy to separate them. This weakly supports the light option for *finding* problems. It says nothing about keeping, comparing or exporting records. A harder pack, with THL forms, is needed before deciding.
+
+**First slice (phase 1 and part of 2), done early to test the record idea:** 101 items, 195 source passages all accounted for, no errors, 194 open points. Word output fills all 35 tables, and the template's text is kept apart from the adoption details. Findings:
+
+- The linked structure fits the template. Items the template does not hold (data subject categories, extensions) go to annexes.
+- Open points are many and repetitive (55 are "not reviewed"). A person needs them **grouped by who should act**, not as a list.
+- Writing the record by hand or by AI in YAML works; **editing by non-technical people is still untested** and remains the main risk.
+- Position-based accounting caught risk scores that a simpler text search missed. Headers, footers and comments of sources are still not read.
+- The official file carries the EDPB logo, "Adopted" and a signature. A filled copy must not, and the export removes them.
 
 **Stop or change course**
 

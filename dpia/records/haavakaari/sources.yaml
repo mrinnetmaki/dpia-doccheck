@@ -1,0 +1,11 @@
+# Fictional. `version` = product version described; null = not tied to a version.
+# Permission decisions are examples made for a fictional case.
+sources:
+  D0: {path: ../../../phase0/pack/00_controller_brief.md, sha256: bdf3aba52b3180a412de7f6d2278607c6df1dc2b551c22e6564bb6ec9b29da1f, from: controller, title: "Controller's brief", version: "4.0", ai_permission: allowed, decided_by: "example, fictional", clause: "own document"}
+  D1: {path: ../../../phase0/pack/01_digihta_answers.docx, sha256: 5e81a648bcf31e81ca517f363f48bb57582e9b3c14252ad6c39d73aa31f0bd2f, from: supplier, title: "Preliminary questionnaire", date: 2026-09-15, version: "4.0", ai_permission: allowed, decided_by: "example, fictional", clause: "no restriction found"}
+  D2: {path: ../../../phase0/pack/02_supplier_dpia.docx, sha256: b94301e58544e48bc54bfc2e95c864d5b463dc677096d2dc3024c23d251c95d7, from: supplier, title: "Supplier's DPIA", date: 2026-04-02, version: "3.6", ai_permission: allowed, decided_by: "example, fictional", clause: "no restriction found"}
+  D3: {path: ../../../phase0/pack/03_security_whitepaper.pdf, sha256: 4452717548244dfe7c5e040c826491a46363617534f65eeee497f596015bafde, from: supplier, title: "Security whitepaper", date: 2025-11, version: "3.6", ai_permission: allowed, decided_by: "example, fictional", clause: "no restriction found"}
+  D4: {path: ../../../phase0/pack/04_alihankkijat.xlsx, sha256: f9b4dc779377a045ee9f64417f05013cf3c4ba7d4b40ba1bd7400c155c6a4a23, from: supplier, title: "List of subprocessors", date: 2026-08-01, version: null, ai_permission: allowed, decided_by: "example, fictional", clause: "no restriction found"}
+  D5: {path: ../../../phase0/pack/05_esittely.pptx, sha256: 48014ea9ced6c8a4ce9ba51f58062686873119de7a145ef1fa7a7dfa495f1232, from: supplier, title: "Presentation", date: 2026-10, version: "4.0", ai_permission: allowed, decided_by: "example, fictional", clause: "no restriction found"}
+  # No path on purpose: kept where AI and these scripts cannot reach it.
+  P1: {path: null, from: supplier, title: "Penetration test summary", version: "4.0", ai_permission: prohibited, decided_by: "example, fictional", clause: "document's own terms"}

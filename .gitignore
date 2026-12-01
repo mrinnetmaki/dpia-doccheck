@@ -4,6 +4,9 @@
 !/.gitignore
 !/DPIA-tool-plan.md
 !/phase0/
+!/dpia/
+/dpia/out/
+/dpia/.venv/
 __pycache__/
 .DS_Store
 ~$*

@@ -1,0 +1,5 @@
+# Fictional shared content. A product must confirm that a given version applies.
+items:
+- {id: ORG-identify, version: 1, slots: [right.access], text: "Data subjects who request their data are identified with strong identification or in person."}
+- {id: ORG-breach, version: 2, slots: [principle.accountability], text: "Suspected personal data breaches are reported to the security desk, which assesses them and notifies the authority."}
+- {id: ORG-training, version: 1, slots: [principle.integrity], text: "Our own staff complete data protection training before access is granted."}
