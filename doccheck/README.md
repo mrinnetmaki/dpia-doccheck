@@ -13,6 +13,28 @@ python verify.py <work>
 python report.py <work> report.html
 ```
 
+## App
+
+Double-click `Document Check.command` (macOS). It opens in the browser, runs only on
+this computer, and stops when its Terminal window is closed. On other systems:
+`python app/server.py`.
+
+| Who answers | Needs |
+|---|---|
+| Claude, signed in on this computer | The `claude` command, signed in: `claude auth login` |
+| Anthropic API | `ANTHROPIC_API_KEY` set before starting, and `requirements-api.txt` installed in `.venv` |
+| Another AI service | Nothing: copy the prompt, paste the answer. Pictures are not included |
+
+The documents go to the chosen AI service after you confirm it; nothing else leaves
+the computer. Documents, answers and reports are kept, unencrypted, in `data/` (not in git) until you
+delete the check. The AI is asked in four parts; after a stop or failure it continues
+where it was, if nothing has changed. Change the model with `DOCCHECK_MODEL`. The API
+route lets the service use a fallback model if the first one declines; the report
+names the model that answered.
+
+It is for one person on one computer. Anyone who can use your account on the computer
+can read `data/`. It is not a service for several users: it has no accounts and no encryption.
+
 ## Demonstration
 
 ```
@@ -38,7 +60,8 @@ cannot be told from real answers.
 ticks, examples, pictures or intranet link. **What is an example is our reading.**
 
 Tests: `check_points.py` (needs the EDPB template in the parent folder),
-`test_status.py`, `test_verify.py`, `test_forms.py`. Python packages: `requirements.txt`.
+`test_status.py`, `test_verify.py`, `test_forms.py`, `test_app.py`, and `test_api.py`
+(needs the package anthropic). Python packages: `requirements.txt`.
 `out/` is not tracked. Only documents that may be processed with AI belong here.
 
 Known limits

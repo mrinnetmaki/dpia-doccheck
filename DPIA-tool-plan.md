@@ -1,6 +1,6 @@
 # DPIA document check: plan for discussion
 
-Status: draft 16, 2026-12-01. **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
+Status: draft 17, 2026-12-01. **Local app built** (`doccheck/Document Check.command`). **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
 
 Labels: **[checked]** = tested or read in the files. Effort figures are guesses and exclude expert review.
 
@@ -101,6 +101,7 @@ If results vary more than the limit, show findings without counts.
 | 2 | Skill, checks, report | **Built.** One run on Haavakaari by the author AI, who knew the answers: all quotes verified | done |
 | 3 | Reading gaps; THL codes; form recognition | **Built.** Headers, footers, footnotes and comments are read, tick boxes are recognised, codes work as cell evidence | done |
 | 3b | Demonstration | **Built.** Seven sets on real forms, start page, reports | done |
+| 3c | Local app | **Built.** Runs on one computer, opens in the browser; three ways to get answers. Not yet run with a real AI | done |
 | 4 | Tests in section 5 (postponed) | Limits met, or counts dropped | 0.5–1 d |
 | 5 | Try with a person on real or rewritten documents | They would use it again | their time |
 

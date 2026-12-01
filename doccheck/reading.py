@@ -19,6 +19,7 @@ def _ptext(p):
         out.append(e.text or "" if e.tag == qn("w:t") else _sym(e) if e.tag == qn("w:sym") else " ")
     return "".join(out)
 IMAGES = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff"}
+MAX_UNPACKED = 300_000_000
 PLAIN = {".txt", ".md", ".csv"}
 
 def read(path):
@@ -26,6 +27,8 @@ def read(path):
     blocks, pics, notes, ext = [], [], [], path.suffix.lower()
     warnings.simplefilter("ignore")
     try:
+        if ext in (".docx", ".xlsx", ".pptx") and sum(i.file_size for i in zipfile.ZipFile(path).infolist()) > MAX_UNPACKED:
+            return [], [], ["too large when unpacked, not opened"]
         {".docx": _docx, ".xlsx": _xlsx, ".pptx": _pptx, ".pdf": _pdf}.get(ext, _other)(path, blocks, pics, notes)
     except Exception as e:
         blocks.clear(); pics.clear(); notes.append(f"could not be opened ({type(e).__name__})")
