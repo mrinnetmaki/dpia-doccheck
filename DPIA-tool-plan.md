@@ -1,6 +1,6 @@
 # DPIA transfer tool: plan for discussion
 
-Status: draft 1, 2026-12-01. Nothing is implemented. Based only on the files in `06_työtiedostot`, plus the web sources listed at the end.
+Status: draft 2, 2026-12-01. Main user decided: the **controller**, receiving supplier material. Nothing is implemented. Based only on the files in `06_työtiedostot`, plus the web sources listed at the end.
 
 Labels: **[checked]** = I tested it or read it in the files. **[source]** = from a cited page. **[judgement]** = my opinion.
 
@@ -10,7 +10,8 @@ Labels: **[checked]** = I tested it or read it in the files. **[source]** = from
 2. **Make the reference mode the default.** Of the TVA tool's 77 narrative answer fields, 64 have a ready-made column, "Viittaus dokumentaatioon muualla". "Refer to the original" and "copy the content" can therefore be one pipeline with a per-field choice. [checked]
 3. **Use a neutral field catalogue as the hub, not the TVA template.** Every template maps once to the catalogue. Changing the primary target then means adding a template definition, not rewriting mappings. I suggest basing the catalogue on the EDPB DPIA template (section 4).
 4. **Treat "where does the source content not fit" as a first-class result.** It is the hardest check for a person to do by hand, and silently losing content is the worst failure of a tool like this.
-5. **Prove the idea on one pair first: i2X → TVA.**
+5. **Separate what the supplier can state from what the controller must decide.** This is the central rule now that the user is a controller (section 3).
+6. **Prove the idea on one case first:** a synthetic supplier pack (Digi-HTA answers plus a DPIA in i2X form) → TVA.
 
 ## 2. What is in the folder
 
@@ -80,6 +81,21 @@ Some of these could be placed in free-text fields ("Muut huomiot"), but that is 
 
 "Missing" means *not found in the documents supplied*. It must never be worded as *not done*. "Documented" must never be worded as *compliant*.
 
+### Who can answer: the controller's rule
+
+Each catalogue field has an owner type. It decides what the tool may do with supplier text.
+
+| Owner type | Examples | What the tool does with supplier text |
+|---|---|---|
+| **Supplier fact** | Technical implementation, sub-processors, processing locations, logging, access control | Proposes it as the answer, labelled "supplier states" with source and date |
+| **Joint** | Data categories, retention, data subject request handling, breach process, transfers | Proposes the supplier part; asks the controller for its own part; stays "partial" until both exist |
+| **Controller only** | Purpose, legal basis, necessity and proportionality, risk scores, informing data subjects, approval | Never fills. Shows supplier text beside the empty field as background only |
+
+- **A supplier statement is a claim, not evidence.** A "documented" field also shows its support: *stated only*, *evidence attached* (certificate, contract, test report) or *verified by the controller*. Only a person sets "verified".
+- **Scope check.** The controller confirms that the supplier's version, modules and hosting match what it is actually buying.
+- **Questions back to the supplier** are an output: a list of gaps, unclear points and missing evidence, grouped for the supplier, the internal IT owner, the process owner and the DPO.
+- **Several sources per assessment.** Conflicts between the supplier's documents, or with the controller's own, are shown side by side.
+
 ### Completeness guarantee for leftovers
 
 Every source block ends in exactly one list: mapped, leftover, template text, or dismissed by a named reviewer. The tool checks that the counts add up and refuses to export otherwise. This is plain code and does not depend on AI.
@@ -109,6 +125,7 @@ source file → reader → blocks + locations
 | Task | Method |
 |---|---|
 | Known template, known field | Rules. No AI needed |
+| Supplier's own free-form document | AI proposes, person confirms; manual assignment without AI |
 | Free text → catalogue fields | AI proposes, person confirms |
 | Is the answer sufficient? | AI compares with the field's criteria and lists what is missing |
 | Summaries, fi↔en translation | AI drafts, marked as draft |
@@ -117,7 +134,7 @@ source file → reader → blocks + locations
 - Every proposal must quote the source. Code checks that the quote exists word for word at that location, and unverified proposals are dropped. This proves the quote is real, not that it is relevant, so people still review.
 - Abstaining is a valid answer and is shown as such.
 - Source documents are untrusted data: text inside them must not be able to instruct the AI.
-- The rules-only mode must be useful by itself, so the tool works where AI is not allowed.
+- The rules-only mode must be useful by itself, so the tool works where AI is not allowed. Without AI, unknown formats mean manual assignment. This weakens rules-only mode for a controller, because suppliers rarely share one form.
 
 ### Data protection of the tool itself
 
@@ -132,12 +149,12 @@ Effort figures are rough guesses for one developer, excluding expert review.
 
 | Phase | Content | Done when | Effort |
 |---|---|---|---|
-| 0. Decide | Answer section 8; make one synthetic case; **hand-map it i2X → TVA** | A reference answer exists that an expert agrees with | 1–2 d |
+| 0. Decide | Answer section 8; make one synthetic case; **hand-map the supplier pack → TVA**; assign owner types | A reference answer exists that an expert agrees with | 2–3 d |
 | 1. Safe writing | TVA definition; XML writer; blank fingerprint | A filled TVA opens in Excel with tabs, chart and formulas intact | 2–3 d |
-| 2. Rules-only transfer | Catalogue v0; i2X reader; reference mode; three reports | Synthetic case transfers; leftover counts add up | 4–6 d |
+| 2. Rules-only transfer | Catalogue v0 with owner types; i2X and Digi-HTA readers; reference mode; three reports; supplier questions | Synthetic case transfers; leftover counts add up; no controller-only field is filled | 5–8 d |
 | 3. Review screen | Accept, edit, move, reject; decision log | An expert completes the case without the developer | 3–5 d |
 | 4. AI proposals | Matching, sufficiency, quote check, abstaining | Beats phase 2 on the measures below | 3–5 d |
-| 5. More templates | Digi-HTA, HUS screening, TVA → i2X, then EDPB final | A new template needs a definition file, not code | 1–3 d each |
+| 5. More formats | Free-form supplier Word and PDF; HUS screening; TVA → i2X; then EDPB final | A new template needs a definition file, not code | 1–3 d each |
 | 6. Upkeep | Document diff, re-review of changed fields, THL 3h evidence links | Only affected fields reopen after an update | later |
 
 **Stop or rethink after phase 2** if an expert is not faster with the tool than by hand.
@@ -148,7 +165,8 @@ Effort figures are rough guesses for one developer, excluding expert review.
 - **False "documented": the most harmful error.** Track separately and keep close to zero, even at the cost of more "partial".
 - Share of proposals accepted unchanged; precision and recall against the hand-mapped case.
 - Expert time per document, with and without the tool.
-- Must-pass traps: boilerplate left in, a bare "N/A", a contradiction, a missing retention period, more than 60 risks, an instruction to the AI hidden in the text.
+- **Controller-only fields filled from supplier text: zero.**
+- Must-pass traps: a supplier's legal basis offered as the controller's, boilerplate left in, a bare "N/A", a contradiction, a missing retention period, more than 60 risks, an instruction to the AI hidden in the text.
 
 ## 6. Viability
 
@@ -179,16 +197,16 @@ Effort figures are rough guesses for one developer, excluding expert review.
 | **J. Extend CNIL's PIA tool** | Uncertain | Medium | Open source (GPL-3.0), JSON import/export, custom questionnaire structures [source]. Alternative to a review screen of our own; I found nothing about arbitrary Word/Excel forms. Evaluate for half a day in phase 0 |
 | **K. Claude skill instead of an app** | Medium | Low | Quickest trial. Weaker guarantees unless the counting and quote checks run as code |
 
-**Recommendation:** A + B first, transfer as the next layer, then D and E. Keep C as the direction, without committing to it now.
+**Recommendation:** A + B + E form the core, with F as the natural output (questions back to the supplier). Transfer is the next layer, then D and G. Keep C as the direction, without committing to it now.
 
 ## 8. Questions to settle
 
-1. **Who is the main user?** A supplier answering many customers, a controller receiving supplier material, or a DPO reviewing? *My assumption: a supplier or consultant reusing one DPIA for several organisations.*
+1. **Main user: decided.** The controller, receiving supplier material.
 2. **Is external AI allowed** for real documents, and which service? *Assumption: no, until decided; rules-only plus synthetic data.*
 3. **EDPB-based hub** or TVA as the hub? *Recommendation: EDPB.*
-4. **Is i2X → TVA the right first pair?** Do you have a filled i2X or TVA document that may be used?
-5. **Default mode:** reference, copy or summary? *Recommendation: reference.*
-6. **Does the recipient accept references**, and will they have access to the original? If not, copy mode becomes essential.
+4. **What do suppliers actually send?** Filled forms, their own DPIAs, security whitepapers, contracts? This decides how much free-form reading is needed. Do you have a sample that may be used?
+5. **Default mode:** reference, copy or summary? *Recommendation: reference, plus a short summary written or accepted by the controller, so that the DPIA can be read on its own.*
+6. **References:** the controller holds the supplier's files, so references work if the cited version is archived (the tool records its hash). Can everyone who reads or approves the DPIA open that archive? Do supplier confidentiality terms limit copying, or sharing with an authority or the public?
 7. **Language:** i2X is English, TVA Finnish. Keep the source language, or draft translations? *Recommendation: keep the source, offer marked drafts.*
 8. **Is the HUS file real or an example?** It decides how it may be used.
 9. **Form of the tool:** command line plus local web page, or a Claude skill first?
