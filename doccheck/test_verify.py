@@ -79,6 +79,15 @@ s2 = {**s, "version": None}; r, P = run({**ans(retention_other=both), **docs_}, 
 r, P = run({**ans(transfers=N(st(q(A, "No data is transferred outside the EEA.")), none_))}); ok("no transfers: documented, no transfer warning", P["transfers"]["status"] == "documented" and not any(x["kind"] == "Transfer" for x in r["attention"]))
 r, P = run({**ans(transfers=N(st(q(A, "No data is transferred outside the EEA.")), st(q(B, "Logs are kept for one year."))), transfer_safeguards={"condition": "met"})}); ok("transfers without a basis: warning", any(x["kind"] == "Transfer" for x in r["attention"]))
 from report import html, questions
+x = copy.deepcopy(s); x["docs"][A]["blocks"] = [("paragraph 1", "Which apply?"), ("paragraph 2", "☒ Sensitive data"), ("paragraph 3", "☐ Children"), ("paragraph 4", "Is it stored? ☒ Yes ☐ No"), ("paragraph 5", "Is it sold?"), ("paragraph 6", "☐ Yes ☒ No")]
+def tk(e): r, P = run(ans(controller=N(st({"doc": A, **e}), no)), x); return P["controller"]["status"], (P["controller"]["needs"][0]["evidence"] or [{}])[0].get("question")
+ok("a label that occurs once may be quoted", tk({"quote": "☒ Sensitive data"})[0] == "partial")
+ok("question in the same line", tk({"tick": "paragraph 4", "quote": "☒ Yes"}) == ("partial", "Is it stored?"))
+ok("question in the line before", tk({"tick": "paragraph 6", "quote": "☒ No"}) == ("partial", "Is it sold?"))
+x["docs"][A]["blocks"] += [("paragraph 7", "Is the data special?"), ("paragraph 8", "☐ No"), ("paragraph 9", "Yes:"), ("paragraph 10", "☒ Health")]
+ok("a short lead-in is not the question", "Is the data special?" in (tk({"tick": "paragraph 10", "quote": "☒ Health"})[1] or ""))
+ok("question before a list of options", tk({"tick": "paragraph 2", "quote": "☒ Sensitive data"}) == ("partial", "Which apply?"))
+r, P = run(ans(controller=N(st({"doc": A, "tick": "paragraph 6", "quote": "☒ No"}), no)), x); ok("the report shows the question with the tick", "Is it sold? <b>☒ No</b>" in html(r))
 r, P = run({**ans(retention_other=N(no, st(q(B, "Backups are kept for 90 days.")))), **docs_}); qs = questions(r); d_ = dict(qs)
 ok("other version: one version question and the missing need", qs[0][0] == "Version" and "Retention of other data" in qs[0][1] and "log entries" in d_["Retention of other data"])
 r, P = run(ans(processors=N(no, no, no), sec_breach=N({"answer": "elsewhere", "evidence": [q(A, "The controller is Esimerkki Oy.")]}, no))); d_ = dict(questions(r))

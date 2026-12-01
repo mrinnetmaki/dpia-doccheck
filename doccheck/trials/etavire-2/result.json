@@ -1,0 +1,2286 @@
+{
+ "product": "Etävire",
+ "version": null,
+ "template": "edpb-2026-v1.0",
+ "points_version": 1,
+ "points": [
+  {
+   "id": "controller",
+   "section": "0.1",
+   "name": "Controller",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Who is the controller?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is there a contact point?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "joint",
+   "section": "0.1",
+   "name": "Joint controllers",
+   "when": "there is more than one controller",
+   "status": "not raised",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Who are the joint controllers?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How are tasks divided between them?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "dpo",
+   "section": "0.1",
+   "name": "Data protection officer",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Who is the DPO or similar, with contact details, for the controller?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "processors",
+   "section": "0.2",
+   "name": "Processors",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Who are the processors, or is it said that there are none?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If there are: what does each one do?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If there are: what are their obligations?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "subprocessors",
+   "section": "0.2",
+   "name": "Sub-processors",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Who are the sub-processors, or is it said that there are none?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If there are: what does each one do?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If there are: in which country does each one process data?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "processing-name",
+   "section": "0.3",
+   "name": "Name and version",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What is the processing or product called?",
+     "answer": "stated",
+     "changed": null,
+     "say": "The object of the assessment is called Etävire, a video service for remote rehabilitation.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Arvioinnin kohde: Etävire, etäkuntoutuksen videopalvelu (kuvitteellinen)."
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "Which version is described?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "planning",
+   "section": "0.4",
+   "name": "Planned dates",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "When does the processing start?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "When does it end, or is it permanent?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "dpia-version",
+   "section": "0.5",
+   "name": "DPIA version and dates",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which version of the DPIA is this, and what has changed?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "When was it completed or approved?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The needs assessment (D1) is dated 3.11.2026; a completion or approval date of the DPIA itself is missing.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Projektipäällikkö, 3.11.2026"
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "dpia-team",
+   "section": "0.5",
+   "name": "DPIA team",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Who took part, in which roles?",
+     "answer": "partly",
+     "changed": null,
+     "say": "A project manager is given as the author of the needs assessment (D1); the person's name and any participants in the DPIA itself are missing.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Projektipäällikkö, 3.11.2026"
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "dpia-references",
+   "section": "0.5",
+   "name": "Reference materials",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which guidelines or standards were used for the DPIA?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "dpia-reasons",
+   "section": "0.5",
+   "name": "Reasons for the DPIA",
+   "when": null,
+   "status": "documented",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Why is a DPIA made, or why is it not needed?",
+     "answer": "stated",
+     "changed": null,
+     "say": "The needs assessment says that a DPIA must be made because health data is processed extensively.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Kyllä, koska käsitellään terveystietoja laajasti."
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "dpia-scope",
+   "section": "0.5",
+   "name": "Scope of the DPIA",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What is included?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The needs assessment names the Etävire remote rehabilitation video service as the object of assessment; which parts or processing activities are included is missing.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Arvioinnin kohde: Etävire, etäkuntoutuksen videopalvelu (kuvitteellinen)."
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "What is left out, and why?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "dpia-publication",
+   "section": "0.5",
+   "name": "Publication or sharing",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is the DPIA published or shared, and how?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "data-items",
+   "section": "1.1.a",
+   "name": "Personal data",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which personal data items are processed?",
+     "answer": "elsewhere",
+     "changed": null,
+     "say": "The needs assessment refers to the project plan, which is not in the set, for the personal data.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Henkilötiedot: ks. projektisuunnitelma."
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "Which of them are special categories, or is it said that none are?",
+     "answer": "stated",
+     "changed": null,
+     "say": "The needs assessment says that health data is processed and ticks processing of sensitive data.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Kyllä, koska käsitellään terveystietoja laajasti."
+      },
+      {
+       "doc": "D1",
+       "tick": "paragraph 97",
+       "quote": "☒Arkaluonteisten tietojen käsittely",
+       "question": "Sisältyykö palveluun alla kuvattuja ominaisuuksia?",
+       "readymade": false
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "data-subjects",
+   "section": "1.1.a",
+   "name": "Data subjects",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Whose data is processed?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The brochure mentions customers and a physiotherapist taking part in the video connection; it is not said explicitly whose data is processed.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Asiakas avaa videoyhteyden tabletilla, ja fysioterapeutti ohjaa liikkeet."
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "Are vulnerable groups included or excluded?",
+     "answer": "stated",
+     "changed": null,
+     "say": "The needs assessment ticks that personal data of vulnerable people is processed.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "tick": "paragraph 100",
+       "quote": "☒ Heikossa asemassa olevien henkilötietojen käsittely",
+       "question": "Sisältyykö palveluun alla kuvattuja ominaisuuksia?",
+       "readymade": false
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "purposes",
+   "section": "1.1.b",
+   "name": "Purposes",
+   "when": null,
+   "status": "described elsewhere",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What are the specific purposes?",
+     "answer": "elsewhere",
+     "changed": null,
+     "say": "The needs assessment refers to the project plan, which is not in the set, for the purpose of use.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Käyttötarkoitus: ks. projektisuunnitelma."
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "Which data is used for each purpose?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "secondary",
+   "section": "1.1.c",
+   "name": "Secondary or compatible uses",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is data used for anything else, or is it said that it is not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If it is: for what, and on what conditions?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "nature",
+   "section": "1.1.d",
+   "name": "Nature of the processing",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How is the data handled, and with which technology?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The brochure says the customer opens an encrypted video connection on a tablet, the physiotherapist guides the movements and exercise videos can be recorded; further handling and the underlying technology are not stated.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Asiakas avaa videoyhteyden tabletilla, ja fysioterapeutti ohjaa liikkeet."
+      },
+      {
+       "doc": "D2",
+       "quote": "Harjoitusvideot voidaan tallentaa."
+      },
+      {
+       "doc": "D2",
+       "quote": "Videoyhteys on salattu."
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "section": "1.1.d",
+   "name": "Scope of the processing",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How many data subjects?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How often or for how long?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "In which area or organisations?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "section": "1.1.d",
+   "name": "Context",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "In which setting or service is it used?",
+     "answer": "stated",
+     "changed": null,
+     "say": "The service is described as a remote rehabilitation video service that brings the physiotherapist to the customer's living room.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Etävire, etäkuntoutuksen videopalvelu"
+      },
+      {
+       "doc": "D2",
+       "quote": "Etävire tuo fysioterapeutin olohuoneeseesi."
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "What is the relationship between the controller and the data subjects?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "cross-border",
+   "section": "1.1.d",
+   "name": "Cross-border processing",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is the processing cross-border within the EU/EEA?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "transfers",
+   "section": "1.1.d",
+   "name": "Transfers outside the EEA",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is data transferred outside the EEA, or accessed from there, or is it said that it is not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If it is: to which countries and recipients?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "phases",
+   "section": "1.2",
+   "name": "Processing phases",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How is data collected?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The brochure says the customer opens a video connection on a tablet; what data is collected and by what other means is not stated.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Asiakas avaa videoyhteyden tabletilla"
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "How is it used?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The brochure says the physiotherapist guides the movements over the video connection; the use of recorded videos and other data is not stated.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "fysioterapeutti ohjaa liikkeet"
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "How is it stored?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The brochure says exercise videos can be recorded; how and where they are stored is not stated, and the needs assessment marks the storage location as not yet known.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Harjoitusvideot voidaan tallentaa."
+      },
+      {
+       "doc": "D1",
+       "tick": "paragraph 41",
+       "quote": "☒Ei vielä tiedossa",
+       "question": "Mihin henkilötiedot tallennetaan tai on tarkoitus tallentaa? Onko asia jo kuvattu muussa dokumentaatiossa? Esim. oma konesali, palveluntuottajan konesali, toimittajan pilvipalvelu, HUSin pilvipalvelu (HUSin Azure ja siihen liittyvät …",
+       "readymade": false
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "How is it shared, or is it said that it is not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How is it deleted?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "means",
+   "section": "1.3",
+   "name": "Means and architecture",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which systems and components are used?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The brochure mentions a tablet and a video connection; other systems and components are not stated.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Asiakas avaa videoyhteyden tabletilla"
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "Where do they run?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Which other systems are connected, or is it said that none are?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "codes",
+   "section": "1.4",
+   "name": "Codes of conduct",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is an approved code of conduct followed, or is it said that none is?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "legal-basis",
+   "section": "2.1.a",
+   "name": "Legal basis",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which Article 6 basis is stated?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is it linked to each purpose?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is it justified?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "special-ground",
+   "section": "2.1.b",
+   "name": "Ground for special categories",
+   "when": "special categories are processed",
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which Article 9 ground is stated?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is it justified?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "necessity-data",
+   "section": "2.2.a",
+   "name": "Need for each data item",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is it said why each data item is needed?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "recipients",
+   "section": "2.2.a",
+   "name": "Recipients",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Who receives or sees the data?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is it said which data each recipient gets?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "retention",
+   "section": "2.2.a",
+   "name": "Retention of the main data",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How long is the main data kept?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is the period justified?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "retention-other",
+   "section": "2.2.a",
+   "name": "Retention of other data",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How long are log entries kept?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How long are backups kept?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "section": "2.2.b",
+   "name": "Data quality",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which quality requirements or limits apply?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How is quality checked?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "fairness",
+   "section": "2.3.a",
+   "name": "Fairness",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which measures support fair treatment?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "transparency",
+   "section": "2.3.a",
+   "name": "Transparency",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which measures make the processing understandable?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "purpose-limitation",
+   "section": "2.3.a",
+   "name": "Purpose limitation",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which measures prevent other use?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "minimisation",
+   "section": "2.3.a",
+   "name": "Data minimisation",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which measures limit the amount of data?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "accuracy",
+   "section": "2.3.a",
+   "name": "Accuracy",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which measures keep data correct?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "storage-limitation",
+   "section": "2.3.a",
+   "name": "Storage limitation",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which measures ensure that data is deleted in time?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The needs assessment (D1) ticks that life-cycle management of personal data has been taken into account, but names no measures that ensure deletion in time.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "tick": "paragraph 51",
+       "quote": "☒Kyllä",
+       "question": "Onko henkilötietojen elinkaaren hallinta huomioitu? Potilastietojen säilyttämisen osalta sovelletaan asiakastietolakia asiakastietolaissa (703/2024).",
+       "readymade": true
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "confidentiality",
+   "section": "2.3.a",
+   "name": "Integrity and confidentiality",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which measures protect integrity and confidentiality?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The brochure (D2) says the video connection is encrypted, and the needs assessment (D1) ticks that access rights management is sufficient and that logs are produced; how these work, and any measures specifically for integrity, are not described.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Videoyhteys on salattu."
+      },
+      {
+       "doc": "D1",
+       "tick": "paragraph 84",
+       "quote": "☒Kyllä",
+       "question": "Onko järjestelmässä tai palvelussa riittävä käyttöoikeuksien hallinta? Tässä vaiheessa ei tarvita tarkkaa analyysiä, vain arvio siitä, onko järjestelmässä tai palvelussa riittävät käyttöoikeuksien hallintakeinot.",
+       "readymade": true
+      },
+      {
+       "doc": "D1",
+       "tick": "paragraph 91",
+       "quote": "☒Kyllä",
+       "question": "Tuottaako arvioinnin kohde lokia? Tuottaako palvelu asiakastietolain 784/2021 25 § mukaista käyttölokia (potilaan hoitoon liittyvät järjestelmät tai palvelut) tai tiedonhallintalain (906/2019) 17 § mukaista lokia (koskee muita kuin …",
+       "readymade": true
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "accountability",
+   "section": "2.3.a",
+   "name": "Accountability",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How is compliance shown (records, audits, responsibilities)?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The needs assessment (D1) ticks that information security documents exist in part, that the service provider has ensured its staff's data protection competence and that logs are produced; the content of the documents, audits and responsibilities are not described.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "tick": "paragraph 56",
+       "quote": "☒Osittain",
+       "question": "Onko arvioinnin kohteen tietoturvallisuudesta dokumentit?",
+       "readymade": false
+      },
+      {
+       "doc": "D1",
+       "tick": "paragraph 61",
+       "quote": "☒Kyllä",
+       "question": "Onko palveluntuottaja varmistanut henkilöstönsä tietoturva- ja tietosuojaosaamisen?",
+       "readymade": true
+      },
+      {
+       "doc": "D1",
+       "tick": "paragraph 91",
+       "quote": "☒Kyllä",
+       "question": "Tuottaako arvioinnin kohde lokia? Tuottaako palvelu asiakastietolain 784/2021 25 § mukaista käyttölokia (potilaan hoitoon liittyvät järjestelmät tai palvelut) tai tiedonhallintalain (906/2019) 17 § mukaista lokia (koskee muita kuin …",
+       "readymade": true
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "information",
+   "section": "2.3.b",
+   "name": "Information to data subjects",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How and when are data subjects informed?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Who informs them?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "right-access",
+   "section": "2.3.b",
+   "name": "Right of access",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How is access given?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The needs assessment (D1) answers no to whether data subjects can be given their data on request; how access would be given is not described.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "tick": "paragraph 80",
+       "quote": "☒Ei",
+       "question": "Voidaanko rekisteröidylle toimittaa pyynnöstä hänen tietonsa? Kuvaus prosessista. Jos rekisteröity haluaisi saada tiedon siitä, mitä henkilötietoja hänestä käsitellään palvelussa, miten tämä toteutetaan (GDPR oikeus saada pääsy tietoihin)?",
+       "readymade": false
+      }
+     ],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "right-portability",
+   "section": "2.3.b",
+   "name": "Right to portability",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Does the right apply, or is it said why not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If it applies: how is it carried out?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "right-rectification",
+   "section": "2.3.b",
+   "name": "Right to rectification",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How are corrections made?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "right-erasure",
+   "section": "2.3.b",
+   "name": "Right to erasure",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Does the right apply, or is it said why not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If it applies: how is it carried out, including backups and copies?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "right-objection",
+   "section": "2.3.b",
+   "name": "Right to object",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Does the right apply, or is it said why not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If it applies: how is it carried out?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "right-restriction",
+   "section": "2.3.b",
+   "name": "Right to restriction",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How is processing restricted?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "automated",
+   "section": "2.3.b",
+   "name": "Automated decisions",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Are decisions made solely by automated means, or is it said that they are not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If they are: which safeguards are there?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "consent",
+   "section": "2.3.c",
+   "name": "Consent",
+   "when": "consent is used as a legal basis",
+   "status": "not raised",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How is consent collected?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How can it be withdrawn?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "processor-contracts",
+   "section": "2.3.c",
+   "name": "Processor agreements",
+   "when": "processors are used",
+   "status": "not raised",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is it stated for each processor and sub-processor whether there is a data processing agreement?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "transfer-safeguards",
+   "section": "2.3.c",
+   "name": "Transfer safeguards",
+   "when": "data is transferred outside the EEA",
+   "status": "not raised",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What is the transfer basis for each transfer?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Which additional safeguards are used?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "by-design",
+   "section": "2.3.d",
+   "name": "Data protection by design and by default",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which design choices protect data?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The brochure (D2) says the video connection is encrypted; no other design choices that protect data are described.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Videoyhteys on salattu."
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "What are the default settings?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "sec-authentication",
+   "section": "2.3.e",
+   "name": "Authentication",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How do users sign in?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "sec-access",
+   "section": "2.3.e",
+   "name": "Access control",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How is access limited for users?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The needs assessment (D1) ticks that access rights management is sufficient, but how access is limited for users is not described.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "tick": "paragraph 84",
+       "quote": "☒Kyllä",
+       "question": "Onko järjestelmässä tai palvelussa riittävä käyttöoikeuksien hallinta? Tässä vaiheessa ei tarvita tarkkaa analyysiä, vain arvio siitä, onko järjestelmässä tai palvelussa riittävät käyttöoikeuksien hallintakeinot.",
+       "readymade": true
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "How is access limited for maintenance and support?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "sec-encryption",
+   "section": "2.3.e",
+   "name": "Encryption",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is data encrypted in transit?",
+     "answer": "stated",
+     "changed": null,
+     "say": "The brochure (D2) says the video connection is encrypted.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Videoyhteys on salattu."
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "Is data encrypted at rest?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "sec-logging",
+   "section": "2.3.e",
+   "name": "Logging",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What is logged?",
+     "answer": "partly",
+     "changed": null,
+     "say": "The needs assessment (D1) ticks that the service produces a log, but what is logged is not described.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "tick": "paragraph 91",
+       "quote": "☒Kyllä",
+       "question": "Tuottaako arvioinnin kohde lokia? Tuottaako palvelu asiakastietolain 784/2021 25 § mukaista käyttölokia (potilaan hoitoon liittyvät järjestelmät tai palvelut) tai tiedonhallintalain (906/2019) 17 § mukaista lokia (koskee muita kuin …",
+       "readymade": true
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "Who follows the logs?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "sec-updates",
+   "section": "2.3.e",
+   "name": "Updates and vulnerabilities",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How are updates made?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How are vulnerabilities found and handled?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "sec-continuity",
+   "section": "2.3.e",
+   "name": "Availability and recovery",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What availability is promised or targeted?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How is service or data restored?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "sec-breach",
+   "section": "2.3.e",
+   "name": "Breach handling",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "How are breaches detected and handled?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Within what time is notice given, and to whom?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "sec-people",
+   "section": "2.3.e",
+   "name": "Training and confidentiality of staff",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is staff trained in data protection or security?",
+     "answer": "stated",
+     "changed": null,
+     "say": "The needs assessment (D1) ticks that the service provider has ensured its staff's competence in data security and data protection.",
+     "evidence": [
+      {
+       "doc": "D1",
+       "tick": "paragraph 61",
+       "quote": "☒Kyllä",
+       "question": "Onko palveluntuottaja varmistanut henkilöstönsä tietoturva- ja tietosuojaosaamisen?",
+       "readymade": true
+      }
+     ],
+     "any_version": true
+    },
+    {
+     "need": "Is staff bound by confidentiality?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "sec-assurance",
+   "section": "2.3.e",
+   "name": "Independent assurance",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which certificates, audits or tests are stated?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Are their scope and validity stated?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "contract-end",
+   "section": "2.3.e",
+   "name": "Return or deletion at contract end",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What happens to data when the service ends?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Within what time?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "impacts",
+   "section": "3.1",
+   "name": "Impacts of normal processing",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Which impacts on data subjects does the processing have when it works as intended?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "What causes them?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "necessity",
+   "section": "3.2",
+   "name": "Necessity",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is it assessed whether the processing is effective?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Are less intrusive alternatives assessed?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "proportionality",
+   "section": "3.3",
+   "name": "Proportionality",
+   "when": null,
+   "status": "partial",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Are the benefits stated?",
+     "answer": "stated",
+     "changed": null,
+     "say": "The brochure (D2) says, under customer comments, that rehabilitation clients enjoy the service and travel is reduced.",
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Kuntoutujat viihtyvät ja matkat vähenevät."
+      }
+     ],
+     "any_version": false
+    },
+    {
+     "need": "Are benefits weighed against impacts?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "abnormal",
+   "section": "4.1.a",
+   "name": "Impacts of abnormal events",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is illegitimate access covered?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is unwanted modification covered?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is loss of data covered?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "risk-method",
+   "section": "4.1.b",
+   "name": "Risk method",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is the scale stated and explained?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is it stated which level is acceptable?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "inherent-risk",
+   "section": "4.1.c",
+   "name": "Inherent risks",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Are risks to data subjects listed?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is each given likelihood and severity?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is it said whether each is acceptable?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "risk-measures",
+   "section": "4.2.a",
+   "name": "Additional measures",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Are measures stated for the high risks?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is their implementation status stated?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "residual-risk",
+   "section": "4.2.b",
+   "name": "Residual risks",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is the residual level of each risk stated?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is it said whether each is acceptable?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "risk-plan",
+   "section": "4.2.c",
+   "name": "Plan",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Who does what, and by when?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How is the DPIA reviewed or kept up to date?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "dpo-advice",
+   "section": "5.1",
+   "name": "DPO advice",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What did the DPO advise?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How was the advice followed?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "subject-views",
+   "section": "5.2",
+   "name": "Views of data subjects",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What views did data subjects or their representatives give, or why were they not asked?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "decision",
+   "section": "6",
+   "name": "Decision",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What was decided?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Who decided, or on whose behalf?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "x-identity-code",
+   "section": "X",
+   "name": "Personal identity codes",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Are personal identity codes (henkilötunnus) processed, or is it said that they are not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If they are: on what ground?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "x-criminal",
+   "section": "X",
+   "name": "Criminal convictions and offences",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is such data processed, or is it said that it is not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "x-ai-use",
+   "section": "X",
+   "name": "Use of AI",
+   "when": null,
+   "status": "not found",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "Is AI used, or is it said that it is not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "If it is: for what, and what is its role in decisions?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "x-ai-accuracy",
+   "section": "X",
+   "name": "AI accuracy",
+   "when": "AI is used",
+   "status": "not raised",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What accuracy is stated?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "How and with whose data was it tested?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  },
+  {
+   "id": "x-ai-training",
+   "section": "X",
+   "name": "AI training data",
+   "when": "AI is used",
+   "status": "not raised",
+   "other_version": false,
+   "needs": [
+    {
+     "need": "What data was the AI trained with?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    },
+    {
+     "need": "Is the data processed in the service used for training, or is it said that it is not?",
+     "answer": "not stated",
+     "changed": null,
+     "say": "",
+     "evidence": [],
+     "any_version": false
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "removed": [],
+ "documents": {
+  "D1": {
+   "file": "01_tarvekartoitus_etavire.docx",
+   "sha256": "53f17ec720ca7b1dfc2ab42a339b503eb89806a1cccc590e598014664b39e8a0",
+   "form": "HUS tarvekartoitus",
+   "version": null,
+   "notes": []
+  },
+  "D2": {
+   "file": "02_esite_etavire.pdf",
+   "sha256": "3b4e8ab315b76cb1d235a3c350a2037557b5e75ab0647d84e4476ae0b52e1834",
+   "form": null,
+   "version": null,
+   "notes": []
+  }
+ },
+ "attention": [
+  {
+   "kind": "Version",
+   "text": "No version was given, so versions were not compared."
+  },
+  {
+   "kind": "Ready-made ticks",
+   "text": "D1 01_tarvekartoitus_etavire.docx: 10 ticks are the same as in the form as it is handed out. They may be answers, or the form's examples left in place."
+  }
+ ],
+ "not_read": [],
+ "leftovers": [
+  {
+   "doc": "D1",
+   "where": "paragraph 1",
+   "text": "KUVITTEELLINEN ESIMERKKI.",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 1",
+   "text": "Ei HUSin asiakirja.",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 17",
+   "text": "☒Kyllä",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 22",
+   "text": "☒Kuvattu",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 27",
+   "text": "☒Kuvattu",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 31",
+   "text": "☒Kuvattu",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 46",
+   "text": "☒Ei vielä tiedossa",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 68",
+   "text": "☒Ei vielä tiedossa",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 74",
+   "text": "☒Ei",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 103",
+   "text": "☒Kyllä",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 110",
+   "text": "☒ Ei",
+   "short": true
+  },
+  {
+   "doc": "D1",
+   "where": "paragraph 114",
+   "text": "☒Kyllä, kun puutteet on korjattu",
+   "short": false
+  },
+  {
+   "doc": "D2",
+   "where": "page 1",
+   "text": "Etävire Oy on kuvitteellinen yritys.",
+   "short": false
+  },
+  {
+   "doc": "D2",
+   "where": "page 1",
+   "text": "Asiakkaamme kertovat Paras hankinta vuosiin!",
+   "short": false
+  },
+  {
+   "doc": "D2",
+   "where": "page 1",
+   "text": "Hinta alkaen 49 euroa kuukaudessa.",
+   "short": false
+  },
+  {
+   "doc": "D2",
+   "where": "page 1",
+   "text": "Pyydä tarjous!",
+   "short": true
+  }
+ ],
+ "content": {
+  "characters": 893,
+  "used": 610
+ }
+}

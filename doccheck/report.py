@@ -43,6 +43,8 @@ def questions(r):
 
 def ev(e, r):
     d = r["documents"][e["doc"]]; where = f"{e['doc']} {d['file']}" + (f", version {d['version']}" if d["version"] else "")
+    if "tick" in e:
+        return f"<blockquote>{h(e['question'])} <b>{h(e['quote'])}</b><br><span class=dim>{h(where)}, {h(e['tick'])}{'. Same as the ready-made tick of the form: it may not be an answer' if e.get('readymade') else ''}</span></blockquote>"
     if "cell" in e: return f"<blockquote>{h(str(e['value'])) if e['value'] not in (None, '') else '<i>empty</i>'}<br><span class=dim>{h(where)}, cell {h(e['cell'])}</span></blockquote>"
     pic = f", {h(e['picture'][len(e['doc']) + 1:])}, read by AI, not confirmed" if "picture" in e else ""
     return f"<blockquote>{h(e['quote'])}<br><span class=dim>{h(where)}{pic}</span></blockquote>"

@@ -16,7 +16,7 @@ class Cancelled(Exception): pass
 _s = {"type": "string"}
 def _o(**p): return {"type": "object", "properties": p, "required": list(p), "additionalProperties": False}
 def _a(x): return {"type": "array", "items": x}
-EVIDENCE = _o(doc=_s, kind={"type": "string", "enum": ["quote", "cell", "picture"]}, place=_s, text=_s)
+EVIDENCE = _o(doc=_s, kind={"type": "string", "enum": ["quote", "cell", "tick", "picture"]}, place=_s, text=_s)
 SCHEMA = _o(documents=_a(_o(doc=_s, version=_s, quote=_s)), pictures=_a(_o(id=_s, read={"type": "boolean"}, what=_s)), suspicious=_a(_o(doc=_s, quote=_s)),
             conditions=_a(_o(point=_s, state={"type": "string", "enum": ["met", "not met", "not stated"]}, evidence=_a(EVIDENCE))),
             answers=_a(_o(point=_s, need={"type": "integer"}, answer={"type": "string", "enum": ["stated", "partly", "conflicting", "elsewhere", "does not arise"]}, say=_s, any_version={"type": "boolean"}, evidence=_a(EVIDENCE))))
@@ -31,6 +31,7 @@ answer:
 - conflicting: two statements cannot both be true. Quote both. Different detail is not a conflict.
 - elsewhere: said to be described in something that is not in the set. Quote that.
 - does not arise: only for needs that start with "If", when the first need of the point is answered and the condition is not met. No evidence needed.
+If a need asks how, what, who or when, a "no" to whether something is done or possible does not answer it: use partly and say what is denied. A "yes" to whether something is done does not answer how either: use partly. Needs that themselves ask whether, or that end with "or is it said that ...", are answered by a yes or a no.
 A bare "N/A", a placeholder, form text, or a tick with a doubt states nothing. A general statement does not answer a specific need.
 
 say: one neutral sentence in English on what is said; name the document if it matters. Empty for "does not arise".
@@ -39,6 +40,7 @@ any_version: true only if the statement is not about a product version, such as 
 evidence, at least one item except for "does not arise", two for "conflicting":
 - kind quote: `text` is an exact, untranslated copy from one document, at least 4 characters, without the [location] mark; `place` is empty.
 - kind cell: for [Sheet!A1] lines; `place` is the cell such as Sheet!A1, `text` its exact value, empty string for an empty cell. Use it for codes, and follow the form's own legend.
+- kind tick: for a ticked option (☒) on a line of its own; `place` is the line's location without brackets, such as paragraph 82, `text` the ticked option such as ☒Kyllä. The question is added by code. Read which question it answers before using it.
 - kind picture: text read from a picture; `place` is the picture's id, `text` what it says.
 Lines marked (form) are the blank form's own text. Use them to understand answers, never as evidence.
 
@@ -115,6 +117,7 @@ def convert(parts):
             if not isinstance(e, dict): continue
             k, doc = e.get("kind"), S(e.get("doc"))
             if k == "cell": out.append({"doc": doc, "cell": S(e.get("place")), "value": S(e.get("text")) or None})
+            elif k == "tick": out.append({"doc": doc, "tick": S(e.get("place")).strip("[] "), "quote": S(e.get("text"))})
             elif k == "picture": out.append({"doc": doc, "picture": S(e.get("place")), "quote": S(e.get("text"))})
             else: out.append({"doc": doc, "quote": S(e.get("text"))})
         return out

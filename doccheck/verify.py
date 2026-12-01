@@ -4,7 +4,7 @@ import json, re, sys
 from pathlib import Path
 import yaml
 from forms import blank
-from reading import norm, sentences
+from reading import PLAIN_LABELS, box_labels, norm, question_before, sentences
 from status import ANSWERS, status
 
 HERE = Path(__file__).resolve().parent
@@ -19,6 +19,13 @@ class Check:
         self.cells = {d: dict(map(tuple, x["blocks"])) for d, x in s["docs"].items()}
         self.pics = {p["id"] for x in s["docs"].values() for p in x["pictures"]}
         self.used = {d: [] for d in s["docs"]}
+        # tick labels that occur more than once in a document do not tell which question they answer
+        self.vague = {}
+        for d, x in s["docs"].items():
+            seen = {}
+            for l, t in x["blocks"]:
+                for b in box_labels(t): seen[b] = seen.get(b, 0) + 1
+            self.vague[d] = {b for b, n in seen.items() if n > 1} | PLAIN_LABELS
         # positions and cells that only repeat the blank form
         self.formtext, self.formcells = {}, {}
         for d, x in s["docs"].items():
@@ -29,8 +36,12 @@ class Check:
         for e in items or []:
             why = self.fault(e)
             if why: self.removed.append({"where": where, "evidence": e, "why": why}); continue
+            if "tick" in e:
+                b = self.s["docs"][e["doc"]]["blocks"]
+                e = {**e, "question": question_before(b, e["tick"]), "readymade": e["tick"] in (self.s["docs"][e["doc"]].get("readymade") or [])}
             good.append(e)
-            if "quote" in e and "picture" not in e: self.used[e["doc"]].append(("quote", norm(e["quote"])))
+            if "tick" in e: self.used[e["doc"]].append(("cell", e["tick"]))
+            elif "quote" in e and "picture" not in e: self.used[e["doc"]].append(("quote", norm(e["quote"])))
             elif "cell" in e: self.used[e["doc"]].append(("cell", e["cell"]))
         return good
 
@@ -45,7 +56,14 @@ class Check:
             got = self.cells[d].get(e["cell"]); want = None if e["value"] in (None, "") else norm(str(e["value"]))
             if got == want and got and e["cell"] in self.formcells[d]: return "text of the blank form, not an answer"
             return None if got == want else f"the cell holds {got!r}"
+        if "tick" in e:
+            t = self.cells[d].get(e["tick"]); q = norm(e.get("quote") or "")
+            if t is None: return "no such place"
+            if len(t) > 400: return "a tick must point to a single line"
+            if "☒" not in t or "☒" not in q or q not in t: return "that place does not have this tick"
+            return None if question_before(self.s["docs"][d]["blocks"], e["tick"]) else "no question found for the tick"
         q = norm(e.get("quote") or "")
+        if q[:1] in ("☐", "☒") and all(b in self.vague[d] for b in box_labels(q)): return "a tick without its question"
         if len(q) < MIN_QUOTE: return "quote too short"
         if q not in self.text[d]: return "quote not in the document"
         m, at = self.formtext[d], self.text[d].find(q)
@@ -143,7 +161,7 @@ class Check:
                 line = f"{e['doc']}: “{norm(e.get('quote') or '')}”"
                 if not any(norm(e.get("quote") or "") in y["text"] for y in a): a.append({"kind": "Text aimed at AI?", "text": line})
         for d, x in self.s["docs"].items():
-            if x.get("readymade"): a.append({"kind": "Ready-made ticks", "text": f"{d} {x['file']}: {x['readymade']} ticks are the same as in the form as it is handed out. They may be answers, or the form's examples left in place."})
+            if x.get("readymade"): a.append({"kind": "Ready-made ticks", "text": f"{d} {x['file']}: {len(x['readymade'])} ticks are the same as in the form as it is handed out. They may be answers, or the form's examples left in place."})
         seen = {x.get("picture"): x for x in self.a.get("pictures") or []}; nr = []
         for d, x in self.s["docs"].items():
             for p in x["pictures"]:

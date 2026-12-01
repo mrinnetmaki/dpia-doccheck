@@ -1,6 +1,6 @@
 # DPIA document check: plan for discussion
 
-Status: draft 18, 2026-12-01. **Local app built** (`doccheck/Document Check.command`). **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
+Status: draft 19, 2026-12-01. **Local app built** (`doccheck/Document Check.command`). **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
 
 Labels: **[checked]** = tested or read in the files. Effort figures are guesses and exclude expert review.
 
@@ -92,6 +92,7 @@ If results vary more than the limit, show findings without counts.
 - The HUS screening form is probably a template with example content, not a filled form as drafts 1–10 said. It names people only in its metadata and tracked changes. The demonstration uses a cleaned copy.
 - The THL system form gives mostly "partly": "X" says that a requirement is met, not how. This is a limit of the form, and a question to the supplier.
 - First real run (Etävire, one run) [checked]: worked end to end in 91 seconds, all quotes real, same status on 67 of 79 points as the prepared answers, several of which were themselves too strict. One false *documented*: a ticked "no" taken as an answer to *how*. Verified quotes do not prevent this.
+- Second round (`doccheck/trials/NOTES-2.md`) [checked]: the false right of access is gone and ticks carry their question, but AI now leans on ready-made ticks (4 answers rest only on them). Haavakaari: 15 of 17 traps passed, all critical ones; two points wrongly *documented*. AI's sentences are better than its labels. Two of ten documented points wrong is far from the limit in section 5.
 - "Partial" is large because every need must be stated and because much is described only for version 3.6. If real sets look the same, "partial" needs to be divided, for example by showing other-version points separately.
 
 ## 7. Work plan

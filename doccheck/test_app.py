@@ -137,6 +137,7 @@ if st == 200:
     ok("their reports say that answers were prepared", all("prepared by the AI" in req("GET", "/report/" + c["id"])[1] for c in L_ if c.get("example")))
     e = next(c for c in L_ if c.get("example")); req("PUT", "/api/checks/" + e["id"] + "/files/new.txt", b"New."); ok("a changed example is no longer one", not req("GET", "/api/checks/" + e["id"])[1]["example"])
 else: ok("examples without the forms are refused and leave nothing", st == 400 and not any(c.get("example") for c in L_), d)
+t_ = ai.convert([{**GOOD, "answers": [{"point": "controller", "need": 1, "answer": "stated", "say": "", "any_version": False, "evidence": [{"doc": "D1", "kind": "tick", "place": "[paragraph 3]", "text": "☒ Yes"}]}]}]); ok("ticks are passed on", t_["points"][0]["needs"][0]["evidence"] == [{"doc": "D1", "tick": "paragraph 3", "quote": "☒ Yes"}])
 # --- restart and deletion
 srv.store.update(C, state="asking"); s2 = server.Store(DATA); ok("an interrupted check is told after a restart", s2.get(C)["state"] == "failed" and "Interrupted" in s2.get(C)["message"])
 ok("folder is private", oct(DATA.stat().st_mode)[-3:] == "700")

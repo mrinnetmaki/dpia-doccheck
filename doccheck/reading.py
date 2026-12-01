@@ -8,6 +8,26 @@ from docx.oxml.ns import qn
 
 norm = lambda t: re.sub(r"\s+", " ", t).strip()
 sentences = lambda t: [x for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÅÄÖ0-9☒☐_])", t) if x.strip()]
+LABEL = re.compile(r"[☐☒]\s*([^☐☒]*)")
+def box_labels(t): return [norm(x).rstrip("?.!").lower() for x in LABEL.findall(t)]
+PLAIN_LABELS = {"kyllä", "ei", "yes", "no", "ja", "nej", ""}
+
+def question_before(blocks, place, most=240):
+    """The text between the options before this place and the place itself: what the tick answers."""
+    out, seen = [], False
+    for l, t in reversed(blocks):
+        if l == place:
+            seen = True
+            lead = t[:min((t.index(b) for b in "☐☒" if b in t), default=0)].strip()
+            if lead: return lead[:most]
+        elif seen:
+            if "☐" in t or "☒" in t:
+                if any("?" in x for x in out) or sum(map(len, out)) >= 15: break   # "Yes:" alone is not a question
+                continue
+            out.insert(0, t)
+            if sum(map(len, out)) > 4 * most: break
+    q = " ".join(out); return q if len(q) <= most else q[:most].rsplit(" ", 1)[0] + " …"
+
 BOX = {("wingdings 2", "2A"): "☐", ("wingdings 2", "52"): "☒", ("wingdings 2", "53"): "☒", ("wingdings", "A8"): "☐", ("wingdings", "6F"): "☐", ("wingdings", "FE"): "☒", ("wingdings", "FD"): "☒", ("wingdings", "FC"): "☒"}
 
 def _sym(e):

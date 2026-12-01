@@ -57,8 +57,19 @@ for f in ("forms.py", "reading.py"): shutil.copy(tool / f, iso)
 subprocess.run([sys.executable, "forms.py", "add", "Form H", str(T / "blank/h.docx"), str(T / "blank/hx.docx")], cwd=iso, check=True, capture_output=True)
 forms.FILE = iso / "forms.json"; forms._known = None; (T / "set2").mkdir(); husky(T / "set2/h.docx", "yyn-y----------x", {0: "Our own answer."}); s2 = build(T / "set2"); x = s2["docs"]["D1"]
 ok("form with examples is recognised when filled", x["form"] == "Form H")
-ok("ticks equal to the examples are counted", x["readymade"] == 2, x["readymade"])
+ok("ticks equal to the examples are found", len(x["readymade"]) == 2, x["readymade"])
 r = verify(s2, blank_); ok("and shown", any(y["kind"] == "Ready-made ticks" and " 2 ticks" in y["text"] for y in r["attention"]))
 ok("example text is form text", not any("five years" in y["text"] for y in r["leftovers"]))
+def two(e):
+    y = {"points": [dict(p) for p in blank_["points"]]}; y["points"][0] = {"id": "controller", "needs": [{"answer": "stated", "evidence": [e]}, {"answer": "not stated"}]}
+    r = verify(s2, y); n = r["points"][0]["needs"][0]; return n["evidence"], [z["why"] for z in r["removed"]]
+B_ = s2["docs"]["D1"]["blocks"]; place = {t: [l for l, u in B_ if u == t] for t in ("☒ Yes", "☒ No", "☐ No")}
+g, w = two({"doc": "D1", "quote": "☒ Yes"}); ok("a bare tick is not evidence", not g and w[0] == "a tick without its question", w)
+g, w = two({"doc": "D1", "quote": "☒ Yes ☐ No"}); ok("nor are several bare options", not g and w[0] == "a tick without its question", w)
+g, w = two({"doc": "D1", "tick": place["☒ Yes"][0], "quote": "☒ Yes"}); ok("a tick with its place is, with its question and a mark if ready-made", g and "Question number 1" in g[0]["question"] and g[0]["readymade"], (g, w))
+g, w = two({"doc": "D1", "tick": place["☒ Yes"][2], "quote": "☒ Yes"}); ok("a tick that differs from the form is not marked", g and "Question number 5" in g[0]["question"] and not g[0]["readymade"], (g, w))
+for n_, e_ in (("an unticked option", {"tick": place["☐ No"][0], "quote": "☐ No"}), ("another option", {"tick": place["☒ Yes"][0], "quote": "☒ No"}), ("no such place", {"tick": "paragraph 999", "quote": "☒ Yes"}), ("a place without a tick", {"tick": B_[0][0], "quote": "☒ Yes"})):
+    g, w = two({"doc": "D1", **e_}); ok("refused: " + n_, not g and w, (g, w))
+ok("a quote with the question and the tick is evidence", two({"doc": "D1", "quote": "Our own answer. ☒ Yes"})[0])
 ok("ticks are still content", any("☒" in y["text"] for y in r["leftovers"]))
 print(bad, "failures"); sys.exit(bool(bad))
