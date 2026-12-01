@@ -1,6 +1,6 @@
 # DPIA records: plan for discussion
 
-Status: draft 5, 2026-12-01. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
+Status: draft 6, 2026-12-01. Section structure now checked against the official EDPB file. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
 
 Labels: **[checked]** = tested or read in the files of `06_työtiedostot`. **[source]** = from a cited page. **[judgement]** = opinion. Effort figures are guesses and exclude expert review.
 
@@ -37,7 +37,7 @@ TVA changes from primary target to one generated output.
 
 ## 3. The record
 
-The EDPB template is a small database laid out as a document. Its tables refer to each other [checked in the i2X adaptation]:
+The EDPB template is a small database laid out as a document. Its tables refer to each other [checked in the official file]:
 
 ```
 purpose (1.1.b) ──── legal basis (2.1.a)
@@ -78,7 +78,21 @@ Rules that follow:
 
 ### Version of the EDPB template
 
-The consultation ran 14 April – 9 June 2026. After finalisation, authorities are to adopt the template as their only one or as a "meta-template" that national ones are compatible with [source]. I found no final version, and the i2X file is an adaptation with its own text added. So: build from the **official file**, record the template version in each record, and expect one migration.
+The consultation ran 14 April – 9 June 2026. After finalisation, authorities are to adopt the template as their only one or as a "meta-template" that national ones are compatible with [source]. I found no final version. So: build from the **official file**, record the template version in each record, and expect one migration.
+
+Base file: `edpb_dpia_template_2026_v1_en.docx`, version 1.0, adopted 10 March 2026 for consultation. 124 825 bytes, SHA-256 `dd63eb8ef24db25639961a50e320e6c5fe674114d1478efce8f84be0ea269720`. Not tracked in git.
+
+Checked in the official file:
+
+- Sections 0–6 and their numbering are the same as in i2X. A paragraph comparison found **no substantive field missing from i2X**. The only differences are front matter, fill-in lines, and "Optionally, justify the decision made", which i2X reworded to "Additional justifications".
+- i2X adds about 170 paragraphs of hints and suggested text. A filled i2X document therefore fits the record directly, once unchanged suggested text has been recognised.
+- **Data subject categories have no column of their own.** They are in free text (1.1.a "Explanation", 1.1.d "Context"). The record should make them separate items, because exploring and TVA both need them.
+- **Retention is per data item and recipients are per data item** (2.2.a), but processors are a separate list (0.2) with no link. The record adds that link.
+- **Rights are combined** (access with portability, rectification with erasure, objection with restriction). The record keeps them separate and combines them in the Word output, since TVA asks for them separately.
+- **No field** for personal identity codes or AI. Criminal-offence data appears only in the reasons for doing the DPIA, with no field for its legal ground. These become extensions.
+- There are three lists of risks or threats (3.1 for the design working as intended, 4.1.a for abnormal events, 4.1.c for the assessment), and 4.1.c is to include the scenarios from the other two. One linked risk item with a "normal / abnormal" mark avoids writing them twice.
+- The decision has four parts: rejected, consultation, approved, conditionally approved. It refers to a section 6.2 that does not exist in v1.
+- Checkboxes are not form controls, so the Word writer has to handle them as text. No macros, comments or protection.
 
 ## 4. Components
 
@@ -211,7 +225,8 @@ When at least one of these is real: several people edit at once; access differs 
 ## Sources
 
 - EDPB, Template for DPIA, public consultation: https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_en
+- EDPB template file, downloaded 2026-12-01: https://www.edpb.europa.eu/system/files/2026-05/edpb_dpia_template_2026_v1_en.docx
 - Finnish DPA, vaikutustenarviointi (TVA workbook): https://tietosuoja.fi/vaikutustenarviointi
 - CNIL PIA tool: https://github.com/LINCnil/pia
 
-Not verified: the official EDPB file itself (section numbers here come from the i2X adaptation); whether a final version exists elsewhere; the XML-edited workbook in Excel; CNIL's support for linked tables. Legal references and field comparisons are a first pass, not legal advice. Analysis of the individual example files is in draft 4, in git history.
+Not verified: whether a final version exists elsewhere; the XML-edited workbook in Excel; CNIL's support for linked tables. Legal references and field comparisons are a first pass, not legal advice. Analysis of the individual example files is in draft 4, in git history.
