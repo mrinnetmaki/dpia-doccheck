@@ -1,0 +1,202 @@
+# DPIA transfer tool: plan for discussion
+
+Status: draft 1, 2026-12-01. Nothing is implemented. Based only on the files in `06_työtiedostot`, plus the web sources listed at the end.
+
+Labels: **[checked]** = I tested it or read it in the files. **[source]** = from a cited page. **[judgement]** = my opinion.
+
+## 1. Summary
+
+1. **The tool is viable as a transfer-and-gap assistant with human review.** It is not viable as an unattended converter. The templates differ in what they ask, how finely they ask it, and how they score risk. [judgement]
+2. **Make the reference mode the default.** Of the TVA tool's 77 narrative answer fields, 64 have a ready-made column, "Viittaus dokumentaatioon muualla". "Refer to the original" and "copy the content" can therefore be one pipeline with a per-field choice. [checked]
+3. **Use a neutral field catalogue as the hub, not the TVA template.** Every template maps once to the catalogue. Changing the primary target then means adding a template definition, not rewriting mappings. I suggest basing the catalogue on the EDPB DPIA template (section 4).
+4. **Treat "where does the source content not fit" as a first-class result.** It is the hardest check for a person to do by hand, and silently losing content is the worst failure of a tool like this.
+5. **Prove the idea on one pair first: i2X → TVA.**
+
+## 2. What is in the folder
+
+| File | What it really is | Role in the tool |
+|---|---|---|
+| `LIITE I TVA työkalu.xlsx` | The Finnish DPA's DPIA workbook, 11 sheets | **Primary target**, also a source |
+| `i2X Template … DPIA (v.1)_v.002.docx` | Full DPIA form based on the EDPB template. FRIA/AI Act parts announced but mostly not written yet | **First source**, later a target |
+| `HUS- … tarvekartoitus.docx` | *Screening* form of about 19 questions, mostly checkboxes, **filled in** | Source for screening and status; small content yield |
+| `Digi-HTA Preliminary Questionnaire….docx` | Security and data protection questionnaire, 4 topics | Source and target, partial overlap |
+| `3h_…THL-M5_liite-v03….xlsx` | Requirement catalogue, about 470 ID-coded rows (95 + 183 + 127 + 62), marked by profile 3h1–3h4 | Not a DPIA form. Later: evidence for security measures |
+| `GDPR_DOC_2.4.docm` | DPIA *procedure* with a risk matrix. The form it refers to (REC 4.4) is not here | Scale definition only |
+| `GDPRContentsList2.0.docx` | Table of contents of a commercial toolkit | Out of scope |
+| `ohjeet/*.pdf` | Digi-HTA instructions and an EU-project DPIA whitepaper | Help text, not templates |
+
+### Findings that shape the design
+
+- **Saving the TVA workbook with openpyxl damages it.** [checked] On a scratch copy, load and save lost all 133 drawing shapes (navigation tabs, guidance links) and all three images. The chart file is rewritten.
+  *Solution, also tested:* edit only the target cells in the sheet XML. One test write changed exactly one part of the package, and the remaining parts stayed byte-identical. It still needs a check in real Excel.
+- **Template text looks like answers.** [checked] The TVA tool ships with "Esimerkki 1–4" risks with scores and an example statute. The i2X form ships with suggested sentences in some answer cells and marks hints by colour or italics, though not consistently. Counting filled cells would therefore overstate completeness. We need a fingerprint of each blank template to subtract.
+- **"Documented" is not the same as "content available".** [checked] The HUS form often says only ☒Kuvattu. This proves that a description exists *somewhere*. The correct transfer is "reference missing, please add", not an answer.
+- **Filled forms contradict themselves.** [checked] In the HUS file, automated decision-making is ticked but annotated "Ei (tukiäly)", large-scale processing is ticked with "Ei?", and one row has neither Kyllä nor Ei ticked. The tool must show these, not resolve them.
+- **Risk scales differ.** [checked] TVA uses 4 × 4. GDPR DOC 2.4 uses likelihood 1–3 and impact 0–3. i2X leaves the scale to the author. Converting numbers would invent precision, so the original score is kept as evidence and a person scores again.
+- **Risks have fixed capacity.** [checked] The TVA risk table has 60 pre-built rows, and the summary sheet links to 60. More rows must be reported, not cut.
+
+### Known structural gaps (first pass, i2X ↔ TVA)
+
+| In i2X, no dedicated field in TVA | In TVA, no dedicated field in i2X |
+|---|---|
+| DPO advice (GDPR Art. 35(2)) | Grounds for processing personal identity codes |
+| Views of data subjects (Art. 35(9)) | Grounds for criminal-offence data |
+| Reasons for doing the DPIA; scope and exclusions | How a data subject is identified |
+| Implementation status of each measure (planned / partial / done) | Handling of rectification disputes |
+| Secondary or compatible uses, listed per purpose | Threat matrix: 8 life-cycle stages × 8 principles |
+| Data quality metrics per data item | Informing when a restriction is lifted |
+| Publication and version log | Follow-up action table with owner and deadline (i2X has free text, 4.2.c) |
+| Planned dates of the processing | |
+
+Some of these could be placed in free-text fields ("Muut huomiot"), but that is a person's choice. The table needs a data protection expert's review.
+
+## 3. What the tool does
+
+1. **Read** a filled document into text blocks, each with an exact location (file, hash, heading path, table cell or page).
+2. **Match** blocks to catalogue fields.
+3. **Report** three views:
+   - *Coverage:* every target field with a status.
+   - *Gaps:* what is missing, with the guidance question to answer.
+   - *Leftovers:* every source block that did not land anywhere.
+4. **Review:** a person accepts, edits, rejects or moves each proposal.
+5. **Write** the target document in one of three modes, chosen per document and overridable per field:
+   - **Reference** (default): short pointer, e.g. "i2X DPIA v1.0, 2.2.a, row 3".
+   - **Copy**: original text plus pointer.
+   - **Summary**: drafted text plus pointer, always marked as a draft.
+
+### Field status
+
+| Status | Meaning |
+|---|---|
+| Documented | Specific content exists; a source passage is linked |
+| Partial | Some required parts are present, others missing |
+| Referenced only | Source says it is documented elsewhere, content not seen |
+| Contradictory / uncertain | Passages disagree, or the author marked doubt |
+| Not applicable, justified | The source says so *and* gives a reason |
+| Not applicable, unjustified | "N/A" or "Ei" alone |
+| Template text only | Unchanged example or boilerplate |
+| Missing | Nothing found |
+| Reserved for a person | Approval, prior consultation decision, DPO opinion, risk scores |
+
+"Missing" means *not found in the documents supplied*. It must never be worded as *not done*. "Documented" must never be worded as *compliant*.
+
+### Completeness guarantee for leftovers
+
+Every source block ends in exactly one list: mapped, leftover, template text, or dismissed by a named reviewer. The tool checks that the counts add up and refuses to export otherwise. This is plain code and does not depend on AI.
+
+## 4. Architecture
+
+```
+source file → reader → blocks + locations
+                           ↓
+      template definition → matcher (rules first, AI proposals second)
+                           ↓
+           assessment.json  ←→  review screen (person decides)
+                           ↓
+      coverage / gaps / leftovers report   +   writer → target file
+```
+
+**Catalogue (hub).** About 100–130 small fields with stable IDs, e.g. `retention.period`, `rights.access.delivery`. Each has Finnish and English labels, a GDPR article and a description of what a sufficient answer contains. Relations to template fields are `exact`, `broader`, `narrower` or `partial`. For example, i2X combines access and portability, which TVA separates, so one source passage feeds several targets and is flagged for splitting.
+
+**Why EDPB as the base.** The EDPB template went to consultation from 14 April to 9 June 2026. Once it is finalised, national authorities are to adopt it as their only template or as a "meta-template" with which national templates are compatible [source]. The TVA file's download address suggests it was uploaded in December 2021, so it may well be replaced [judgement]. I found no final EDPB version, and the Finnish DPA's page does not mention one. The hub must therefore be versioned.
+
+**Template definitions** are data files (YAML), one per template version. They hold field locations, catalogue links, the guidance question, the reference column, capacity, reserved fields and the blank fingerprint. A document that does not match its known version is refused with an explanation.
+
+**Suggested technology:** Python; `python-docx` and `openpyxl` for *reading*; direct XML editing for *writing*; a local web page for review. The state is one JSON file, which is easy to diff and archive. No database in the first version.
+
+### Where AI is used, and how it is limited
+
+| Task | Method |
+|---|---|
+| Known template, known field | Rules. No AI needed |
+| Free text → catalogue fields | AI proposes, person confirms |
+| Is the answer sufficient? | AI compares with the field's criteria and lists what is missing |
+| Summaries, fi↔en translation | AI drafts, marked as draft |
+| Legal conclusions, risk scores, approval, DPO opinion | **Never AI** |
+
+- Every proposal must quote the source. Code checks that the quote exists word for word at that location, and unverified proposals are dropped. This proves the quote is real, not that it is relevant, so people still review.
+- Abstaining is a valid answer and is shown as such.
+- Source documents are untrusted data: text inside them must not be able to instruct the AI.
+- The rules-only mode must be useful by itself, so the tool works where AI is not allowed.
+
+### Data protection of the tool itself
+
+- DPIAs contain names, system architecture and security weaknesses, and often confidential supplier information. Processing is local by default.
+- Using an external AI service must be an explicit choice per document. It needs an approved service, an agreement and a retention setting.
+- The HUS file is filled in and carries author names and tracked-change metadata. Do not use it as test data or share it before that is cleared. Use a synthetic copy.
+- Check licences before distributing templates with the tool, particularly the commercial GDPR toolkit files and the internal-review i2X draft.
+
+## 5. Work plan
+
+Effort figures are rough guesses for one developer, excluding expert review.
+
+| Phase | Content | Done when | Effort |
+|---|---|---|---|
+| 0. Decide | Answer section 8; make one synthetic case; **hand-map it i2X → TVA** | A reference answer exists that an expert agrees with | 1–2 d |
+| 1. Safe writing | TVA definition; XML writer; blank fingerprint | A filled TVA opens in Excel with tabs, chart and formulas intact | 2–3 d |
+| 2. Rules-only transfer | Catalogue v0; i2X reader; reference mode; three reports | Synthetic case transfers; leftover counts add up | 4–6 d |
+| 3. Review screen | Accept, edit, move, reject; decision log | An expert completes the case without the developer | 3–5 d |
+| 4. AI proposals | Matching, sufficiency, quote check, abstaining | Beats phase 2 on the measures below | 3–5 d |
+| 5. More templates | Digi-HTA, HUS screening, TVA → i2X, then EDPB final | A new template needs a definition file, not code | 1–3 d each |
+| 6. Upkeep | Document diff, re-review of changed fields, THL 3h evidence links | Only affected fields reopen after an update | later |
+
+**Stop or rethink after phase 2** if an expert is not faster with the tool than by hand.
+
+### Measures
+
+- **Lost content: zero** source blocks unaccounted for.
+- **False "documented": the most harmful error.** Track separately and keep close to zero, even at the cost of more "partial".
+- Share of proposals accepted unchanged; precision and recall against the hand-mapped case.
+- Expert time per document, with and without the tool.
+- Must-pass traps: boilerplate left in, a bare "N/A", a contradiction, a missing retention period, more than 60 risks, an instruction to the AI hidden in the text.
+
+## 6. Viability
+
+**Strong points.** Overlap between full DPIA forms is large, because Article 35(7) sets the same core content. Finding gaps and leftovers is tedious and well suited to software. The result can be checked against its source.
+
+**Weak points.**
+- *Maintenance.* Each template version needs a definition. The tool pays off with a few stable templates and repeated use, not for one-off conversions.
+- *Looking finished.* A fully populated form can hide a shallow assessment. Coverage percentages encourage this, so I would show counts by status instead of one score.
+- *Context does not transfer.* Another organisation's DPIA describes its own role, legal basis and environment. A supplier's text moved into a controller's DPIA can be wrong while reading well. Legal basis, necessity and proportionality should default to "reassess" when the controller changes.
+- *The screening and requirement files transfer little.* HUS, THL 3h and DOC 2.4 are not alternative DPIA forms.
+- *Standardisation.* If national templates converge on EDPB, demand for pure conversion shrinks. Gap analysis, reuse and upkeep keep their value.
+
+**Conclusion.** I would build it, narrowly, and position it as *coverage and traceability* rather than *conversion*.
+
+## 7. Other ways software could help
+
+| Idea | Value | Effort | Comment |
+|---|---|---|---|
+| **A. Reference document / cross-walk** with no transfer | High | Low | Your second option. Phases 1–2 already deliver it. Best starting point |
+| **B. Assess a DPIA against the catalogue**, no target template | High | Low | Same engine: "what is missing here?" |
+| **C. One master record, many outputs** | Highest long term | High | Structured facts filled once, all forms generated. Where the hub leads if people accept a new way of working |
+| **D. Change monitoring** | High | Medium | DPIAs go stale. Show which fields a new version, processor or data type affects |
+| **E. Supplier pack → controller DPIA** | High | Medium | Extract facts from supplier documents, such as Digi-HTA answers; leave the judgement to the controller |
+| **F. Interview assistant** | Medium | Low | Turn gaps into questions per role: supplier, IT, DPO, clinical owner |
+| **G. Contradiction check across documents** | Medium–high | Medium | Retention or processors differing between DPIA, agreement and privacy notice |
+| **H. Risk and measure library** | Medium | Medium | Useful prompts, but encourages copy-paste risks |
+| **I. Screening assistant** | Medium | Low | HUS form or EDPB criteria. Person decides |
+| **J. Extend CNIL's PIA tool** | Uncertain | Medium | Open source (GPL-3.0), JSON import/export, custom questionnaire structures [source]. Alternative to a review screen of our own; I found nothing about arbitrary Word/Excel forms. Evaluate for half a day in phase 0 |
+| **K. Claude skill instead of an app** | Medium | Low | Quickest trial. Weaker guarantees unless the counting and quote checks run as code |
+
+**Recommendation:** A + B first, transfer as the next layer, then D and E. Keep C as the direction, without committing to it now.
+
+## 8. Questions to settle
+
+1. **Who is the main user?** A supplier answering many customers, a controller receiving supplier material, or a DPO reviewing? *My assumption: a supplier or consultant reusing one DPIA for several organisations.*
+2. **Is external AI allowed** for real documents, and which service? *Assumption: no, until decided; rules-only plus synthetic data.*
+3. **EDPB-based hub** or TVA as the hub? *Recommendation: EDPB.*
+4. **Is i2X → TVA the right first pair?** Do you have a filled i2X or TVA document that may be used?
+5. **Default mode:** reference, copy or summary? *Recommendation: reference.*
+6. **Does the recipient accept references**, and will they have access to the original? If not, copy mode becomes essential.
+7. **Language:** i2X is English, TVA Finnish. Keep the source language, or draft translations? *Recommendation: keep the source, offer marked drafts.*
+8. **Is the HUS file real or an example?** It decides how it may be used.
+9. **Form of the tool:** command line plus local web page, or a Claude skill first?
+
+## Sources
+
+- EDPB, Template for DPIA, public consultation: https://www.edpb.europa.eu/public-consultations/template-for-data-protection-impact-assessment_en
+- Finnish DPA, vaikutustenarviointi: https://tietosuoja.fi/vaikutustenarviointi
+- CNIL PIA tool: https://github.com/LINCnil/pia
+
+Not verified: whether a final EDPB template has been published elsewhere; whether the XML-edited workbook opens cleanly in Excel (checked with openpyxl only); the legal references and the gap table, which are a first pass by software and not legal advice.
