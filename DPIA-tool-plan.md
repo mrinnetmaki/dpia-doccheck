@@ -1,6 +1,6 @@
 # DPIA transfer tool: plan for discussion
 
-Status: draft 2, 2026-12-01. Main user decided: the **controller**, receiving supplier material. Nothing is implemented. Based only on the files in `06_työtiedostot`, plus the web sources listed at the end.
+Status: draft 3, 2026-12-01. Main user decided: the **controller**, receiving supplier material. AI policy decided: **approved AI by default, limited per document by supplier terms**. Nothing is implemented. Based only on the files in `06_työtiedostot`, plus the web sources listed at the end.
 
 Labels: **[checked]** = I tested it or read it in the files. **[source]** = from a cited page. **[judgement]** = my opinion.
 
@@ -139,9 +139,29 @@ source file → reader → blocks + locations
 ### Data protection of the tool itself
 
 - DPIAs contain names, system architecture and security weaknesses, and often confidential supplier information. Processing is local by default.
-- Using an external AI service must be an explicit choice per document. It needs an approved service, an agreement and a retention setting.
+- AI use follows the permission of each source document (below). The service itself must be approved by the controller, with agreed retention and no training on the content.
 - The HUS file is filled in and carries author names and tracked-change metadata. Do not use it as test data or share it before that is cleared. Use a synthetic copy.
 - Check licences before distributing templates with the tool, particularly the commercial GDPR toolkit files and the internal-review i2X draft.
+
+### AI permission per source document
+
+An approved AI service is the normal route, but a supplier's terms may restrict it. Permission therefore belongs to each document, not to the tool.
+
+| Permission | Meaning | What the tool does |
+|---|---|---|
+| **Allowed** | Terms checked, no restriction | Full AI proposals with the approved service |
+| **Restricted** | Allowed with conditions (e.g. a named service, EU only, local model only) | Uses only routes that meet the conditions, otherwise rules only |
+| **Prohibited** | Terms forbid it | Rules and manual assignment only |
+| **Not checked** (starting value) | Nobody has looked | Same as prohibited until a person decides |
+
+- Recorded with each decision: who decided, when, and on which clause or agreement. AI may not decide this, since reading the terms with AI may itself be what they forbid.
+- A standing decision per supplier or framework agreement can prefill new documents, so the check is not repeated for every file.
+- **Permission follows the content.** Quotes, summaries and reviewer-edited text keep their source's permission. A task combining several documents (e.g. the contradiction check) follows the strictest one, or leaves out restricted content and says so in the result.
+- File names and metadata of a restricted document are not sent either.
+- All AI calls go through one gateway in the code, which refuses content lacking permission and logs what was sent where. The log stores block IDs and hashes, not the text.
+- The report shows which fields were reviewed without AI, so that "no proposal" is not read as "nothing found".
+- Changing to a stricter permission stops further use, but cannot recall what was already sent. The log shows what that was.
+- Further option: a locally run model for restricted documents. It is useful only where terms limit *external* processing rather than AI in general. Suppliers can also be asked for permission, ideally as a standard term in procurement.
 
 ## 5. Work plan
 
@@ -153,7 +173,7 @@ Effort figures are rough guesses for one developer, excluding expert review.
 | 1. Safe writing | TVA definition; XML writer; blank fingerprint | A filled TVA opens in Excel with tabs, chart and formulas intact | 2–3 d |
 | 2. Rules-only transfer | Catalogue v0 with owner types; i2X and Digi-HTA readers; reference mode; three reports; supplier questions | Synthetic case transfers; leftover counts add up; no controller-only field is filled | 5–8 d |
 | 3. Review screen | Accept, edit, move, reject; decision log | An expert completes the case without the developer | 3–5 d |
-| 4. AI proposals | Matching, sufficiency, quote check, abstaining | Beats phase 2 on the measures below | 3–5 d |
+| 4. AI proposals | Permission gateway and log first; then matching, sufficiency, quote check, abstaining | Beats phase 2 on the measures below; a mixed pack with one prohibited document leaks nothing | 4–6 d |
 | 5. More formats | Free-form supplier Word and PDF; HUS screening; TVA → i2X; then EDPB final | A new template needs a definition file, not code | 1–3 d each |
 | 6. Upkeep | Document diff, re-review of changed fields, THL 3h evidence links | Only affected fields reopen after an update | later |
 
@@ -166,6 +186,7 @@ Effort figures are rough guesses for one developer, excluding expert review.
 - Share of proposals accepted unchanged; precision and recall against the hand-mapped case.
 - Expert time per document, with and without the tool.
 - **Controller-only fields filled from supplier text: zero.**
+- **Content sent to AI without permission: zero**, including through quotes, summaries and multi-document tasks.
 - Must-pass traps: a supplier's legal basis offered as the controller's, boilerplate left in, a bare "N/A", a contradiction, a missing retention period, more than 60 risks, an instruction to the AI hidden in the text.
 
 ## 6. Viability
@@ -202,7 +223,7 @@ Effort figures are rough guesses for one developer, excluding expert review.
 ## 8. Questions to settle
 
 1. **Main user: decided.** The controller, receiving supplier material.
-2. **Is external AI allowed** for real documents, and which service? *Assumption: no, until decided; rules-only plus synthetic data.*
+2. **AI policy: decided.** Approved AI by default, limited per document. Still open: which service is approved, and who checks supplier terms (procurement, legal or the DPO)?
 3. **EDPB-based hub** or TVA as the hub? *Recommendation: EDPB.*
 4. **What do suppliers actually send?** Filled forms, their own DPIAs, security whitepapers, contracts? This decides how much free-form reading is needed. Do you have a sample that may be used?
 5. **Default mode:** reference, copy or summary? *Recommendation: reference, plus a short summary written or accepted by the controller, so that the DPIA can be read on its own.*
