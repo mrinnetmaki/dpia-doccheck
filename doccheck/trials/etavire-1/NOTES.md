@@ -26,5 +26,5 @@ Two causes to fix:
    check cannot tell which question it answers. It should need its question.
 2. The rules should say that a "no" to whether something exists does not answer *how* it is done.
 
-Ready-made ticks: three of the answers rest on ticks that equal the form's examples or may do so;
-the report's warning was needed.
+Four answers rest on bare ticks: phases, accountability, right of access, staff training.
+The one for staff training ("☒Kyllä") equals the form's ready-made tick, so it may not be an answer at all.
