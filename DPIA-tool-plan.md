@@ -130,7 +130,7 @@ target definition → catalogue fields → search per field → proposals (rules
 
 **Target definitions** are data files (YAML), one per target template version. They hold field locations, catalogue links, the guidance question, the reference column, capacity, reserved fields and the blank fingerprint. A *target* file that does not match its known version is refused with an explanation. Sources are never refused for their format.
 
-**Suggested technology:** Python; `python-docx` and `openpyxl` for *reading*; direct XML editing for *writing*; a local web page for review. The state is one JSON file, which is easy to diff and archive. No database in the first version.
+**Suggested technology:** Python; `python-docx`, `openpyxl` and a PDF text library for *reading*; direct XML editing for *writing*; a local web page for review. The state is one JSON file, which is easy to diff and archive. No database in the first version.
 
 ### Where AI is used, and how it is limited
 
@@ -223,7 +223,7 @@ Effort figures are rough guesses for one developer, excluding expert review.
 
 | Idea | Value | Effort | Comment |
 |---|---|---|---|
-| **A. Reference document / cross-walk** with no transfer | High | Low | Your second option. Phases 1–2 already deliver it. Best starting point |
+| **A. Reference document / cross-walk** with no transfer | High | Low | Your second option. Phases 1–3 deliver it. Best starting point |
 | **B. Assess a DPIA against the catalogue**, no target template | High | Low | Same engine: "what is missing here?" |
 | **C. One master record, many outputs** | Highest long term | High | Structured facts filled once, all forms generated. Where the hub leads if people accept a new way of working |
 | **D. Change monitoring** | High | Medium | DPIAs go stale. Show which fields a new version, processor or data type affects |
@@ -232,9 +232,8 @@ Effort figures are rough guesses for one developer, excluding expert review.
 | **G. Contradiction check across documents** | Medium–high | Medium | Retention or processors differing between DPIA, agreement and privacy notice |
 | **H. Risk and measure library** | Medium | Medium | Useful prompts, but encourages copy-paste risks |
 | **I. Screening assistant** | Medium | Low | HUS form or EDPB criteria. Person decides |
-| **J. Extend CNIL's PIA tool** | Uncertain | Medium | Open source (GPL-3.0), JSON import/export, custom questionnaire structures [source]. Alternative to a review screen of our own; I found nothing about arbitrary Word/Excel forms. Evaluate for half a day in phase 0 |
+| **J. Extend CNIL's PIA tool** | Uncertain | Medium | Open source (GPL-3.0), JSON import/export, custom questionnaire structures [source]. Alternative to a review screen of our own; I found nothing about arbitrary Word/Excel forms. Evaluate for half a day in phase 0, before building the review screen |
 | **K. Claude skill instead of an app** | Medium–high | Low | Suits mixed formats and is the quickest trial. Weaker guarantees unless the counting and quote checks run as code |
-
 | **L. Structured intake form for suppliers** | High where accepted | Low | One short form generated from the catalogue, sent with the tender. Reduces variety at the source; suppliers may answer "see attachment", so it complements reading |
 
 **Recommendation:** A + B + E + L form the core, with F as the natural output (questions back to the supplier). Transfer is the next layer, then D and G. Keep C as the direction, without committing to it now.
