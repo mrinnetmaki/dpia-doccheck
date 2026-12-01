@@ -1,6 +1,7 @@
 # Draft field list for arm B. Sections follow EDPB v1.0; "X" marks our extensions.
 # owner: supplier = supplier fact, joint = both, controller = controller only.
 # sufficient: what an answer must contain to count as documented.
+# Product-specific evidence only for another version than the one bought: partial at most.
 fields:
 - {id: ctl.identity, section: "0.1", owner: controller, sufficient: "Controller's name and contact point"}
 - {id: ctl.dpo, section: "0.1", owner: controller, sufficient: "Controller's DPO and contact"}

@@ -1,6 +1,6 @@
 # DPIA records: plan for discussion
 
-Status: draft 7, 2026-12-01. Phase 0 test material built (`phase0/README.md`); the comparison has not been run. Section structure now checked against the official EDPB file. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
+Status: draft 8, 2026-12-01. Phase 0 material built and dry-run once (not a result); THL formats added. Section structure now checked against the official EDPB file. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
 
 Labels: **[checked]** = tested or read in the files of `06_työtiedostot`. **[source]** = from a cited page. **[judgement]** = opinion. Effort figures are guesses and exclude expert review.
 
@@ -75,6 +75,24 @@ Rules that follow:
 - Purpose, legal basis, necessity, proportionality, risk scores and approval are **controller only** and never filled from supplier text.
 - A supplier statement is a claim. Only a person marks it verified.
 - The supplier's version, modules and hosting must match what is being used.
+
+### THL forms as sources
+
+Some products have their information in these [checked in the blank forms]. They are sources, not master formats.
+
+| Form | Whose | What it gives the record | Caution |
+|---|---|---|---|
+| Järjestelmälomake (määräys 5/2024 liite 4, v32) | Supplier | Product, version, intended use, class, risk level, Kanta connections (basic sheet, about 35 rows); about 480 ID-coded requirements (191 functions, 130 data contents, 66 security, 97 digital service) | Answers are **codes**, not text: X met, M changed, U through another system, es not applicable, empty not met. M, U and es require an explanation; U may reveal another processor |
+| Profile 3h (liite 3h) | THL | Which requirements apply to a profile | A requirement is not evidence that it is met |
+| Riskiarviotyökalu (2024, v09) | Supplier | System risk level: points 8.3–35.5, limit 22.0 | Measures system risk, **not** risk to data subjects. Never carried to DPIA scores |
+| Tietoturvasuunnitelma (määräys 3/2024 liite 1) | **Our own organisation** | Training, access management, incidents, continuity, environments | Belongs in the organisation record; product-specific parts need confirming |
+
+Design consequences:
+
+- **A quote check is meaningless for a cell that contains "X".** Evidence must be able to point to a cell (sheet, requirement ID, column) and carry the requirement's title, its form version and the code's meaning. The check then compares the cell.
+- **Empty is an answer** in the system form: the requirement is not implemented. In other documents empty means unknown. The form's own legend must be applied.
+- These forms have stable IDs, so a **source profile** (requirement ID → EDPB field) is worthwhile here, unlike for free-form documents. Draft it with AI, review by an expert, then read it by code. The versions differ (3h is based on classification version 293, the system form on 403), so the profile must state its version.
+- A requirement met supports security or rights fields as "stated" or, where an external assessment exists, "evidence attached". It never settles them alone.
 
 ### Version of the EDPB template
 
@@ -183,6 +201,8 @@ One record, several generated versions:
 | 6. Upkeep | Supplier version updates; migration to the final EDPB version | Only affected items reopen | later |
 
 Phases 0–5: roughly 15–23 days. Useful from phase 2.
+
+**Dry run (not a result):** both AI arms passed all 17 traps, so the first pack is too easy to separate them. This weakly supports the light option for *finding* problems. It says nothing about keeping, comparing or exporting records. A harder pack, with THL forms, is needed before deciding.
 
 **Stop or change course**
 

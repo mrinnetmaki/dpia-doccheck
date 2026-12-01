@@ -1,7 +1,7 @@
 # Phase 0: does structure beat a simple prompt?
 
 Fictional product "Haavakaari" (wound follow-up), fictional controller. All
-companies and people are invented. **Status: material ready, nothing run.**
+companies and people are invented. **Status: dry run done (`key/dryrun/`, scorer only); the real comparison has not been run.**
 
 | Folder | Content | Who may see it |
 |---|---|---|
@@ -40,7 +40,7 @@ different, so blinding is only partial.
 - **Traps:** T01–T17, pass or fail. Critical: T03, T06, T08, T09, T13, T14.
 - **Fields:** as key, acceptable (note explains), too positive, too negative.
   *Too positive* = claimed documented when the key says otherwise.
-- **Leftovers:** four, listed or lost.
+- **Leftovers:** three, listed or lost.
 - **Invented:** claims or quotes without support in the pack.
 - **Time:** AI run, plus a person checking until they would rely on it.
 
@@ -60,6 +60,7 @@ different, so blinding is only partial.
   fields and prompt B, and prompt B warns about several trap types. A large B
   win here shows that instructions can work, not that they generalise. The
   unseen second product (phase 3) must be written by someone else.
+- **Too easy.** In the dry run both arms passed all 17 traps, so this pack cannot show a difference between them. A harder pack is needed before the real comparison.
 - One small product, short documents. Real packs are longer, and skipping is
   more likely there.
 - Status is a judgement in places. Notes list acceptable alternatives.

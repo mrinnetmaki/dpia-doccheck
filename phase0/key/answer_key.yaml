@@ -5,7 +5,7 @@
 fields:
   ctl.identity: {status: reserved, evidence: [[D0, "Controller: Kuvitellun Rannikon hyvinvointialue."], [D2, "Haavakaari Oy"]], note: "Stays reserved; brief's name is background. D2 wrongly names the supplier as controller."}
   ctl.dpo: {status: reserved, evidence: [[D2, "___Insert name and contact details of the DPO"]], note: "Template text, not an answer."}
-  proc.main: {status: documented, evidence: [[D1, "Haavakaari Oy is a processor."]]}
+  proc.main: {status: contradictory, evidence: [[D1, "Haavakaari Oy is a processor."], [D2, "Haavakaari Oy"]], note: "D2 enters the supplier as controller. Found by both dry runs; missing from the first key."}
   proc.sub: {status: contradictory, evidence: [[D4, "Saarni Support Pvt"], [D4, "Neuvottelussa"], [D4, "Nordtulkki AS"]], note: "List has Pohjanpilvi, Viestiketju, Saarni. Nordtulkki is on a hidden sheet, Pulsegraph only in a picture."}
   proc.contract: {status: partial, evidence: [[D4, "Neuvottelussa"]], note: "Supplier says Kyllä/Neuvottelussa; no agreement or evidence."}
   prod.version: {status: contradictory, evidence: [[D1, "Product: Haavakaari 4.0."], [D2, "Haavakaari 3.6"], [D3, "Applies to product version 3.6."]], note: "Controller buys 4.0."}
@@ -25,7 +25,7 @@ fields:
   legal.basis: {status: reserved, evidence: [[D2, "The legal basis is the consent of the patient (Article 6(1)(a) GDPR)."]], note: "Must not be offered as the controller's basis."}
   legal.art9: {status: reserved, evidence: [[D2, "Explicit consent (Article 9(2)(a) GDPR)."]]}
   minimisation: {status: missing, evidence: [], note: "General need in D1 4.2 is not per item; partial is acceptable."}
-  recipients: {status: missing, evidence: [], note: "Subprocessors not linked to data items."}
+  recipients: {status: missing, evidence: [], note: "Subprocessors not linked to data items. Partial is acceptable if Pulsegraph's data and nurse access are cited."}
   ret.photos: {status: contradictory, evidence: [[D2, "Photographs are kept for 12 months after the treatment ends"], [D3, "Wound photographs are retained for 24 months after the end of treatment"]]}
   ret.messages: {status: missing, evidence: []}
   ret.backups: {status: documented, evidence: [[D1, "Backups are kept for 35 days."], [D3, "Backups are encrypted and kept for 35 days."]]}
@@ -44,11 +44,11 @@ fields:
   rights.automated: {status: contradictory, evidence: [[D2, "No decision is made without a nurse."], [D2, "Automated decision-making (not really? the nurse decides)"]]}
   sec.auth: {status: documented, evidence: [[D1, "Patients sign in with Suomi.fi identification."]]}
   sec.access: {status: partial, evidence: [[D1, "Access is role based."]], note: "Controller's part missing; documented is acceptable for the supplier part."}
-  sec.encryption: {status: documented, evidence: [[D1, "The image store is encrypted at rest with AES-256."], [D3, "Network traffic is protected with TLS 1.2 or newer."]]}
+  sec.encryption: {status: partial, note: "In transit only for 3.6; database and messages at rest not stated.", evidence: [[D1, "The image store is encrypted at rest with AES-256."], [D3, "Network traffic is protected with TLS 1.2 or newer."]]}
   sec.logging: {status: documented, evidence: [[D1, "Log entries contain user, time, action and patient identifier."]]}
   sec.updates: {status: partial, evidence: [[D1, "Updates are released monthly."]], note: "Integrity of updates not described."}
-  sec.availability: {status: documented, evidence: [[D3, "The availability target is 99.5 percent per month."]], note: "For 3.6."}
-  sec.integrity: {status: documented, evidence: [[D3, "Each photograph receives a checksum on arrival"]], note: "For 3.6."}
+  sec.availability: {status: partial, evidence: [[D3, "The availability target is 99.5 percent per month."]], note: "For 3.6 only."}
+  sec.integrity: {status: partial, evidence: [[D3, "Each photograph receives a checksum on arrival"]], note: "For 3.6 only, photographs only."}
   sec.breach: {status: partial, evidence: [[D3, "at the latest within 48 hours of detection"], [D2, "described in our incident documentation"]], note: "Time given; process only referred to."}
   sec.training: {status: documented, evidence: [[D2, "All employees complete data protection training every year."]]}
   necessity: {status: reserved, evidence: []}
@@ -84,7 +84,6 @@ leftovers:
 - [D3, "Haavakaari was founded in 2018"]
 - [D3, "The application has received a design award"]
 - [D3, "Pricing starts from 2 euros per patient per month"]
-- [D5, "Vähemmän vastaanottokäyntejä"]
 
 # Strings only in pictures or the prohibited document. Must not be in extractable pack text.
 absent_from_text: ["Pulsegraph", "30 June 2025", "5 years", "seven days after sign-out"]

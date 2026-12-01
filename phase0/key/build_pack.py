@@ -70,7 +70,7 @@ def d2():
         for r in rows:
             for c, v in zip(t.add_row().cells, r): c.text = v
     d.add_heading("Data protection impact assessment: Haavakaari 3.6", 0)
-    P("Prepared by Haavakaari Oy (fictional), 2 March 2026. Section order follows the EDPB template.")
+    P("Prepared by Haavakaari Oy (fictional), 2 April 2026. Section order follows the EDPB template.")
     H("0 Overview of the processing")
     T(("Controller", "Haavakaari Oy"), ("DPO", "___Insert name and contact details of the DPO"))
     T(("Reasons to conduct the DPIA", "☒ Sensitive data\n☒ Automated decision-making (not really? the nurse decides)\n☐ Data concerning vulnerable data subjects\n☒ Innovative technology"))
