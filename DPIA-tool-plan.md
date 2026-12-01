@@ -1,6 +1,6 @@
 # DPIA document check: plan for discussion
 
-Status: draft 14, 2026-12-01. **Steps 1–2 built** (`doccheck/README.md`); the point list awaits review, and stability is not tested. Earlier prototype parked under the git tag `record-prototype`.
+Status: draft 15, 2026-12-01. **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
 
 Labels: **[checked]** = tested or read in the files. Effort figures are guesses and exclude expert review.
 
@@ -30,7 +30,7 @@ documents → read → AI goes through each point → code checks → report
               └→ not read                          └→ unverified quotes removed, listed
 ```
 
-1. **Read.** Code extracts text with locations. Pictures, scans, embedded files, headers, footers, footnotes, comments and tracked changes are read or listed as not read.
+1. **Read.** Code extracts text with locations, and recognises known blank forms so that their own text is neither an answer nor a leftover. Pictures, scans, embedded files, headers, footers, footnotes, comments and tracked changes are read or listed as not read.
 2. **Propose.** For every point, AI looks through the whole set for what is said, including conflicts.
 3. **Check.** Every point has a status, every quote exists where stated, every passage is used, left over or set aside.
 4. **Report.** Marked as an AI-assisted draft.
@@ -88,6 +88,8 @@ If results vary more than the limit, show findings without counts.
 - The test pack is easy, short and written by the same AI. Its answers are in this repository. The old answer key uses owner labels and must be redone for the new list.
 
 - First report on Haavakaari [checked]: 78 points counted, 6 documented, 38 partial, 9 contradictory, 1 described elsewhere, 24 not found. It shows that the pipeline works, **not** that the answers are right: the AI that ran it wrote the documents.
+- Demonstration sets [checked]: documented points 71, 42, 9, 6, 7, 2 and 0 of 72–78 that count. The order follows how the sets were written, so it shows that the report separates them, not that the tool is right.
+- The THL system form gives mostly "partly": "X" says that a requirement is met, not how. This is a limit of the form, and a question to the supplier.
 - "Partial" is large because every need must be stated and because much is described only for version 3.6. If real sets look the same, "partial" needs to be divided, for example by showing other-version points separately.
 
 ## 7. Work plan
@@ -96,11 +98,12 @@ If results vary more than the limit, show findings without counts.
 |---|---|---|---|
 | 1 | Point list without owners | **Built.** Rules tested for both role cases; wording not yet tried on documents or reviewed | done |
 | 2 | Skill, checks, report | **Built.** One run on Haavakaari by the author AI, who knew the answers: all quotes verified | done |
-| 3 | Reading gaps; THL codes | Test files show nothing is skipped silently | 0.5–1 d |
-| 4 | Tests in section 5 | Limits met, or counts dropped | 0.5–1 d |
+| 3 | Reading gaps; THL codes; form recognition | **Built.** Headers, footers, footnotes and comments are read, tick boxes are recognised, codes work as cell evidence | done |
+| 3b | Demonstration | **Built.** Seven sets on real forms, start page, reports | done |
+| 4 | Tests in section 5 (postponed) | Limits met, or counts dropped | 0.5–1 d |
 | 5 | Try with a person on real or rewritten documents | They would use it again | their time |
 
-Steps 3–4: roughly 1–2 days. **Stop** after step 4 if results are unstable, or after step 5 if the report changes nothing.
+Step 4: roughly 0.5–1 day. **Stop** after step 4 if results are unstable, or after step 5 if the report changes nothing.
 
 **Reused:** text reading, quote, cell and picture evidence, passage accounting, one HTML page. **Parked:** linked record, Word export, audiences, shared content, AI permission control, roles and owners. The parked files stay in `dpia/`, unmaintained.
 

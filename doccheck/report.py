@@ -51,12 +51,14 @@ def bar(c):
     total = sum(c[s] for s in COUNTED) or 1
     return "<div class=bar role=img aria-label='" + h(", ".join(f"{s} {c[s]}" for s in COUNTED)) + "'>" + "".join(f"<i class='k{k} w{max(1, round(100 * c[s] / total))}'></i>" for k, s in enumerate(COUNTED, 1) if c[s]) + "</div>"
 
-def html(r):
+def html(r, home=None, notice=None):
     H = {**heads(), "X": "Additions beyond EDPB"}; c = Counter(p["status"] for p in r["points"]); counted = sum(c[s] for s in COUNTED); qs = questions(r); o = []
     long_ = [x for x in r["leftovers"] if not x["short"]]; short = [x for x in r["leftovers"] if x["short"]]
     w = o.append; name = " ".join(x for x in (r["product"], r["version"]) if x) or "document set"
+    if home: w(f"<p><a href='{h(home)}'>All document sets</a></p>")
     w(f"<h1>Document check: {h(name)}</h1><p class=dim>{len(r['documents'])} documents against the EDPB DPIA template ({h(r['template'])}), point list version {r['points_version']}. AI-assisted draft; a person decides what to make of it.</p>")
     w("<p class=note><b>Documented means that the documents state it.</b> It does not mean that it is correct, sufficient or lawful. “Not found” does not mean that it has not been done. This is not a DPIA and not an approval.</p>")
+    if notice: w(f"<p class=note>{h(notice)}</p>")
     w("<nav><a href='#attention'>Attention</a><a href='#questions'>Open questions</a><a href='#points'>Point by point</a><a href='#left'>Leftovers</a><a href='#docs'>Documents</a></nav>")
     w(f"<h2>Coverage</h2><p>{counted} points apply or may apply. {c['documented']} documented, {c['partial']} partial, {c['contradictory']} contradictory, {c['described elsewhere']} described elsewhere, {c['not found']} not found."
       + (f" {c['not applicable']} not applicable." if c["not applicable"] else "") + (f" {c['not raised']} depend on something that the documents do not mention." if c["not raised"] else "") + "</p>" + bar(c))
@@ -82,10 +84,13 @@ def html(r):
             w("</details>")
     li = lambda xs: "<ul>" + "".join(f"<li>{h(x['text'])} <span class=dim>{h(x['doc'])}, {h(x['where'])}</span></li>" for x in xs) + "</ul>"
     w(f"<h2 id=left>Leftovers</h2><p>Content that no point uses: {len(long_)} passages" + (f", and {len(short)} short fragments such as headings and labels" if short else "") + ".</p>" + (li(long_) if long_ else "") + (f"<details><summary>Short fragments ({len(short)})</summary>{li(short)}</details>" if short else ""))
-    w("<h2 id=docs>Documents</h2><div class=wrap><table><thead><tr><th scope=col></th><th scope=col>File</th><th scope=col>Describes version</th><th scope=col>Notes</th></tr></thead><tbody>" + "".join(f"<tr><td>{d}</td><td>{h(x['file'])}</td><td>{h(x['version'] or 'not stated')}</td><td>{h('; '.join(x['notes']))}</td></tr>" for d, x in r["documents"].items()) + "</tbody></table></div>")
+    w("<h2 id=docs>Documents</h2><div class=wrap><table><thead><tr><th scope=col></th><th scope=col>File</th><th scope=col>Recognised form</th><th scope=col>Describes version</th><th scope=col>Notes</th></tr></thead><tbody>" + "".join(f"<tr><td>{d}</td><td>{h(x['file'])}</td><td>{h(x.get('form') or '')}</td><td>{h(x['version'] or 'not stated')}</td><td>{h('; '.join(x['notes']))}</td></tr>" for d, x in r["documents"].items()) + "</tbody></table></div>")
     if r["removed"]: w(f"<details><summary>Removed by the check ({len(r['removed'])})</summary><ul>" + "".join(f"<li>{h(x['where'])}: {h(x['why'])} <span class=dim>{h(json.dumps(x.get('evidence') or x.get('answer'), ensure_ascii=False)[:200])}</span></li>" for x in r["removed"]) + "</ul></details>")
+    return page(f"Document check: {name}", "".join(o))
+
+def page(title, body):
     css = CSS + WIDTH; sha = base64.b64encode(hashlib.sha256(css.encode()).digest()).decode()
-    return f"<!doctype html><html lang=en><head><meta charset=utf-8><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'sha256-{sha}'; base-uri 'none'; form-action 'none'\"><meta name=viewport content='width=device-width,initial-scale=1'><title>Document check: {h(name)}</title><style>{css}</style></head><body><main>{''.join(o)}</main></body></html>"
+    return f"<!doctype html><html lang=en><head><meta charset=utf-8><meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'sha256-{sha}'; base-uri 'none'; form-action 'none'\"><meta name=viewport content='width=device-width,initial-scale=1'><title>{h(title)}</title><style>{css}</style></head><body><main>{body}</main></body></html>"
 
 if __name__ == "__main__":
     r = json.loads((Path(sys.argv[1]) / "result.json").read_text(encoding="utf-8"))

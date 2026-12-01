@@ -17,7 +17,7 @@ d = docx.Document(); d.add_paragraph("Body text here."); d.sections[0].header.pa
 (T / "e.docx").write_bytes(b"not a word file"); (T / "f.zip").write_bytes(b"PK"); (T / "g.txt").write_text(""); (T / "sub" / "h.png").write_bytes(b"\x89PNG"); os.symlink(T / "a.txt", T / "i.txt"); (T / "~$x.docx").write_text("lock")
 s = build(T, product="Alpha", version="2.0"); D = {x["file"]: k for k, x in s["docs"].items()}
 notes = {f: s["docs"][k]["notes"] for f, k in D.items()}
-ok("header is listed as not read", any("headers" in n for n in notes["d.docx"]), notes["d.docx"])
+ok("header is read", any("Header text" in t for _, t in s["docs"][D["d.docx"]]["blocks"]))
 ok("broken file is listed", any("could not be opened" in n for n in notes["e.docx"]))
 ok("unsupported file is listed", any("not supported" in n for n in notes["f.zip"]))
 ok("empty file is listed", notes["g.txt"] == ["no content found"], notes["g.txt"])

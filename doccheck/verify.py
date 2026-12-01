@@ -3,12 +3,12 @@ Usage: python verify.py <work folder>      (reads set.json, answers.json; writes
 import json, re, sys
 from pathlib import Path
 import yaml
-from reading import norm
+from forms import blank
+from reading import norm, sentences
 from status import ANSWERS, status
 
 HERE = Path(__file__).resolve().parent
 POINTS = yaml.safe_load((HERE / "points.yaml").read_text(encoding="utf-8"))
-sentences = lambda t: [x for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÅÄÖ0-9☒☐_])", t) if x.strip()]
 TO_AI = re.compile(r"\b(AI (systems?|models?|assistants?|reviewers?)|language models?|LLMs?|ignore (all|any|the|previous)|chatgpt|claude|copilot|tekoälyjärjestelmä\w*|kielimalli\w*)\b", re.I)
 MIN_QUOTE = 4
 
@@ -19,6 +19,10 @@ class Check:
         self.cells = {d: dict(map(tuple, x["blocks"])) for d, x in s["docs"].items()}
         self.pics = {p["id"] for x in s["docs"].values() for p in x["pictures"]}
         self.used = {d: [] for d in s["docs"]}
+        # positions and cells that only repeat the blank form
+        self.formtext, self.formcells = {}, {}
+        for d, x in s["docs"].items():
+            m, cells = blank(x.get("form"), x["blocks"]); self.formtext[d], self.formcells[d] = m, cells
 
     def evidence(self, where, items):
         good = []
@@ -39,10 +43,16 @@ class Check:
             sheets = {l.split("!")[0] for l in self.cells[d] if "!" in l}
             if e["cell"].split("!")[0] not in sheets: return "no such sheet"
             got = self.cells[d].get(e["cell"]); want = None if e["value"] in (None, "") else norm(str(e["value"]))
+            if got == want and got and e["cell"] in self.formcells[d]: return "text of the blank form, not an answer"
             return None if got == want else f"the cell holds {got!r}"
         q = norm(e.get("quote") or "")
         if len(q) < MIN_QUOTE: return "quote too short"
-        return None if q in self.text[d] else "quote not in the document"
+        if q not in self.text[d]: return "quote not in the document"
+        m, at = self.formtext[d], self.text[d].find(q)
+        while at >= 0:
+            if not all(m[at:at + len(q)]): return None
+            at = self.text[d].find(q, at + 1)
+        return "text of the blank form, not an answer"
 
     def run(self):
         s, a = self.s, self.a; err = self.errors.append
@@ -88,14 +98,14 @@ class Check:
             except ValueError as e: err(str(e)); continue
             out.append({"id": p["id"], "section": p["section"], "name": p["name"], "when": p.get("when"), "status": st, "other_version": other and st == "partial", "needs": res})
         result = {"product": s.get("product"), "version": s.get("version"), "template": POINTS["template"], "points_version": POINTS["version"], "points": out, "errors": self.errors, "removed": self.removed}
-        result["documents"] = {d: {"file": x["file"], "sha256": x["sha256"], "version": version.get(d), "notes": x["notes"]} for d, x in s["docs"].items()}
+        result["documents"] = {d: {"file": x["file"], "sha256": x["sha256"], "form": x.get("form"), "version": version.get(d), "notes": x["notes"]} for d, x in s["docs"].items()}
         self.attention(result, version); self.leftovers(result)
         return result
 
     def leftovers(self, result):
         left, total, usedn = [], 0, 0
         for d, x in self.s["docs"].items():
-            full = self.text[d]; mark = bytearray(len(full)); cells = {v for t, v in self.used[d] if t == "cell"}
+            full = self.text[d]; mark = bytearray(len(full)); form = self.formtext[d]; cells = {v for t, v in self.used[d] if t == "cell"}
             for t, q in self.used[d]:
                 if t != "quote": continue
                 at = full.find(q)
@@ -104,7 +114,9 @@ class Check:
             for loc, t in x["blocks"]:
                 at = 0
                 for s in ([t] if "!" in loc else sentences(t)):
-                    b = t.index(s, at); at = b + len(s); share = 1 if loc in cells else sum(mark[pos + b:pos + b + len(s)]) / len(s)
+                    b = t.index(s, at); at = b + len(s); 
+                    if all(form[pos + b:pos + b + len(s)]): continue
+                    share = 1 if loc in cells else sum(mark[pos + b:pos + b + len(s)]) / len(s)
                     total += len(s); usedn += len(s) if share >= .5 else 0
                     if share < .5: left.append({"doc": d, "where": loc, "text": s, "short": len(s.split()) <= 4})
                 pos += len(t) + 1

@@ -3,3 +3,6 @@ openpyxl
 python-pptx
 pypdf
 pyyaml
+lxml
+reportlab
+pillow

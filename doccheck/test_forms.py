@@ -1,0 +1,49 @@
+"""Run: python test_forms.py (a made-up form; the real ones are not in git)"""
+import sys, tempfile
+from pathlib import Path
+import docx, openpyxl
+import forms
+from prepare import build
+from verify import POINTS, verify
+bad = 0
+def ok(n, c, why=""):
+    global bad; bad += not c; print("PASS" if c else "FAIL", n, "" if c else why)
+T = Path(tempfile.mkdtemp()); forms.FILE = T / "f.json"
+Q = [f"Question number {i}: describe topic {i}. Use at most {i} lines." for i in range(1, 16)]
+def form(path, answers):
+    d = docx.Document()
+    for i, q in enumerate(Q):
+        d.add_paragraph(q)
+        if i in answers: d.add_paragraph(answers[i])
+    d.sections[0].header.paragraphs[0].text = "Form header"; d.save(path)
+def sheet(path, cells):
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = "S"
+    for i in range(1, 16): ws[f"A{i}"], ws[f"B{i}"] = f"TV{i:02}", f"Requirement {i}"
+    for k, v in cells.items(): ws[k] = v
+    wb.save(path)
+(T / "blank").mkdir(); form(T / "blank/a.docx", {}); sheet(T / "blank/b.xlsx", {})
+from reading import read
+import json
+forms.FILE.write_text(json.dumps({n: {"type": p.suffix, "prints": sorted(forms.prints(read(p)[0]))} for n, p in (("Form A", T / "blank/a.docx"), ("Form B", T / "blank/b.xlsx"))})); forms._known = None
+(T / "set").mkdir(); form(T / "set/a.docx", {2: "The controller is Esimerkki Oy.", 5: "Question number 1: describe topic 1."}); sheet(T / "set/b.xlsx", {"C3": "X", "B4": "Requirement 4 changed"})
+(T / "set/c.txt").write_text("Question number 1: describe topic 1. Ordinary text.", encoding="utf-8")
+s = build(T / "set"); a, b, c = "D1", "D2", "D3"
+ok("filled forms are recognised", s["docs"][a]["form"] == "Form A" and s["docs"][b]["form"] == "Form B")
+ok("other files are not", s["docs"][c]["form"] is None)
+ok("header is read", any("Form header" in t for _, t in s["docs"][a]["blocks"]))
+blank_ = {"points": [{"id": p["id"], "needs": [{"answer": "not stated"} for _ in p["needs"]]} for p in POINTS["points"]]}
+r = verify(s, blank_); left = [x["text"] for x in r["leftovers"]]
+ok("form text is not left over, answers are", "The controller is Esimerkki Oy." in left and not any(t.split(". ")[0] + "." in left for t in Q[1:]), left[:5])
+ok("only filled or changed cells are left over", sorted(x["where"] for x in r["leftovers"] if x["doc"] == b) == ["S!B4", "S!C3"])
+def one(e):
+    x = {"points": [dict(p) for p in blank_["points"]]}; x["points"][0] = {"id": "controller", "needs": [{"answer": "stated", "evidence": [e]}, {"answer": "not stated"}]}
+    return verify(s, x)["points"][0]["status"]
+ok("an answer counts", one({"doc": a, "quote": "The controller is Esimerkki Oy."}) == "partial")
+ok("form text does not count as an answer", one({"doc": a, "quote": "Question number 3: describe topic 3."}) == "not found")
+ok("form text over two sentences does not count", one({"doc": a, "quote": "Question number 3: describe topic 3. Use at most 3 lines."}) == "not found")
+ok("form text over two paragraphs does not count", one({"doc": a, "quote": "Use at most 7 lines. Question number 8: describe topic 8."}) == "not found")
+ok("same text in another file counts", one({"doc": c, "quote": "Question number 1: describe topic 1."}) == "partial")
+ok("a filled cell counts", one({"doc": b, "cell": "S!C3", "value": "X"}) == "partial")
+ok("a cell of the blank form does not", one({"doc": b, "cell": "S!B5", "value": "Requirement 5"}) == "not found")
+ok("an empty cell still can", one({"doc": b, "cell": "S!C5", "value": None}) == "partial")
+print(bad, "failures"); sys.exit(bool(bad))

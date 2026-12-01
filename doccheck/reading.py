@@ -1,16 +1,30 @@
 """Reads a document into (location, text) blocks, pictures, and notes on what was not read."""
-import re, zipfile
+import re, warnings, zipfile
+from xml.sax.saxutils import unescape
 from pathlib import Path
 import docx, openpyxl, pptx, pypdf
+from docx.oxml import parse_xml
 from docx.oxml.ns import qn
 
 norm = lambda t: re.sub(r"\s+", " ", t).strip()
+sentences = lambda t: [x for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÅÄÖ0-9☒☐_])", t) if x.strip()]
+BOX = {("wingdings 2", "2A"): "☐", ("wingdings 2", "52"): "☒", ("wingdings 2", "53"): "☒", ("wingdings", "A8"): "☐", ("wingdings", "6F"): "☐", ("wingdings", "FE"): "☒", ("wingdings", "FD"): "☒", ("wingdings", "FC"): "☒"}
+
+def _sym(e):
+    return BOX.get(((e.get(qn("w:font")) or "").lower(), (e.get(qn("w:char")) or "").upper()[-2:]), "")
+
+def _ptext(p):
+    out = []
+    for e in p.iter(qn("w:t"), qn("w:br"), qn("w:tab"), qn("w:cr"), qn("w:sym")):
+        out.append(e.text or "" if e.tag == qn("w:t") else _sym(e) if e.tag == qn("w:sym") else " ")
+    return "".join(out)
 IMAGES = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff"}
 PLAIN = {".txt", ".md", ".csv"}
 
 def read(path):
     """-> blocks, pictures [(where, extension, bytes)], notes [str]. Never raises for a bad file."""
     blocks, pics, notes, ext = [], [], [], path.suffix.lower()
+    warnings.simplefilter("ignore")
     try:
         {".docx": _docx, ".xlsx": _xlsx, ".pptx": _pptx, ".pdf": _pdf}.get(ext, _other)(path, blocks, pics, notes)
     except Exception as e:
@@ -37,15 +51,20 @@ def _embedded(path, notes):
 def _docx(path, blocks, pics, notes):
     d = docx.Document(path); body = d.element.body
     for i, p in enumerate(body.iter(qn("w:p")), 1):
-        t = "".join(e.text or "" if e.tag == qn("w:t") else " " for e in p.iter(qn("w:t"), qn("w:br"), qn("w:tab"), qn("w:cr")))
-        blocks.append((f"paragraph {i}", t))
+        blocks.append((f"paragraph {i}", _ptext(p)))
     seen = set()
     for b in body.iter(qn("a:blip")):
         rid = b.get(qn("r:embed"))
         if rid and rid in d.part.rels and rid not in seen and not d.part.rels[rid].is_external:
             seen.add(rid); part = d.part.rels[rid].target_part; pics.append((f"picture {len(seen)}", Path(str(part.partname)).suffix, part.blob))
     if any(True for _ in body.iter(qn("w:del"))): notes.append("deleted text in tracked changes")
-    for pat, what in ((r"word/(header|footer)\d*\.xml$", "headers or footers"), (r"word/(footnotes|endnotes)\.xml$", "footnotes or endnotes"), (r"word/comments.*\.xml$", "comments")): _parts(path, notes, pat, what)
+    z = zipfile.ZipFile(path); seen_text = set()
+    for n in sorted(z.namelist()):
+        m = re.fullmatch(r"word/(header|footer|footnotes|endnotes|comments)(\d*)\.xml", n)
+        if not m: continue
+        for i, p in enumerate(parse_xml(z.read(n)).iter(qn("w:p")), 1):
+            t = norm(_ptext(p))
+            if t and (m.group(1), t) not in seen_text: seen_text.add((m.group(1), t)); blocks.append((f"{m.group(1)}{m.group(2)} {i}", t))
     _embedded(path, notes)
 
 def _xlsx(path, blocks, pics, notes):
@@ -58,7 +77,16 @@ def _xlsx(path, blocks, pics, notes):
                 if c.value is not None: blocks.append((f"{ws.title}{hidden}!{c.coordinate}", str(c.value)))
                 elif raw[ws.title][c.coordinate].data_type == "f": notes.append(f"formula without a saved value: {ws.title}!{c.coordinate}")
         for n, im in enumerate(getattr(ws, "_images", []), 1): pics.append((f"{ws.title} picture {n}", "." + (im.format or "png"), im._data()))
-    _parts(path, notes, r"xl/(drawings/drawing|comments|threadedComments/)", "text boxes or comments"); _embedded(path, notes)
+        for row in raw[ws.title].iter_rows():
+            for c in row:
+                if c.comment and c.comment.text: blocks.append((f"{ws.title}{hidden} comment {c.coordinate}", c.comment.text))
+    z = zipfile.ZipFile(path); seen = set()
+    for n in sorted(z.namelist()):
+        if re.fullmatch(r"xl/drawings/drawing\d+\.xml", n):
+            for sp in re.findall(r"<(?:\w+:)?txBody>.*?</(?:\w+:)?txBody>", z.read(n).decode("utf-8", "replace"), re.S):
+                t = norm(unescape("".join(re.findall(r"<a:t>([^<]*)", sp))))
+                if t and t not in seen: seen.add(t); blocks.append((f"text box {len(seen)}", t))
+    _parts(path, notes, r"xl/threadedComments/", "threaded comments"); _embedded(path, notes)
 
 def _pptx(path, blocks, pics, notes):
     def walk(shapes, n):
