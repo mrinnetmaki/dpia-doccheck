@@ -1,0 +1,1053 @@
+{
+ "documents": [],
+ "pictures": [],
+ "suspicious": [],
+ "points": [
+  {
+   "id": "controller",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "joint",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ],
+   "condition": "not stated"
+  },
+  {
+   "id": "dpo",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "processors",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "subprocessors",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "processing-name",
+   "needs": [
+    {
+     "answer": "stated",
+     "say": "The object of the assessment is named Etävire, a video service for remote rehabilitation.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Arvioinnin kohde: Etävire, etäkuntoutuksen videopalvelu (kuvitteellinen)."
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "planning",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "dpia-version",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "partly",
+     "say": "The needs assessment (D1) is dated 3.11.2026; completion or approval of the DPIA itself is not stated.",
+     "any_version": true,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Projektipäällikkö, 3.11.2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dpia-team",
+   "needs": [
+    {
+     "answer": "partly",
+     "say": "The needs assessment (D1) gives a project manager as its author; no name is given, and participants in the DPIA itself are not stated.",
+     "any_version": true,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Projektipäällikkö, 3.11.2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dpia-references",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "dpia-reasons",
+   "needs": [
+    {
+     "answer": "stated",
+     "say": "The needs assessment (D1) says a DPIA is to be made because health data are processed extensively; processing of sensitive data and of data on vulnerable persons is also ticked.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Kyllä, koska käsitellään terveystietoja laajasti."
+      },
+      {
+       "doc": "D1",
+       "quote": "☒Arkaluonteisten tietojen käsittely"
+      },
+      {
+       "doc": "D1",
+       "quote": "☒ Heikossa asemassa olevien henkilötietojen käsittely"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dpia-scope",
+   "needs": [
+    {
+     "answer": "partly",
+     "say": "The needs assessment (D1) names the Etävire video service for remote rehabilitation as the object of the assessment; which parts or processing operations are included is not stated.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Arvioinnin kohde: Etävire, etäkuntoutuksen videopalvelu (kuvitteellinen)."
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "dpia-publication",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "data-items",
+   "needs": [
+    {
+     "answer": "elsewhere",
+     "say": "D1 refers to a project plan, which is not in the set, for the personal data processed.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Henkilötiedot: ks. projektisuunnitelma."
+      }
+     ]
+    },
+    {
+     "answer": "stated",
+     "say": "D1 says that sensitive data is processed and that health data is processed extensively.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "käsitellään terveystietoja laajasti"
+      },
+      {
+       "doc": "D1",
+       "quote": "☒Arkaluonteisten tietojen käsittely"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-subjects",
+   "needs": [
+    {
+     "answer": "partly",
+     "say": "D1 says that data of persons in a vulnerable position is processed and D2 mentions customers (rehabilitees) and physiotherapists as users; the groups whose data is processed are not listed.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Heikossa asemassa olevien henkilötietojen käsittely"
+      },
+      {
+       "doc": "D2",
+       "quote": "Asiakas avaa videoyhteyden tabletilla, ja fysioterapeutti ohjaa liikkeet."
+      }
+     ]
+    },
+    {
+     "answer": "stated",
+     "say": "D1 has ticked that personal data of persons in a vulnerable position is processed, without naming the groups.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "☒ Heikossa asemassa olevien henkilötietojen käsittely"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "purposes",
+   "needs": [
+    {
+     "answer": "elsewhere",
+     "say": "D1 refers to a project plan, which is not in the set, for the purpose of use.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Käyttötarkoitus: ks. projektisuunnitelma."
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "secondary",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "nature",
+   "needs": [
+    {
+     "answer": "partly",
+     "say": "D2 describes an encrypted video connection opened on a tablet, with exercise videos that can be recorded; other handling of the data and the technology in more detail are not described.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Asiakas avaa videoyhteyden tabletilla, ja fysioterapeutti ohjaa liikkeet."
+      },
+      {
+       "doc": "D2",
+       "quote": "Harjoitusvideot voidaan tallentaa."
+      },
+      {
+       "doc": "D2",
+       "quote": "Videoyhteys on salattu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "needs": [
+    {
+     "answer": "stated",
+     "say": "D1 describes Etävire as a video service for remote rehabilitation, and D2 says it brings a physiotherapist to the user's living room.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "Etävire, etäkuntoutuksen videopalvelu"
+      },
+      {
+       "doc": "D2",
+       "quote": "Etävire tuo fysioterapeutin olohuoneeseesi."
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "cross-border",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "transfers",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "phases",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "partly",
+     "say": "D2 says that exercise videos can be recorded; how and where data is stored is not said, and D1 marks the storage location as not yet known.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Harjoitusvideot voidaan tallentaa."
+      },
+      {
+       "doc": "D1",
+       "quote": "☒Ei vielä tiedossa"
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "means",
+   "needs": [
+    {
+     "answer": "partly",
+     "say": "D2 mentions a tablet and an encrypted video connection; other systems and components are not named.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Asiakas avaa videoyhteyden tabletilla"
+      },
+      {
+       "doc": "D2",
+       "quote": "Videoyhteys on salattu."
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "codes",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "legal-basis",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "special-ground",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ],
+   "condition": "met"
+  },
+  {
+   "id": "necessity-data",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "recipients",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "retention",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "retention-other",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "fairness",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "transparency",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "purpose-limitation",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "minimisation",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "accuracy",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "storage-limitation",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "confidentiality",
+   "needs": [
+    {
+     "answer": "partly",
+     "say": "The brochure (D2) says the video connection is encrypted; the protection of stored data and measures for integrity are not described.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Videoyhteys on salattu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accountability",
+   "needs": [
+    {
+     "answer": "partly",
+     "say": "D1 says security documents exist in part, a DPIA is to be made, and the needs assessment was drawn up by the project manager on 3.11.2026; audits and the division of responsibilities are not described.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "☒Osittain"
+      },
+      {
+       "doc": "D1",
+       "quote": "Kyllä, koska käsitellään terveystietoja laajasti."
+      },
+      {
+       "doc": "D1",
+       "quote": "Projektipäällikkö, 3.11.2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "information",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "right-access",
+   "needs": [
+    {
+     "answer": "stated",
+     "say": "The needs assessment (D1) answers No to whether data subjects can be given their data on request, and describes no process.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "☐Kyllä\n☒Ei"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "right-portability",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "right-rectification",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "right-erasure",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "right-objection",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "right-restriction",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "automated",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "consent",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ],
+   "condition": "not stated"
+  },
+  {
+   "id": "processor-contracts",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ],
+   "condition": "not stated"
+  },
+  {
+   "id": "transfer-safeguards",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ],
+   "condition": "not stated"
+  },
+  {
+   "id": "by-design",
+   "needs": [
+    {
+     "answer": "partly",
+     "say": "The brochure (D2) says the video connection is encrypted; other design choices that protect data are not described.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Videoyhteys on salattu."
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "sec-authentication",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "sec-access",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "sec-encryption",
+   "needs": [
+    {
+     "answer": "stated",
+     "say": "The brochure (D2) says that the video connection is encrypted.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Videoyhteys on salattu."
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "sec-logging",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "sec-updates",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "sec-continuity",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "sec-breach",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "sec-people",
+   "needs": [
+    {
+     "answer": "stated",
+     "say": "The screening form (D1) answers yes to whether the service provider has ensured its staff's competence in information security and data protection; it does not describe the training.",
+     "any_version": true,
+     "evidence": [
+      {
+       "doc": "D1",
+       "quote": "☒Kyllä"
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "sec-assurance",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "contract-end",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "impacts",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "necessity",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "proportionality",
+   "needs": [
+    {
+     "answer": "stated",
+     "say": "The brochure (D2), under what customers say, states that people in rehabilitation enjoy the service and that travel is reduced.",
+     "any_version": false,
+     "evidence": [
+      {
+       "doc": "D2",
+       "quote": "Kuntoutujat viihtyvät ja matkat vähenevät."
+      }
+     ]
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "abnormal",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "risk-method",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "inherent-risk",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "risk-measures",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "residual-risk",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "risk-plan",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "dpo-advice",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "subject-views",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "decision",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "x-identity-code",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "x-criminal",
+   "needs": [
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "x-ai-use",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ]
+  },
+  {
+   "id": "x-ai-accuracy",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ],
+   "condition": "not stated"
+  },
+  {
+   "id": "x-ai-training",
+   "needs": [
+    {
+     "answer": "not stated"
+    },
+    {
+     "answer": "not stated"
+    }
+   ],
+   "condition": "not stated"
+  }
+ ]
+}

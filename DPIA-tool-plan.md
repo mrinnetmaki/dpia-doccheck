@@ -1,6 +1,6 @@
 # DPIA document check: plan for discussion
 
-Status: draft 17, 2026-12-01. **Local app built** (`doccheck/Document Check.command`). **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
+Status: draft 18, 2026-12-01. **Local app built** (`doccheck/Document Check.command`). **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
 
 Labels: **[checked]** = tested or read in the files. Effort figures are guesses and exclude expert review.
 
@@ -91,6 +91,7 @@ If results vary more than the limit, show findings without counts.
 - Demonstration sets [checked]: documented points 71, 42, 9, 6, 7, 2 and 0 of 72–78 that count. The order follows how the sets were written, so it shows that the report separates them, not that the tool is right.
 - The HUS screening form is probably a template with example content, not a filled form as drafts 1–10 said. It names people only in its metadata and tracked changes. The demonstration uses a cleaned copy.
 - The THL system form gives mostly "partly": "X" says that a requirement is met, not how. This is a limit of the form, and a question to the supplier.
+- First real run (Etävire, one run) [checked]: worked end to end in 91 seconds, all quotes real, same status on 67 of 79 points as the prepared answers, several of which were themselves too strict. One false *documented*: a ticked "no" taken as an answer to *how*. Verified quotes do not prevent this.
 - "Partial" is large because every need must be stated and because much is described only for version 3.6. If real sets look the same, "partial" needs to be divided, for example by showing other-version points separately.
 
 ## 7. Work plan
@@ -101,7 +102,7 @@ If results vary more than the limit, show findings without counts.
 | 2 | Skill, checks, report | **Built.** One run on Haavakaari by the author AI, who knew the answers: all quotes verified | done |
 | 3 | Reading gaps; THL codes; form recognition | **Built.** Headers, footers, footnotes and comments are read, tick boxes are recognised, codes work as cell evidence | done |
 | 3b | Demonstration | **Built.** Seven sets on real forms, start page, reports | done |
-| 3c | Local app | **Built.** Runs on one computer, opens in the browser; three ways to get answers. Not yet run with a real AI | done |
+| 3c | Local app | **Built.** Runs on one computer, opens in the browser; three ways to get answers. Run once with a real AI (`doccheck/trials/etavire-1`) | done |
 | 4 | Tests in section 5 (postponed) | Limits met, or counts dropped | 0.5–1 d |
 | 5 | Try with a person on real or rewritten documents | They would use it again | their time |
 
