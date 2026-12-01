@@ -118,7 +118,7 @@ target definition → catalogue fields → search per field → proposals (rules
          coverage / gaps / leftovers / questions   +   writer → target file
 ```
 
-**Generic reader.** Word, Excel, PowerPoint, text PDF, HTML and plain text in the first version. It recognises structure rather than templates: headings, question–answer pairs, two-column tables, checkbox groups, label–value cells. Its confidence is kept, and the original location can always be opened. Local OCR later, with its output marked as such.
+**Generic reader.** Word, Excel, text PDF and plain text first; PowerPoint, HTML and OCR in phase 5. Until then those files appear on the *not read* list. It recognises structure rather than templates: headings, question–answer pairs, two-column tables, checkbox groups, label–value cells. Its confidence is kept, and the original location can always be opened. OCR runs locally and its output is marked as such.
 
 **Search without AI.** Each catalogue field carries Finnish and English terms, synonyms and article numbers. A local text search ranks passages per field. This makes manual assignment practical for documents where AI is not permitted: the reviewer picks from a ranked list instead of reading from page 1.
 
