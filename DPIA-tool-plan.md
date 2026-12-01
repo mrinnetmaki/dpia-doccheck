@@ -1,6 +1,6 @@
 # DPIA transfer tool: plan for discussion
 
-Status: draft 3, 2026-12-01. Main user decided: the **controller**, receiving supplier material. AI policy decided: **approved AI by default, limited per document by supplier terms**. Nothing is implemented. Based only on the files in `06_työtiedostot`, plus the web sources listed at the end.
+Status: draft 4, 2026-12-01. Main user decided: the **controller**, receiving supplier material. AI policy decided: **approved AI by default, limited per document by supplier terms**. Input decided: **any format, none dominant**; the templates in the folder are examples. Nothing is implemented. Based only on the files in `06_työtiedostot`, plus the web sources listed at the end.
 
 Labels: **[checked]** = I tested it or read it in the files. **[source]** = from a cited page. **[judgement]** = my opinion.
 
@@ -8,19 +8,19 @@ Labels: **[checked]** = I tested it or read it in the files. **[source]** = from
 
 1. **The tool is viable as a transfer-and-gap assistant with human review.** It is not viable as an unattended converter. The templates differ in what they ask, how finely they ask it, and how they score risk. [judgement]
 2. **Make the reference mode the default.** Of the TVA tool's 77 narrative answer fields, 64 have a ready-made column, "Viittaus dokumentaatioon muualla". "Refer to the original" and "copy the content" can therefore be one pipeline with a per-field choice. [checked]
-3. **Use a neutral field catalogue as the hub, not the TVA template.** Every template maps once to the catalogue. Changing the primary target then means adding a template definition, not rewriting mappings. I suggest basing the catalogue on the EDPB DPIA template (section 4).
+3. **Define targets precisely, accept any source.** A target template needs an exact definition. Sources are read generically, because no supplier format is more usual than another. Between them is a neutral field catalogue, so the primary target can change. I suggest basing it on the EDPB DPIA template (section 4).
 4. **Treat "where does the source content not fit" as a first-class result.** It is the hardest check for a person to do by hand, and silently losing content is the worst failure of a tool like this.
 5. **Separate what the supplier can state from what the controller must decide.** This is the central rule now that the user is a controller (section 3).
-6. **Prove the idea on one case first:** a synthetic supplier pack (Digi-HTA answers plus a DPIA in i2X form) → TVA.
+6. **Prove the idea on one case first:** a deliberately mixed synthetic supplier pack → TVA.
 
 ## 2. What is in the folder
 
 | File | What it really is | Role in the tool |
 |---|---|---|
 | `LIITE I TVA työkalu.xlsx` | The Finnish DPA's DPIA workbook, 11 sheets | **Primary target**, also a source |
-| `i2X Template … DPIA (v.1)_v.002.docx` | Full DPIA form based on the EDPB template. FRIA/AI Act parts announced but mostly not written yet | **First source**, later a target |
-| `HUS- … tarvekartoitus.docx` | *Screening* form of about 19 questions, mostly checkboxes, **filled in** | Source for screening and status; small content yield |
-| `Digi-HTA Preliminary Questionnaire….docx` | Security and data protection questionnaire, 4 topics | Source and target, partial overlap |
+| `i2X Template … DPIA (v.1)_v.002.docx` | Full DPIA form based on the EDPB template. FRIA/AI Act parts announced but mostly not written yet | Example source, later a target |
+| `HUS- … tarvekartoitus.docx` | *Screening* form of about 19 questions, mostly checkboxes, **filled in** | Example source; mostly status, small content yield |
+| `Digi-HTA Preliminary Questionnaire….docx` | Security and data protection questionnaire, 4 topics | Example source, partial overlap |
 | `3h_…THL-M5_liite-v03….xlsx` | Requirement catalogue, about 470 ID-coded rows (95 + 183 + 127 + 62), marked by profile 3h1–3h4 | Not a DPIA form. Later: evidence for security measures |
 | `GDPR_DOC_2.4.docm` | DPIA *procedure* with a risk matrix. The form it refers to (REC 4.4) is not here | Scale definition only |
 | `GDPRContentsList2.0.docx` | Table of contents of a commercial toolkit | Out of scope |
@@ -30,7 +30,7 @@ Labels: **[checked]** = I tested it or read it in the files. **[source]** = from
 
 - **Saving the TVA workbook with openpyxl damages it.** [checked] On a scratch copy, load and save lost all 133 drawing shapes (navigation tabs, guidance links) and all three images. The chart file is rewritten.
   *Solution, also tested:* edit only the target cells in the sheet XML. One test write changed exactly one part of the package, and the remaining parts stayed byte-identical. It still needs a check in real Excel.
-- **Template text looks like answers.** [checked] The TVA tool ships with "Esimerkki 1–4" risks with scores and an example statute. The i2X form ships with suggested sentences in some answer cells and marks hints by colour or italics, though not consistently. Counting filled cells would therefore overstate completeness. We need a fingerprint of each blank template to subtract.
+- **Template text looks like answers.** [checked] The TVA tool ships with "Esimerkki 1–4" risks with scores and an example statute. The i2X form ships with suggested sentences in some answer cells and marks hints by colour or italics, though not consistently. Counting filled cells would therefore overstate completeness. For the target, the blank template is known and can be subtracted. For unknown supplier forms it usually is not, so the tool can only *suspect* boilerplate (question wording, placeholders, hint styling, identical text in several packs) and ask a person.
 - **"Documented" is not the same as "content available".** [checked] The HUS form often says only ☒Kuvattu. This proves that a description exists *somewhere*. The correct transfer is "reference missing, please add", not an answer.
 - **Filled forms contradict themselves.** [checked] In the HUS file, automated decision-making is ticked but annotated "Ei (tukiäly)", large-scale processing is ticked with "Ei?", and one row has neither Kyllä nor Ei ticked. The tool must show these, not resolve them.
 - **Risk scales differ.** [checked] TVA uses 4 × 4. GDPR DOC 2.4 uses likelihood 1–3 and impact 0–3. i2X leaves the scale to the author. Converting numbers would invent precision, so the original score is kept as evidence and a person scores again.
@@ -53,8 +53,8 @@ Some of these could be placed in free-text fields ("Muut huomiot"), but that is 
 
 ## 3. What the tool does
 
-1. **Read** a filled document into text blocks, each with an exact location (file, hash, heading path, table cell or page).
-2. **Match** blocks to catalogue fields.
+1. **Read** each document in the pack, whatever its format, into text blocks with an exact location (file, hash, heading path, table cell, slide or page). Whatever cannot be read is listed, not skipped.
+2. **Match**, starting from the target: for each field, search the whole pack for relevant passages. One passage may serve several fields.
 3. **Report** three views:
    - *Coverage:* every target field with a status.
    - *Gaps:* what is missing, with the guidance question to answer.
@@ -98,25 +98,37 @@ Each catalogue field has an owner type. It decides what the tool may do with sup
 
 ### Completeness guarantee for leftovers
 
-Every source block ends in exactly one list: mapped, leftover, template text, or dismissed by a named reviewer. The tool checks that the counts add up and refuses to export otherwise. This is plain code and does not depend on AI.
+Every source block ends in at least one field, or in exactly one of: leftover, template text, dismissed by a named reviewer. The tool checks that the counts add up and refuses to export otherwise. This is plain code and does not depend on AI.
+
+Two limits that follow from arbitrary input:
+
+- **The guarantee covers only what was read.** Scanned pages, diagrams, embedded files, hidden sheets and protected files go to a separate *not read* list that a person must clear (open it, transcribe it, or mark it irrelevant). Fields are not called "missing" without a warning while that list is open.
+- **Long documents create many leftovers.** A 100-page security whitepaper would drown the list. Leftovers are grouped by section and can be dismissed a section at a time, with personal-data terms, locations, subcontractors and retention periods highlighted first. Dismissing is logged, so nothing disappears unseen.
 
 ## 4. Architecture
 
 ```
-source file → reader → blocks + locations
-                           ↓
-      template definition → matcher (rules first, AI proposals second)
-                           ↓
-           assessment.json  ←→  review screen (person decides)
-                           ↓
-      coverage / gaps / leftovers report   +   writer → target file
+supplier pack (any formats) → generic reader → blocks + locations ─┐
+                                   └→ "not read" list              │
+                                                                   ↓
+target definition → catalogue fields → search per field → proposals (rules, AI)
+                                                                   ↓
+                     assessment.json  ←→  review screen (person decides)
+                                                                   ↓
+         coverage / gaps / leftovers / questions   +   writer → target file
 ```
+
+**Generic reader.** Word, Excel, PowerPoint, text PDF, HTML and plain text in the first version. It recognises structure rather than templates: headings, question–answer pairs, two-column tables, checkbox groups, label–value cells. Its confidence is kept, and the original location can always be opened. Local OCR later, with its output marked as such.
+
+**Search without AI.** Each catalogue field carries Finnish and English terms, synonyms and article numbers. A local text search ranks passages per field. This makes manual assignment practical for documents where AI is not permitted: the reviewer picks from a ranked list instead of reading from page 1.
+
+**Optional source profiles.** If one format does recur, a small profile (question → catalogue field) raises accuracy. Profiles are an accelerator and never a requirement.
 
 **Catalogue (hub).** About 100–130 small fields with stable IDs, e.g. `retention.period`, `rights.access.delivery`. Each has Finnish and English labels, a GDPR article and a description of what a sufficient answer contains. Relations to template fields are `exact`, `broader`, `narrower` or `partial`. For example, i2X combines access and portability, which TVA separates, so one source passage feeds several targets and is flagged for splitting.
 
 **Why EDPB as the base.** The EDPB template went to consultation from 14 April to 9 June 2026. Once it is finalised, national authorities are to adopt it as their only template or as a "meta-template" with which national templates are compatible [source]. The TVA file's download address suggests it was uploaded in December 2021, so it may well be replaced [judgement]. I found no final EDPB version, and the Finnish DPA's page does not mention one. The hub must therefore be versioned.
 
-**Template definitions** are data files (YAML), one per template version. They hold field locations, catalogue links, the guidance question, the reference column, capacity, reserved fields and the blank fingerprint. A document that does not match its known version is refused with an explanation.
+**Target definitions** are data files (YAML), one per target template version. They hold field locations, catalogue links, the guidance question, the reference column, capacity, reserved fields and the blank fingerprint. A *target* file that does not match its known version is refused with an explanation. Sources are never refused for their format.
 
 **Suggested technology:** Python; `python-docx` and `openpyxl` for *reading*; direct XML editing for *writing*; a local web page for review. The state is one JSON file, which is easy to diff and archive. No database in the first version.
 
@@ -124,7 +136,8 @@ source file → reader → blocks + locations
 
 | Task | Method |
 |---|---|
-| Known template, known field | Rules. No AI needed |
+| Finding candidate passages | Local search by field. No AI needed |
+| Format with a source profile | Rules. No AI needed |
 | Supplier's own free-form document | AI proposes, person confirms; manual assignment without AI |
 | Free text → catalogue fields | AI proposes, person confirms |
 | Is the answer sufficient? | AI compares with the field's criteria and lists what is missing |
@@ -134,7 +147,7 @@ source file → reader → blocks + locations
 - Every proposal must quote the source. Code checks that the quote exists word for word at that location, and unverified proposals are dropped. This proves the quote is real, not that it is relevant, so people still review.
 - Abstaining is a valid answer and is shown as such.
 - Source documents are untrusted data: text inside them must not be able to instruct the AI.
-- The rules-only mode must be useful by itself, so the tool works where AI is not allowed. Without AI, unknown formats mean manual assignment. This weakens rules-only mode for a controller, because suppliers rarely share one form.
+- The rules-only mode must be useful by itself, so the tool works where AI is not allowed. Without AI, it offers ranked passages and manual assignment, which is slower and will miss differently worded content.
 
 ### Data protection of the tool itself
 
@@ -169,20 +182,23 @@ Effort figures are rough guesses for one developer, excluding expert review.
 
 | Phase | Content | Done when | Effort |
 |---|---|---|---|
-| 0. Decide | Answer section 8; make one synthetic case; **hand-map the supplier pack → TVA**; assign owner types | A reference answer exists that an expert agrees with | 2–3 d |
+| 0. Decide | Answer section 8; make a synthetic **mixed pack** of 4–5 documents; hand-map it → TVA; assign owner types | A reference answer exists that an expert agrees with | 3–4 d |
 | 1. Safe writing | TVA definition; XML writer; blank fingerprint | A filled TVA opens in Excel with tabs, chart and formulas intact | 2–3 d |
-| 2. Rules-only transfer | Catalogue v0 with owner types; i2X and Digi-HTA readers; reference mode; three reports; supplier questions | Synthetic case transfers; leftover counts add up; no controller-only field is filled | 5–8 d |
-| 3. Review screen | Accept, edit, move, reject; decision log | An expert completes the case without the developer | 3–5 d |
-| 4. AI proposals | Permission gateway and log first; then matching, sufficiency, quote check, abstaining | Beats phase 2 on the measures below; a mixed pack with one prohibited document leaks nothing | 4–6 d |
-| 5. More formats | Free-form supplier Word and PDF; HUS screening; TVA → i2X; then EDPB final | A new template needs a definition file, not code | 1–3 d each |
-| 6. Upkeep | Document diff, re-review of changed fields, THL 3h evidence links | Only affected fields reopen after an update | later |
+| 2. Read anything, lose nothing | Generic reader (Word, Excel, text PDF); *not read* list; leftover accounting | Every block and unreadable item in the mixed pack is accounted for | 5–7 d |
+| 3. Assisted manual mapping | Catalogue v0 with owner types; search per field; review screen; reports; supplier questions; reference mode | An expert completes the case without AI or the developer | 7–10 d |
+| 4. AI proposals | Permission gateway and log first; then matching, sufficiency, quote check, abstaining | Beats phase 3 on the measures below; a mixed pack with one prohibited document leaks nothing | 4–6 d |
+| 5. Robustness | **Unseen formats**, PowerPoint, HTML, OCR, source profiles where a format recurs | Measures hold on documents not used in development | 4–6 d |
+| 6. More targets and upkeep | TVA successor or EDPB final; document diff; re-review of changed fields; THL 3h links | New target needs a definition, not code | later |
 
-**Stop or rethink after phase 2** if an expert is not faster with the tool than by hand.
+**Two checkpoints.** After phase 3: stop or rethink if the reports do not help an expert find gaps that they miss by hand, even if it is not yet faster. After phase 4: stop or narrow if an expert is still not faster overall.
+
+**Mixed pack (synthetic):** a Digi-HTA form, a DPIA in i2X form, a free-form security whitepaper (PDF, English), an Excel list of subcontractors, and a slide deck with a data-flow diagram. The documents disagree on purpose, e.g. on retention. A second pack in other formats is kept unseen until phase 5.
 
 ### Measures
 
 - **Lost content: zero** source blocks unaccounted for.
 - **False "documented": the most harmful error.** Track separately and keep close to zero, even at the cost of more "partial".
+- Share of relevant passages found per field (recall), **reported separately for seen and unseen formats**.
 - Share of proposals accepted unchanged; precision and recall against the hand-mapped case.
 - Expert time per document, with and without the tool.
 - **Controller-only fields filled from supplier text: zero.**
@@ -194,7 +210,8 @@ Effort figures are rough guesses for one developer, excluding expert review.
 **Strong points.** Overlap between full DPIA forms is large, because Article 35(7) sets the same core content. Finding gaps and leftovers is tedious and well suited to software. The result can be checked against its source.
 
 **Weak points.**
-- *Maintenance.* Each template version needs a definition. The tool pays off with a few stable templates and repeated use, not for one-off conversions.
+- *Accuracy varies with input.* With no dominant format, quality cannot be promised per document. It must be measured on unseen formats, and "nothing found" will sometimes be wrong.
+- *Maintenance.* Each target version needs a definition. Sources do not, which is the main benefit of reading generically.
 - *Looking finished.* A fully populated form can hide a shallow assessment. Coverage percentages encourage this, so I would show counts by status instead of one score.
 - *Context does not transfer.* Another organisation's DPIA describes its own role, legal basis and environment. A supplier's text moved into a controller's DPIA can be wrong while reading well. Legal basis, necessity and proportionality should default to "reassess" when the controller changes.
 - *The screening and requirement files transfer little.* HUS, THL 3h and DOC 2.4 are not alternative DPIA forms.
@@ -216,16 +233,18 @@ Effort figures are rough guesses for one developer, excluding expert review.
 | **H. Risk and measure library** | Medium | Medium | Useful prompts, but encourages copy-paste risks |
 | **I. Screening assistant** | Medium | Low | HUS form or EDPB criteria. Person decides |
 | **J. Extend CNIL's PIA tool** | Uncertain | Medium | Open source (GPL-3.0), JSON import/export, custom questionnaire structures [source]. Alternative to a review screen of our own; I found nothing about arbitrary Word/Excel forms. Evaluate for half a day in phase 0 |
-| **K. Claude skill instead of an app** | Medium | Low | Quickest trial. Weaker guarantees unless the counting and quote checks run as code |
+| **K. Claude skill instead of an app** | Medium–high | Low | Suits mixed formats and is the quickest trial. Weaker guarantees unless the counting and quote checks run as code |
 
-**Recommendation:** A + B + E form the core, with F as the natural output (questions back to the supplier). Transfer is the next layer, then D and G. Keep C as the direction, without committing to it now.
+| **L. Structured intake form for suppliers** | High where accepted | Low | One short form generated from the catalogue, sent with the tender. Reduces variety at the source; suppliers may answer "see attachment", so it complements reading |
+
+**Recommendation:** A + B + E + L form the core, with F as the natural output (questions back to the supplier). Transfer is the next layer, then D and G. Keep C as the direction, without committing to it now.
 
 ## 8. Questions to settle
 
 1. **Main user: decided.** The controller, receiving supplier material.
 2. **AI policy: decided.** Approved AI by default, limited per document. Still open: which service is approved, and who checks supplier terms (procurement, legal or the DPO)?
 3. **EDPB-based hub** or TVA as the hub? *Recommendation: EDPB.*
-4. **What do suppliers actually send?** Filled forms, their own DPIAs, security whitepapers, contracts? This decides how much free-form reading is needed. Do you have a sample that may be used?
+4. **Input: decided.** Any format, none dominant. Still open: can a few real supplier packs be used (or rewritten as synthetic copies), so that the test packs reflect reality?
 5. **Default mode:** reference, copy or summary? *Recommendation: reference, plus a short summary written or accepted by the controller, so that the DPIA can be read on its own.*
 6. **References:** the controller holds the supplier's files, so references work if the cited version is archived (the tool records its hash). Can everyone who reads or approves the DPIA open that archive? Do supplier confidentiality terms limit copying, or sharing with an authority or the public?
 7. **Language:** i2X is English, TVA Finnish. Keep the source language, or draft translations? *Recommendation: keep the source, offer marked drafts.*
