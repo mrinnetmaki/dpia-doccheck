@@ -142,6 +142,8 @@ class Check:
             for e in self.evidence("suspicious", x.get("evidence")):
                 line = f"{e['doc']}: “{norm(e.get('quote') or '')}”"
                 if not any(norm(e.get("quote") or "") in y["text"] for y in a): a.append({"kind": "Text aimed at AI?", "text": line})
+        for d, x in self.s["docs"].items():
+            if x.get("readymade"): a.append({"kind": "Ready-made ticks", "text": f"{d} {x['file']}: {x['readymade']} ticks are the same as in the form as it is handed out. They may be answers, or the form's examples left in place."})
         seen = {x.get("picture"): x for x in self.a.get("pictures") or []}; nr = []
         for d, x in self.s["docs"].items():
             for p in x["pictures"]:

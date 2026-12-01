@@ -20,14 +20,22 @@ python demo/build_demo.py      # writes out/demo/index.html and seven reports
 ```
 
 Seven invented sets, from nearly complete to almost empty, on the EDPB form, the
-TVA workbook, Digi-HTA, three THL forms and free-form documents. Needs the blank
+TVA workbook, Digi-HTA, three THL forms, the HUS screening form (cleaned) and
+free-form documents. Needs the blank
 forms in the parent folder and `phase0/pack`. **The answers were written by the AI
 that wrote the documents**: the demonstration shows the report, not accuracy.
 
 ## Forms
 
 `forms.py` recognises known blank forms by fingerprints, so that their own text is
-neither an answer nor a leftover. Add one: `python forms.py add "Name" blank-file`.
+neither an answer nor a leftover. Add one:
+`python forms.py add "Name" blank-file [copy-with-examples]`. A form handed out with
+example content (such as the HUS screening form) needs both: its examples count as
+form text, and ticks equal to its ready-made ticks are pointed out, because they
+cannot be told from real answers.
+
+`demo/clean_hus.py` makes the blank copy: no names, metadata, tracked changes,
+ticks, examples, pictures or intranet link. **What is an example is our reading.**
 
 Tests: `check_points.py` (needs the EDPB template in the parent folder),
 `test_status.py`, `test_verify.py`, `test_forms.py`. Python packages: `requirements.txt`.

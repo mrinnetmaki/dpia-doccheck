@@ -70,6 +70,15 @@ def unbrand(doc, gone, word, instead):
     first = doc.paragraphs[0].insert_paragraph_before("FICTIONAL EXAMPLE on a public form. Not a document of the form's publisher.")
     first.runs[0].bold = True
 
+def anonymise(path):
+    """Clears author names from the file properties: the forms' real authors did not write these examples."""
+    z = zipfile.ZipFile(path); parts = {i.filename: z.read(i.filename) for i in z.infolist()}; z.close()
+    if "docProps/core.xml" in parts:
+        parts["docProps/core.xml"] = re.sub(rb"(<(dc:creator|cp:lastModifiedBy)>)[^<]*(</)", rb"\1Fictional example\3", parts["docProps/core.xml"])
+    if "docProps/app.xml" in parts: parts["docProps/app.xml"] = re.sub(rb"(<(Company|Manager)>)[^<]*(</)", rb"\1\3", parts["docProps/app.xml"])
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as o:
+        for n, b in parts.items(): o.writestr(n, b)
+
 def data_rows(table, rows, head=1):
     """One row per entry: list of cell texts; None leaves a cell as it is, a tuple ticks boxes."""
     trs = table._tbl.tr_lst; model = copy.deepcopy(trs[head])

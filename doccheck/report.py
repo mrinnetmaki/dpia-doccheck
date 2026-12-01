@@ -70,7 +70,7 @@ def html(r, home=None, notice=None):
         w(f"<tr><td><a href='#s{h(s)}'>{h('' if s == 'X' else s)} {h(H[s])}</a></td>" + "".join(f"<td class=n>{x[k] or ''}</td>" for k in COUNTED) + "</tr>")
     w("</tbody></table></div>")
     used = r["content"]; w(f"<p>About {round(100 * used['used'] / (used['characters'] or 1))} % of the readable text supports some point. A low share is not bad in itself.</p>")
-    w("<h2 id=attention>Attention</h2>"); order = ["Text aimed at AI?", "Version", "Transfer", "Contradiction", "Not read", "Hidden", "Picture"]
+    w("<h2 id=attention>Attention</h2>"); order = ["Text aimed at AI?", "Version", "Transfer", "Contradiction", "Ready-made ticks", "Not read", "Hidden", "Picture"]
     rows = sorted(r["attention"], key=lambda a: order.index(a["kind"]))
     w("<div class=wrap><table><tbody>" + "".join(f"<tr><th scope=row>{h(a['kind'])}</th><td>{h(a['text'])}</td></tr>" for a in rows) + "</tbody></table></div>" if rows else "<p>Nothing to note.</p>")
     w(f"<h2 id=questions>Open questions</h2><p class=dim>{len(qs)} entries, in EDPB order.</p><ol>" + "".join(f"<li><b>{h(n)}:</b> {h(q)}</li>" for n, q in qs) + "</ol>")

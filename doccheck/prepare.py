@@ -2,7 +2,7 @@
 Usage: python prepare.py <folder> <work folder> [--product NAME] [--version 4.0]"""
 import argparse, hashlib, json, re
 from pathlib import Path
-from forms import blank, own, recognise
+from forms import blank, own, readymade, recognise
 from reading import read
 
 def build(folder, work=None, product=None, version=None):
@@ -25,7 +25,7 @@ def build(folder, work=None, product=None, version=None):
         ids = [x["id"] for x in plist]
         for i, x in enumerate(plist):
             if ids.count(x["id"]) > 1: x["id"] += f" #{i + 1}"
-        docs[d] = {"file": name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "form": known, "blocks": blocks, "pictures": plist, "notes": notes}
+        docs[d] = {"file": name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "form": known, "readymade": readymade(known, blocks), "blocks": blocks, "pictures": plist, "notes": notes}
     return {"product": product, "version": version, "docs": docs, "skipped": skipped}
 
 if __name__ == "__main__":

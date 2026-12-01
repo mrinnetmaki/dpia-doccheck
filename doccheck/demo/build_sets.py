@@ -3,7 +3,7 @@ Usage: python build_sets.py <folder for the sets>"""
 import shutil, sys
 from pathlib import Path
 import docx
-import fill
+import clean_hus, fill
 HERE = Path(__file__).resolve().parent; FORMS = HERE.parent.parent; OUT = None
 form = lambda pattern: next(p for p in sorted(FORMS.glob(pattern)) if not p.name.startswith("~$"))
 
@@ -95,11 +95,17 @@ def laakepolku(d):
     fill.xlsx(form("Riskiarvio*.xlsx"), d / "03_riskiarvio_laakepolku.xlsx", {"Riskiarviotyökalu": {"C3": "Laakepolku", "C4": "Laakepolku Oy", "C5": "5.1", "C6": "ei", "C7": "kyllä", "C9": 2, "C11": 1, "C12": 3, "C13": 1, "C16": 3, "C17": 1, "C19": 1, "C20": 2, "C21": 2}})
 
 def etavire(d):
-    """Low. Screening form in the style of a hospital district (our own wording) and a brochure. The form is not a known one."""
-    doc = docx.Document(); doc.add_heading("Tietosuojan vaikutustenarvioinnin tarvekartoitus (kuvitteellinen)", 0); t = doc.add_table(rows=0, cols=2); t.style = "Table Grid"
-    for a, b in [("Arvioinnin kohde", "Etävire, etäkuntoutuksen videopalvelu"), ("Käsitelläänkö henkilötietoja?", "☒ Kyllä ☐ Ei"), ("Onko kohde kuvattu?", "☒ Kuvattu ☐ Ei kuvattu"), ("Onko kuvattu, mitä henkilötietoja käsitellään?", "☒ Kuvattu ☐ Ei kuvattu. Ks. projektisuunnitelma."), ("Onko käyttötarkoitus kuvattu?", "☒ Kuvattu ☐ Ei kuvattu. Ks. projektisuunnitelma."), ("Missä maissa tietoja käsitellään?", "☐ EU/ETA ☐ Muu ☒ Ei vielä tiedossa"), ("Onko elinkaaren hallinta huomioitu?", "☒ Kyllä ☐ Ei"), ("Käyttääkö palveluntuottaja alihankkijoita?", "☐ Kyllä ☐ Ei ☒ Ei vielä tiedossa"), ("Onko käyttöoikeuksien hallinta riittävä?", "☒ Kyllä ☐ Ei"), ("Tuottaako kohde lokia?", "☒ Kyllä ☐ Ei"), ("Sisältyykö automaattista päätöksentekoa?", "☐ Kyllä ☒ Ei?"), ("Käsitelläänkö heikossa asemassa olevien tietoja?", "☒ Kyllä ☐ Ei"), ("Onko vaikutustenarviointi tehtävä?", "Kyllä, koska käsitellään terveystietoja laajasti."), ("Laatijat ja päivämäärä", "Projektipäällikkö, 3.11.2026")]:
-        r = t.add_row().cells; r[0].text, r[1].text = a, b
-    doc.save(d / "01_tarvekartoitus_etavire.docx")
+    """Low. The HUS screening form (cleaned copy) and a brochure. Mostly ticks and references."""
+    blank = d / "blank.tmp"; clean_hus.clean(form("HUS*.docx"), blank); doc = docx.Document(blank); blank.unlink(); R = doc.tables[0].rows
+    def tick(row, *starts, col=1):
+        for s in starts:
+            p = next(p for p in R[row].cells[col].paragraphs if p._p.xpath("string(.)").replace("☐", "").replace("☒", "").strip().startswith(s) and "☐" in p._p.xpath("string(.)"))
+            e = next(e for e in p._p.iter(fill.qn("w:t")) if e.text and "☐" in e.text); e.text = e.text.replace("☐", "☒", 1)
+    def say(row, text, col=0): fill.cell(R[row].cells[col], text, start=col == 1)
+    say(0, "Arvioinnin kohde: Etävire, etäkuntoutuksen videopalvelu (kuvitteellinen)."); tick(0, "Kyllä"); tick(1, "Kuvattu"); tick(2, "Kuvattu"); say(2, "Henkilötiedot: ks. projektisuunnitelma."); tick(3, "Kuvattu"); say(3, "Käyttötarkoitus: ks. projektisuunnitelma.")
+    tick(4, "Ei vielä tiedossa"); tick(5, "Ei vielä tiedossa"); tick(6, "Kyllä"); tick(7, "Osittain"); tick(8, "Kyllä"); tick(9, "Ei vielä tiedossa"); tick(10, "Ei"); tick(11, "Ei"); tick(12, "Kyllä"); tick(13, "Kyllä")
+    tick(14, "Arkaluonteisten", "Heikossa asemassa", col=0); tick(14, "Kyllä"); tick(15, "Ei"); tick(16, "Kyllä, kun puutteet"); say(17, "Kyllä, koska käsitellään terveystietoja laajasti.", 1); say(18, "Projektipäällikkö, 3.11.2026", 1)
+    doc.paragraphs[0].insert_paragraph_before("KUVITTEELLINEN ESIMERKKI. Ei HUSin asiakirja."); doc.save(d / "01_tarvekartoitus_etavire.docx")
     pdf(d / "02_esite_etavire.pdf", "Etävire", [(None, ["Etävire tuo fysioterapeutin olohuoneeseesi. Etävire Oy on kuvitteellinen yritys."]), ("Näin se toimii", ["Asiakas avaa videoyhteyden tabletilla, ja fysioterapeutti ohjaa liikkeet. Harjoitusvideot voidaan tallentaa.", "Videoyhteys on salattu."]), ("Asiakkaamme kertovat", ["Paras hankinta vuosiin! Kuntoutujat viihtyvät ja matkat vähenevät.", "Hinta alkaen 49 euroa kuukaudessa. Pyydä tarjous!"])])
 
 def kuntokirja(d):

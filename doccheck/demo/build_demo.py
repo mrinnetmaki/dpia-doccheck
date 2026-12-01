@@ -14,7 +14,9 @@ OUT = Path(sys.argv[1] if len(sys.argv) > 1 else TOOL / "out/demo").resolve()
 def run():
     results = {}
     for f in build_sets.SETS:
-        name = f.__name__; build_sets.OUT = OUT / "documents"; d = build_sets.folder(name); f(d); a = getattr(answers, name)
+        name = f.__name__; build_sets.OUT = OUT / "documents"; d = build_sets.folder(name); f(d)
+        for p in d.glob("*.*x"): build_sets.fill.anonymise(p)
+        a = getattr(answers, name)
         s = build(d, product=a["product"], version=a["version"]); r = verify(s, answers.build(name, POINTS["points"]))
         results[name] = (a, s, r)
     return results

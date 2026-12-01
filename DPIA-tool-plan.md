@@ -1,6 +1,6 @@
 # DPIA document check: plan for discussion
 
-Status: draft 15, 2026-12-01. **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
+Status: draft 16, 2026-12-01. **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
 
 Labels: **[checked]** = tested or read in the files. Effort figures are guesses and exclude expert review.
 
@@ -89,6 +89,7 @@ If results vary more than the limit, show findings without counts.
 
 - First report on Haavakaari [checked]: 78 points counted, 6 documented, 38 partial, 9 contradictory, 1 described elsewhere, 24 not found. It shows that the pipeline works, **not** that the answers are right: the AI that ran it wrote the documents.
 - Demonstration sets [checked]: documented points 71, 42, 9, 6, 7, 2 and 0 of 72–78 that count. The order follows how the sets were written, so it shows that the report separates them, not that the tool is right.
+- The HUS screening form is probably a template with example content, not a filled form as drafts 1–10 said. It names people only in its metadata and tracked changes. The demonstration uses a cleaned copy.
 - The THL system form gives mostly "partly": "X" says that a requirement is met, not how. This is a limit of the form, and a question to the supplier.
 - "Partial" is large because every need must be stated and because much is described only for version 3.6. If real sets look the same, "partial" needs to be divided, for example by showing other-version points separately.
 

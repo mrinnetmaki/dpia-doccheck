@@ -46,4 +46,19 @@ ok("same text in another file counts", one({"doc": c, "quote": "Question number 
 ok("a filled cell counts", one({"doc": b, "cell": "S!C3", "value": "X"}) == "partial")
 ok("a cell of the blank form does not", one({"doc": b, "cell": "S!B5", "value": "Requirement 5"}) == "not found")
 ok("an empty cell still can", one({"doc": b, "cell": "S!C5", "value": None}) == "partial")
+def husky(path, t, extra=None):
+    d = docx.Document()
+    for i, q in enumerate(Q): d.add_paragraph(q); extra and i in extra and d.add_paragraph(extra[i]); d.add_paragraph("☒ Yes" if t[i] == "y" else "☐ Yes"); d.add_paragraph("☒ No" if t[i] == "n" else "☐ No")
+    d.add_paragraph("Example: kept for five years." if t[15:] else ""); d.save(path)
+husky(T / "blank/h.docx", "-" * 15); husky(T / "blank/hx.docx", "yyynn----------x", {1: "An example answer."})
+import shutil, subprocess
+tool = Path(forms.__file__).resolve().parent; iso = T / "iso"; iso.mkdir()
+for f in ("forms.py", "reading.py"): shutil.copy(tool / f, iso)
+subprocess.run([sys.executable, "forms.py", "add", "Form H", str(T / "blank/h.docx"), str(T / "blank/hx.docx")], cwd=iso, check=True, capture_output=True)
+forms.FILE = iso / "forms.json"; forms._known = None; (T / "set2").mkdir(); husky(T / "set2/h.docx", "yyn-y----------x", {0: "Our own answer."}); s2 = build(T / "set2"); x = s2["docs"]["D1"]
+ok("form with examples is recognised when filled", x["form"] == "Form H")
+ok("ticks equal to the examples are counted", x["readymade"] == 2, x["readymade"])
+r = verify(s2, blank_); ok("and shown", any(y["kind"] == "Ready-made ticks" and " 2 ticks" in y["text"] for y in r["attention"]))
+ok("example text is form text", not any("five years" in y["text"] for y in r["leftovers"]))
+ok("ticks are still content", any("☒" in y["text"] for y in r["leftovers"]))
 print(bad, "failures"); sys.exit(bool(bad))
