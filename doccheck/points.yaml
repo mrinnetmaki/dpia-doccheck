@@ -1,0 +1,99 @@
+# The yardstick: what a document set can say on each EDPB DPIA point.
+# Based on the EDPB template v1.0 (consultation version). DRAFT, not reviewed by a DPIA expert.
+#
+# needs: yes/no questions about what the documents SAY. Each is answered: stated | not stated | conflicting | elsewhere.
+#   "stated" also when the documents say that there is none (e.g. "no transfers outside the EEA").
+#   A need that starts with "If" is answered "does not arise" when the documents say that the condition is not met.
+#   A bare "N/A", template text or a ticked box with a doubt is not a statement.
+# when: condition of the point: met | not met | not stated. Not met (with a quote) = not applicable.
+#   Not stated, and nothing on the needs either = "not raised", which is not counted as a gap.
+# Section "X": our additions beyond the template.
+version: 1
+template: edpb-2026-v1.0
+points:
+# 0 Overview
+- {id: controller, section: "0.1", name: Controller, needs: ["Who is the controller?", "Is there a contact point?"]}
+- {id: joint, section: "0.1", name: Joint controllers, when: "there is more than one controller", needs: ["Who are the joint controllers?", "How are tasks divided between them?"]}
+- {id: dpo, section: "0.1", name: Data protection officer, needs: ["Who is the DPO or similar, with contact details, for the controller?"]}
+- {id: processors, section: "0.2", name: Processors, needs: ["Who are the processors, or is it said that there are none?", "If there are: what does each one do?", "If there are: what are their obligations?"]}
+- {id: subprocessors, section: "0.2", name: Sub-processors, needs: ["Who are the sub-processors, or is it said that there are none?", "If there are: what does each one do?", "If there are: in which country does each one process data?"]}
+- {id: processing-name, section: "0.3", name: Name and version, needs: ["What is the processing or product called?", "Which version is described?"]}
+- {id: planning, section: "0.4", name: Planned dates, needs: ["When does the processing start?", "When does it end, or is it permanent?"]}
+- {id: dpia-version, section: "0.5", name: DPIA version and dates, needs: ["Which version of the DPIA is this, and what has changed?", "When was it completed or approved?"]}
+- {id: dpia-team, section: "0.5", name: DPIA team, needs: ["Who took part, in which roles?"]}
+- {id: dpia-references, section: "0.5", name: Reference materials, needs: ["Which guidelines or standards were used for the DPIA?"]}
+- {id: dpia-reasons, section: "0.5", name: Reasons for the DPIA, needs: ["Why is a DPIA made, or why is it not needed?"]}
+- {id: dpia-scope, section: "0.5", name: Scope of the DPIA, needs: ["What is included?", "What is left out, and why?"]}
+- {id: dpia-publication, section: "0.5", name: Publication or sharing, needs: ["Is the DPIA published or shared, and how?"]}
+# 1 Description
+- {id: data-items, section: "1.1.a", name: Personal data, needs: ["Which personal data items are processed?", "Which of them are special categories, or is it said that none are?"]}
+- {id: data-subjects, section: "1.1.a", name: Data subjects, needs: ["Whose data is processed?", "Are vulnerable groups included or excluded?"]}
+- {id: purposes, section: "1.1.b", name: Purposes, needs: ["What are the specific purposes?", "Which data is used for each purpose?"]}
+- {id: secondary, section: "1.1.c", name: Secondary or compatible uses, needs: ["Is data used for anything else, or is it said that it is not?", "If it is: for what, and on what conditions?"]}
+- {id: nature, section: "1.1.d", name: Nature of the processing, needs: ["How is the data handled, and with which technology?"]}
+- {id: scale, section: "1.1.d", name: Scope of the processing, needs: ["How many data subjects?", "How often or for how long?", "In which area or organisations?"]}
+- {id: context, section: "1.1.d", name: Context, needs: ["In which setting or service is it used?", "What is the relationship between the controller and the data subjects?"]}
+- {id: cross-border, section: "1.1.d", name: Cross-border processing, needs: ["Is the processing cross-border within the EU/EEA?"]}
+- {id: transfers, section: "1.1.d", name: Transfers outside the EEA, needs: ["Is data transferred outside the EEA, or accessed from there, or is it said that it is not?", "If it is: to which countries and recipients?"]}
+- {id: phases, section: "1.2", name: Processing phases, needs: ["How is data collected?", "How is it used?", "How is it stored?", "How is it shared, or is it said that it is not?", "How is it deleted?"]}
+- {id: means, section: "1.3", name: Means and architecture, needs: ["Which systems and components are used?", "Where do they run?", "Which other systems are connected, or is it said that none are?"]}
+- {id: codes, section: "1.4", name: Codes of conduct, needs: ["Is an approved code of conduct followed, or is it said that none is?"]}
+# 2 Analysis
+- {id: legal-basis, section: "2.1.a", name: Legal basis, needs: ["Which Article 6 basis is stated?", "Is it linked to each purpose?", "Is it justified?"]}
+- {id: special-ground, section: "2.1.b", name: Ground for special categories, when: "special categories are processed", needs: ["Which Article 9 ground is stated?", "Is it justified?"]}
+- {id: necessity-data, section: "2.2.a", name: Need for each data item, needs: ["Is it said why each data item is needed?"]}
+- {id: recipients, section: "2.2.a", name: Recipients, needs: ["Who receives or sees the data?", "Is it said which data each recipient gets?"]}
+- {id: retention, section: "2.2.a", name: Retention of the main data, needs: ["How long is the main data kept?", "Is the period justified?"]}
+- {id: retention-other, section: "2.2.a", name: Retention of other data, needs: ["How long are log entries kept?", "How long are backups kept?"]}
+- {id: quality, section: "2.2.b", name: Data quality, needs: ["Which quality requirements or limits apply?", "How is quality checked?"]}
+- {id: fairness, section: "2.3.a", name: Fairness, needs: ["Which measures support fair treatment?"]}
+- {id: transparency, section: "2.3.a", name: Transparency, needs: ["Which measures make the processing understandable?"]}
+- {id: purpose-limitation, section: "2.3.a", name: Purpose limitation, needs: ["Which measures prevent other use?"]}
+- {id: minimisation, section: "2.3.a", name: Data minimisation, needs: ["Which measures limit the amount of data?"]}
+- {id: accuracy, section: "2.3.a", name: Accuracy, needs: ["Which measures keep data correct?"]}
+- {id: storage-limitation, section: "2.3.a", name: Storage limitation, needs: ["Which measures ensure that data is deleted in time?"]}
+- {id: confidentiality, section: "2.3.a", name: Integrity and confidentiality, needs: ["Which measures protect integrity and confidentiality?"]}
+- {id: accountability, section: "2.3.a", name: Accountability, needs: ["How is compliance shown (records, audits, responsibilities)?"]}
+- {id: information, section: "2.3.b", name: Information to data subjects, needs: ["How and when are data subjects informed?", "Who informs them?"]}
+- {id: right-access, section: "2.3.b", name: Right of access, needs: ["How is access given?"]}
+- {id: right-portability, section: "2.3.b", name: Right to portability, needs: ["Does the right apply, or is it said why not?", "If it applies: how is it carried out?"]}
+- {id: right-rectification, section: "2.3.b", name: Right to rectification, needs: ["How are corrections made?"]}
+- {id: right-erasure, section: "2.3.b", name: Right to erasure, needs: ["Does the right apply, or is it said why not?", "If it applies: how is it carried out, including backups and copies?"]}
+- {id: right-objection, section: "2.3.b", name: Right to object, needs: ["Does the right apply, or is it said why not?", "If it applies: how is it carried out?"]}
+- {id: right-restriction, section: "2.3.b", name: Right to restriction, needs: ["How is processing restricted?"]}
+- {id: automated, section: "2.3.b", name: Automated decisions, needs: ["Are decisions made solely by automated means, or is it said that they are not?", "If they are: which safeguards are there?"]}
+- {id: consent, section: "2.3.c", name: Consent, when: "consent is used as a legal basis", needs: ["How is consent collected?", "How can it be withdrawn?"]}
+- {id: processor-contracts, section: "2.3.c", name: Processor agreements, when: "processors are used", needs: ["Is it said that there is a data processing agreement with each processor and sub-processor?"]}
+- {id: transfer-safeguards, section: "2.3.c", name: Transfer safeguards, when: "data is transferred outside the EEA", needs: ["What is the transfer basis for each transfer?", "Which additional safeguards are used?"]}
+- {id: by-design, section: "2.3.d", name: Data protection by design and by default, needs: ["Which design choices protect data?", "What are the default settings?"]}
+- {id: sec-authentication, section: "2.3.e", name: Authentication, needs: ["How do users sign in?"]}
+- {id: sec-access, section: "2.3.e", name: Access control, needs: ["How is access limited for users?", "How is access limited for maintenance and support?"]}
+- {id: sec-encryption, section: "2.3.e", name: Encryption, needs: ["Is data encrypted in transit?", "Is data encrypted at rest?"]}
+- {id: sec-logging, section: "2.3.e", name: Logging, needs: ["What is logged?", "Who follows the logs?"]}
+- {id: sec-updates, section: "2.3.e", name: Updates and vulnerabilities, needs: ["How are updates made?", "How are vulnerabilities found and handled?"]}
+- {id: sec-continuity, section: "2.3.e", name: Availability and recovery, needs: ["What availability is promised or targeted?", "How is service or data restored?"]}
+- {id: sec-breach, section: "2.3.e", name: Breach handling, needs: ["How are breaches detected and handled?", "Within what time is notice given, and to whom?"]}
+- {id: sec-people, section: "2.3.e", name: Training and confidentiality of staff, needs: ["Is staff trained in data protection or security?", "Is staff bound by confidentiality?"]}
+- {id: sec-assurance, section: "2.3.e", name: Independent assurance, needs: ["Which certificates, audits or tests are stated?", "Are their scope and validity stated?"]}
+- {id: contract-end, section: "2.3.e", name: Return or deletion at contract end, needs: ["What happens to data when the service ends?", "Within what time?"]}
+# 3 Necessity and proportionality
+- {id: impacts, section: "3.1", name: Impacts of normal processing, needs: ["Which impacts on data subjects does the processing have when it works as intended?", "What causes them?"]}
+- {id: necessity, section: "3.2", name: Necessity, needs: ["Is it assessed whether the processing is effective?", "Are less intrusive alternatives assessed?"]}
+- {id: proportionality, section: "3.3", name: Proportionality, needs: ["Are the benefits stated?", "Are benefits weighed against impacts?"]}
+# 4 Risks
+- {id: abnormal, section: "4.1.a", name: Impacts of abnormal events, needs: ["Is illegitimate access covered?", "Is unwanted modification covered?", "Is loss of data covered?"]}
+- {id: risk-method, section: "4.1.b", name: Risk method, needs: ["Is the scale stated and explained?", "Is it stated which level is acceptable?"]}
+- {id: inherent-risk, section: "4.1.c", name: Inherent risks, needs: ["Are risks to data subjects listed?", "Is each given likelihood and severity?", "Is it said whether each is acceptable?"]}
+- {id: risk-measures, section: "4.2.a", name: Additional measures, needs: ["Are measures stated for the high risks?", "Is their implementation status stated?"]}
+- {id: residual-risk, section: "4.2.b", name: Residual risks, needs: ["Is the residual level of each risk stated?", "Is it said whether each is acceptable?"]}
+- {id: risk-plan, section: "4.2.c", name: Plan, needs: ["Who does what, and by when?", "How is the DPIA reviewed or kept up to date?"]}
+# 5-6
+- {id: dpo-advice, section: "5.1", name: DPO advice, needs: ["What did the DPO advise?", "How was the advice followed?"]}
+- {id: subject-views, section: "5.2", name: Views of data subjects, needs: ["What views did data subjects or their representatives give, or why were they not asked?"]}
+- {id: decision, section: "6", name: Decision, needs: ["What was decided?", "Who decided, or on whose behalf?"]}
+# Additions beyond EDPB
+- {id: x-identity-code, section: X, name: Personal identity codes, needs: ["Are personal identity codes (henkilötunnus) processed, or is it said that they are not?", "If they are: on what ground?"]}
+- {id: x-criminal, section: X, name: Criminal convictions and offences, needs: ["Is such data processed, or is it said that it is not?"]}
+- {id: x-ai-use, section: X, name: Use of AI, needs: ["Is AI used, or is it said that it is not?", "If it is: for what, and what is its role in decisions?"]}
+- {id: x-ai-accuracy, section: X, name: AI accuracy, when: "AI is used", needs: ["What accuracy is stated?", "How and with whose data was it tested?"]}
+- {id: x-ai-training, section: X, name: AI training data, when: "AI is used", needs: ["What data was the AI trained with?", "Is the data processed in the service used for training, or is it said that it is not?"]}

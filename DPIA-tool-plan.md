@@ -1,6 +1,6 @@
 # DPIA document check: plan for discussion
 
-Status: draft 12, 2026-12-01. **Not implemented.** Earlier prototype parked under the git tag `record-prototype`.
+Status: draft 13, 2026-12-01. **Step 1 done** (`doccheck/`, awaiting review); the rest is not implemented. Earlier prototype parked under the git tag `record-prototype`.
 
 Labels: **[checked]** = tested or read in the files. Effort figures are guesses and exclude expert review.
 
@@ -35,16 +35,19 @@ documents → read → AI goes through each point → code checks → report
 3. **Check.** Every point has a status, every quote exists where stated, every passage is used, left over or set aside.
 4. **Report.** Marked as an AI-assisted draft.
 
-**Points:** 55 in the draft list [checked], following EDPB sections, with a few marked additions (personal identity codes, AI accuracy, AI training). Each has a short test of a sufficient answer. Owner labels are removed and the tests reworded so that they do not assume who answers.
+**Points:** 79 in `doccheck/points.yaml` (readable: `doccheck/points.md`), covering all 33 lowest-level EDPB sections plus five marked additions [checked by code]. The old list of 55 missed 2.3.d and 3.1, seven of the eight principles, and most of section 4.
+
+Each point has one to five **needs**: yes/no questions about what the documents say, such as "How long are backups kept?". AI answers each need (stated, not stated, conflicting, elsewhere, does not arise) with a quote, and **code derives the status**. Wording is checked so that it names no party and asks for no judgement.
 
 | Status | Meaning |
 |---|---|
-| Documented | The test is met |
-| Partial | Something relevant, but part of the test is open, or it is for another version |
+| Documented | All needs are stated. "There are none" is also a statement |
+| Partial | Some needs are stated, or all but only for another version |
 | Contradictory | Documents disagree |
 | Described elsewhere | Said to be in a document not in the set |
 | Not found | Nothing in what was read |
-| Not applicable | Stated **with** a reason |
+| Not applicable | The documents say that the point's condition is not met |
+| Not raised | The condition (e.g. several controllers) is not mentioned at all. Not counted as a gap |
 
 A bare "N/A", template text and doubtful ticks are not answers.
 
@@ -88,13 +91,13 @@ If results vary more than the limit, show findings without counts.
 
 | Step | Content | Done when | Effort |
 |---|---|---|---|
-| 1 | Point list without owners | Tests read sensibly when the supplier is, and is not, the controller | 0.5 d |
+| 1 | Point list without owners | **Built.** Rules tested for both role cases; wording not yet tried on documents or reviewed | done |
 | 2 | Skill, checks, report | Haavakaari gives a report with all quotes verified | 1–1.5 d |
 | 3 | Reading gaps; THL codes | Test files show nothing is skipped silently | 0.5–1 d |
 | 4 | Tests in section 5 | Limits met, or counts dropped | 0.5–1 d |
 | 5 | Try with a person on real or rewritten documents | They would use it again | their time |
 
-Steps 1–4: roughly 2.5–4 days. **Stop** after step 4 if results are unstable, or after step 5 if the report changes nothing.
+Steps 2–4: roughly 2–3.5 days. **Stop** after step 4 if results are unstable, or after step 5 if the report changes nothing.
 
 **Reused:** text reading, quote, cell and picture evidence, passage accounting, one HTML page. **Parked:** linked record, Word export, audiences, shared content, AI permission control, roles and owners. The parked files stay in `dpia/`, unmaintained.
 
@@ -105,7 +108,8 @@ Steps 1–4: roughly 2.5–4 days. **Stop** after step 4 if results are unstable
 | Counts are read as approval | One clear sentence; no verdict; no green and red |
 | A supplier's legal basis or approval looks settled | Reported as "stated in" that document |
 | Long documents are skimmed | Passage accounting; test with 100+ pages |
-| "Documented" is too generous | Tests per point; expert samples |
+| "Documented" is too generous | Needs per point; expert samples |
+| 144 needs are too many to read | Report counts by section, details on demand; trim after the first trial |
 | A document that must not go to AI is included by mistake | The user's responsibility; the report lists every file it read |
 | EDPB template changes | The point list and report name its version |
 | Scope grows again | Section 1 |

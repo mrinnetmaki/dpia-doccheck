@@ -5,6 +5,7 @@
 !/DPIA-tool-plan.md
 !/phase0/
 !/dpia/
+!/doccheck/
 /dpia/out/
 /dpia/.venv/
 __pycache__/
