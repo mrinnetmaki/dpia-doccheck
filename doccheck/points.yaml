@@ -9,7 +9,7 @@
 # when: condition of the point: met | not met | not stated. Not met (with a quote) = not applicable.
 #   Not stated, and nothing on the needs either = "not raised", which is not counted as a gap.
 # Section "X": our additions beyond the template.
-version: 1
+version: 2
 template: edpb-2026-v1.0
 points:
 # 0 Overview
@@ -32,7 +32,7 @@ points:
 - {id: purposes, section: "1.1.b", name: Purposes, needs: ["What are the specific purposes?", "Which data is used for each purpose?"]}
 - {id: secondary, section: "1.1.c", name: Secondary or compatible uses, needs: ["Is data used for anything else, or is it said that it is not?", "If it is: for what, and on what conditions?"]}
 - {id: nature, section: "1.1.d", name: Nature of the processing, needs: ["How is the data handled, and with which technology?"]}
-- {id: scale, section: "1.1.d", name: Scope of the processing, needs: ["How many data subjects?", "How often or for how long?", "In which area or organisations?"]}
+- {id: scale, section: "1.1.d", name: Scope of the processing, needs: ["How many data subjects?", "How often is each person's data collected or used?", "In which area or organisations?"]}
 - {id: context, section: "1.1.d", name: Context, needs: ["In which setting or service is it used?", "What is the relationship between the controller and the data subjects?"]}
 - {id: cross-border, section: "1.1.d", name: Cross-border processing, needs: ["Is the processing cross-border within the EU/EEA?"]}
 - {id: transfers, section: "1.1.d", name: Transfers outside the EEA, needs: ["Is data transferred outside the EEA, or accessed from there, or is it said that it is not?", "If it is: to which countries and recipients?"]}

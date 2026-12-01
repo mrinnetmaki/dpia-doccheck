@@ -18,9 +18,11 @@ h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 8px}h3{font-siz
 .bar{display:flex;height:18px;border-radius:4px;overflow:hidden;margin:10px 0 6px;gap:2px}.bar i{display:block}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}.k4{background:var(--c4)}.k5{background:var(--c5)}
 .key{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14px}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 details{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:5px 0;padding:6px 12px}summary{cursor:pointer}summary b{font-weight:600}.st{color:var(--dim);font-size:13px;margin-left:8px}.st.contradictory,.st.x{color:var(--c3);font-weight:600}
+.point{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:6px 0;padding:9px 14px}.point ul{margin:4px 0}.point details{border:0;padding:0;margin:2px 0 0;font-size:14px}.point summary{color:var(--dim);font-size:13px}.second{color:var(--c3)}.none{color:var(--dim);font-size:14px}
 .need{margin:8px 0 8px 14px}blockquote{margin:3px 0 3px 14px;padding:1px 10px;border-left:3px solid var(--line);overflow-wrap:anywhere;font-size:14px}ol,ul{padding-left:24px;margin:6px 0}li{margin:3px 0}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 @media print{nav{display:none}details{break-inside:avoid}}"""
 ANS = {"stated": "stated", "partly": "partly stated", "not stated": "not stated", "conflicting": "documents disagree", "elsewhere": "described elsewhere", "does not arise": "does not arise"}
+SAID = ("stated", "partly", "conflicting", "elsewhere")
 WIDTH = "".join(f".w{n}{{width:{n}%}}" for n in range(1, 101))
 
 def questions(r):
@@ -61,29 +63,39 @@ def html(r, home=None, notice=None):
     w(f"<h1>Document check: {h(name)}</h1><p class=dim>{len(r['documents'])} documents against the EDPB DPIA template ({h(r['template'])}), point list version {r['points_version']}. AI-assisted draft; a person decides what to make of it.</p>")
     w("<p class=note><b>Documented means that the documents state it.</b> It does not mean that it is correct, sufficient or lawful. “Not found” does not mean that it has not been done. This is not a DPIA and not an approval.</p>")
     if notice: w(f"<p class=note>{h(notice)}</p>")
-    w("<nav><a href='#attention'>Attention</a><a href='#questions'>Open questions</a><a href='#points'>Point by point</a><a href='#left'>Leftovers</a><a href='#docs'>Documents</a></nav>")
-    w(f"<h2>Coverage</h2><p>{counted} points apply or may apply. {c['documented']} documented, {c['partial']} partial, {c['contradictory']} contradictory, {c['described elsewhere']} described elsewhere, {c['not found']} not found."
+    w("<nav><a href='#attention'>Attention</a><a href='#points'>What the documents say</a><a href='#questions'>Open questions</a><a href='#coverage'>Counts</a><a href='#left'>Leftovers</a><a href='#docs'>Documents</a></nav>")
+    w("<h2 id=attention>Attention</h2>"); order = ["Text aimed at AI?", "Contradiction", "Version", "Transfer", "Ready-made ticks", "Not read", "Hidden", "Picture"]
+    rows = sorted(r["attention"], key=lambda a: order.index(a["kind"]))
+    w("<div class=wrap><table><tbody>" + "".join(f"<tr><th scope=row>{h(a['kind'])}</th><td>{h(a['text'])}</td></tr>" for a in rows) + "</tbody></table></div>" if rows else "<p>Nothing to note.</p>")
+    w("<h2 id=points>What the documents say</h2><p class=dim>In EDPB order. The sentences are AI's; open the evidence to see the documents' own words." + (" A second look has tried to disprove every point called documented." if r.get("second_look") else "") + "</p>")
+    secs = list(dict.fromkeys(p["section"] for p in r["points"]))
+    for s in secs:
+        here = [p for p in r["points"] if p["section"] == s]; said = [p for p in here if any(n["evidence"] or n["answer"] in SAID for n in p["needs"])]; rest = [p for p in here if p not in said]
+        w(f"<h3 id='s{h(s)}'>{h('' if s == 'X' else s)} {h(H[s])}</h3>")
+        for p in said:
+            w(f"<div class=point><b>{h(p['name'])}</b><span class='st {'contradictory' if p['status'] == 'contradictory' else ''}'>{p['status']}{' (other version)' if p['other_version'] else ''}</span>")
+            lines = []
+            for n in p["needs"]:
+                if n["answer"] in SAID or n["evidence"]:
+                    text = n["say"] or next((f"“{e['quote']}”" for e in n["evidence"] if e.get("quote")), "")
+                    if not text: continue
+                    lines.append(f"<li>{h(text)}" + (f" <span class='st x'>{h(ANS[n['answer']])}</span>" if n["answer"] in ("conflicting", "partly") else "") + (f"<br><span class=second>Second look: {h(n['second'])}</span>" if n.get("second") else "") + (f"<br><span class=dim>Not counted: {h(n['changed'])}.</span>" if n["changed"] else "") + "</li>")
+            w("<ul>" + "".join(lines) + "</ul>" if lines else "")
+            w("<details><summary>Evidence</summary>" + (f"<p class=dim>Only when {h(p['when'])}.</p>" if p["when"] else ""))
+            for n in p["needs"]: w(f"<div class=need>{h(n['need'])} <span class='st {'x' if n['answer'] == 'conflicting' else ''}'>{ANS[n['answer']]}</span>" + (f"<div class=dim>Changed by the check: {h(n['changed'])}.</div>" if n["changed"] else "") + "".join(ev(e, r) for e in n["evidence"]) + "</div>")
+            w("</details></div>")
+        nf, nr_ = [p["name"] for p in rest if p["status"] != "not raised"], [p["name"] for p in rest if p["status"] == "not raised"]
+        if nf: w(f"<p class=none>Nothing found: {h(', '.join(nf))}.</p>")
+        if nr_: w(f"<p class=none>Depends on something not mentioned: {h(', '.join(nr_))}.</p>")
+    w(f"<h2 id=questions>Open questions</h2><p class=dim>{len(qs)} entries, in EDPB order.</p><ol>" + "".join(f"<li><b>{h(n)}:</b> {h(q)}</li>" for n, q in qs) + "</ol>")
+    w(f"<h2 id=coverage>Counts</h2><p class=note>Counts say how much is stated, not how good it is. Read the sentences first: labels are coarser than they are.</p><p>{counted} points apply or may apply. {c['documented']} documented, {c['partial']} partial, {c['contradictory']} contradictory, {c['described elsewhere']} described elsewhere, {c['not found']} not found."
       + (f" {c['not applicable']} not applicable." if c["not applicable"] else "") + (f" {c['not raised']} depend on something that the documents do not mention." if c["not raised"] else "") + "</p>" + bar(c))
     w("<div class=key>" + "".join(f"<span><i class=k{k}></i>{s} {c[s]}</span>" for k, s in enumerate(COUNTED, 1)) + "</div>")
-    w("<div class=wrap><table><thead><tr><th scope=col>EDPB section</th>" + "".join(f"<th scope=col>{s}</th>" for s in COUNTED) + "</tr></thead><tbody>")
-    secs = list(dict.fromkeys(p["section"] for p in r["points"]))
+    w("<details><summary>Counts by EDPB section</summary><div class=wrap><table><thead><tr><th scope=col>EDPB section</th>" + "".join(f"<th scope=col>{s}</th>" for s in COUNTED) + "</tr></thead><tbody>")
     for s in secs:
         x = Counter(p["status"] for p in r["points"] if p["section"] == s)
         w(f"<tr><td><a href='#s{h(s)}'>{h('' if s == 'X' else s)} {h(H[s])}</a></td>" + "".join(f"<td class=n>{x[k] or ''}</td>" for k in COUNTED) + "</tr>")
-    w("</tbody></table></div>")
-    used = r["content"]; w(f"<p>About {round(100 * used['used'] / (used['characters'] or 1))} % of the readable text supports some point. A low share is not bad in itself.</p>")
-    w("<h2 id=attention>Attention</h2>"); order = ["Text aimed at AI?", "Version", "Transfer", "Contradiction", "Ready-made ticks", "Not read", "Hidden", "Picture"]
-    rows = sorted(r["attention"], key=lambda a: order.index(a["kind"]))
-    w("<div class=wrap><table><tbody>" + "".join(f"<tr><th scope=row>{h(a['kind'])}</th><td>{h(a['text'])}</td></tr>" for a in rows) + "</tbody></table></div>" if rows else "<p>Nothing to note.</p>")
-    w(f"<h2 id=questions>Open questions</h2><p class=dim>{len(qs)} entries, in EDPB order.</p><ol>" + "".join(f"<li><b>{h(n)}:</b> {h(q)}</li>" for n, q in qs) + "</ol>")
-    w("<h2 id=points>Point by point</h2>")
-    for s in secs:
-        w(f"<h3 id='s{h(s)}'>{h('' if s == 'X' else s)} {h(H[s])}</h3>")
-        for p in (p for p in r["points"] if p["section"] == s):
-            w(f"<details><summary><b>{h(p['name'])}</b><span class='st {'contradictory' if p['status'] == 'contradictory' else ''}'>{p['status']}{' (other version)' if p['other_version'] else ''}</span></summary>" + (f"<p class=dim>Only when {h(p['when'])}.</p>" if p["when"] else ""))
-            for n in p["needs"]:
-                w(f"<div class=need>{h(n['need'])} <span class='st {'x' if n['answer'] == 'conflicting' else ''}'>{ANS[n['answer']]}</span>" + (f"<div>{h(n['say'])}</div>" if n["say"] else "") + (f"<div class=dim>Changed by the check: {h(n['changed'])}.</div>" if n["changed"] else "") + "".join(ev(e, r) for e in n["evidence"]) + "</div>")
-            w("</details>")
+    used = r["content"]; w(f"</tbody></table></div></details><p>About {round(100 * used['used'] / (used['characters'] or 1))} % of the readable text supports some point. A low share is not bad in itself.</p>")
     li = lambda xs: "<ul>" + "".join(f"<li>{h(x['text'])} <span class=dim>{h(x['doc'])}, {h(x['where'])}</span></li>" for x in xs) + "</ul>"
     w(f"<h2 id=left>Leftovers</h2><p>Content that no point uses: {len(long_)} passages" + (f", and {len(short)} short fragments such as headings and labels" if short else "") + ".</p>" + (li(long_) if long_ else "") + (f"<details><summary>Short fragments ({len(short)})</summary>{li(short)}</details>" if short else ""))
     w("<h2 id=docs>Documents</h2><div class=wrap><table><thead><tr><th scope=col></th><th scope=col>File</th><th scope=col>Recognised form</th><th scope=col>Describes version</th><th scope=col>Notes</th></tr></thead><tbody>" + "".join(f"<tr><td>{d}</td><td>{h(x['file'])}</td><td>{h(x.get('form') or '')}</td><td>{h(x['version'] or 'not stated')}</td><td>{h('; '.join(x['notes']))}</td></tr>" for d, x in r["documents"].items()) + "</tbody></table></div>")

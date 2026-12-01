@@ -1,6 +1,6 @@
 # DPIA document check: plan for discussion
 
-Status: draft 19, 2026-12-01. **Local app built** (`doccheck/Document Check.command`). **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
+Status: draft 20, 2026-12-01. **Local app built** (`doccheck/Document Check.command`). **Steps 1–3 built, with a demonstration of seven invented document sets** (`doccheck/README.md`). The point list awaits review. The stability test is postponed. Earlier prototype parked under the git tag `record-prototype`.
 
 Labels: **[checked]** = tested or read in the files. Effort figures are guesses and exclude expert review.
 
@@ -33,7 +33,8 @@ documents → read → AI goes through each point → code checks → report
 1. **Read.** Code extracts text with locations, and recognises known blank forms so that their own text is neither an answer nor a leftover. Pictures, scans, embedded files, headers, footers, footnotes, comments and tracked changes are read or listed as not read.
 2. **Propose.** For every point, AI looks through the whole set for what is said, including conflicts.
 3. **Check.** Every point has a status, every quote exists where stated, every passage is used, left over or set aside.
-4. **Report.** Marked as an AI-assisted draft.
+4. **Second look.** AI tries to disprove every point called documented. Code lets it lower an answer, never raise one; a conflict needs a new verified quote.
+5. **Report.** Marked as an AI-assisted draft.
 
 **Points:** 79 in `doccheck/points.yaml` (readable: `doccheck/points.md`), covering all 33 lowest-level EDPB sections plus five marked additions [checked by code]. The old list of 55 missed 2.3.d and 3.1, seven of the eight principles, and most of section 4.
 
@@ -55,10 +56,10 @@ A bare "N/A", template text and doubtful ticks are not answers.
 
 ## 4. The report
 
-1. **Coverage:** counts by status, in total and by EDPB section. **No single score:** a set that mentions everything and settles little would look good or hopeless depending on the formula.
-2. **Attention:** contradictions, unclear version, transfers without a basis, anything not read, text aimed at AI.
-3. **Point by point:** status, what is said, quotes.
-4. **Open questions:** one plain list, in EDPB order, not divided by person or role. Written by code from the needs that are not met, one entry per point; whether an answer holds for another version is asked once.
+1. **Attention:** contradictions, unclear version, transfers without a basis, ready-made ticks, anything not read, text aimed at AI.
+2. **What the documents say:** a sentence per answer, with the evidence to open. Points with nothing found are only listed.
+3. **Open questions:** one plain list, in EDPB order, not divided by person or role. Written by code from the needs that are not met, one entry per point; whether an answer holds for another version is asked once.
+4. **Counts** by status and section. They come late, because labels are coarser than the sentences. **No single score:** a set that mentions everything and settles little would look good or hopeless depending on the formula.
 5. **Leftovers:** every passage that no point uses, found by code, and how much of the content found a place in EDPB. A low share is not bad in itself.
 
 One self-contained HTML file. A verdict ("enough to start") is left out for now: it needs agreed rules and stable results. Add it only if readers miss it.
@@ -93,6 +94,7 @@ If results vary more than the limit, show findings without counts.
 - The THL system form gives mostly "partly": "X" says that a requirement is met, not how. This is a limit of the form, and a question to the supplier.
 - First real run (Etävire, one run) [checked]: worked end to end in 91 seconds, all quotes real, same status on 67 of 79 points as the prepared answers, several of which were themselves too strict. One false *documented*: a ticked "no" taken as an answer to *how*. Verified quotes do not prevent this.
 - Second round (`doccheck/trials/NOTES-2.md`) [checked]: the false right of access is gone and ticks carry their question, but AI now leans on ready-made ticks (4 answers rest only on them). Haavakaari: 15 of 17 traps passed, all critical ones; two points wrongly *documented*. AI's sentences are better than its labels. Two of ten documented points were wrong. Section 5 sets no limit for this yet, and should.
+- After that round: answers on ready-made ticks alone are not counted (in the stored Etävire answers, four; partial back from 20 to 16), the second look, sentences first. **The second look has not been run with a real AI.**
 - "Partial" is large because every need must be stated and because much is described only for version 3.6. If real sets look the same, "partial" needs to be divided, for example by showing other-version points separately.
 
 ## 7. Work plan

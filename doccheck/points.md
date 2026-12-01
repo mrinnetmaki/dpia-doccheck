@@ -1,6 +1,6 @@
 # Points for review
 
-Generated from `points.yaml` version 1. 79 points, 144 needs. Draft, not reviewed by a DPIA expert.
+Generated from `points.yaml` version 2. 79 points, 144 needs. Draft, not reviewed by a DPIA expert.
 
 A point is documented when all its needs are stated.
 
@@ -82,7 +82,7 @@ A point is documented when all its needs are stated.
   - How is the data handled, and with which technology?
 - **Scope of the processing**
   - How many data subjects?
-  - How often or for how long?
+  - How often is each person's data collected or used?
   - In which area or organisations?
 - **Context**
   - In which setting or service is it used?

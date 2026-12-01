@@ -14,7 +14,7 @@ MIN_QUOTE = 4
 
 class Check:
     def __init__(self, s, answers):
-        self.s, self.a, self.errors, self.removed = s, answers, [], []
+        self.s, self.a, self.errors, self.removed, self.only_ready = s, answers, [], [], []
         self.text = {d: " ".join(t for _, t in x["blocks"]) for d, x in s["docs"].items()}
         self.cells = {d: dict(map(tuple, x["blocks"])) for d, x in s["docs"].items()}
         self.pics = {p["id"] for x in s["docs"].values() for p in x["pictures"]}
@@ -72,6 +72,17 @@ class Check:
             at = self.text[d].find(q, at + 1)
         return "text of the blank form, not an answer"
 
+    def lower(self, point, k, r, x):
+        """The second look: may lower an answer, never raise it."""
+        to, why = x.get("verdict"), norm(x.get("why") or "")
+        if r["answer"] != "stated" or to not in ("partly", "not stated", "conflicting") or not why: return
+        new = self.evidence(f"{point} need {k}, second look", x.get("evidence"))
+        if to == "conflicting":
+            both = {json.dumps(e, sort_keys=True) for e in r["evidence"] + new}
+            if new and len(both) >= 2: r["evidence"] += [e for e in new if e not in r["evidence"]]
+            else: to = "partly"
+        r.update(answer=to, second=why)
+
     def run(self):
         s, a = self.s, self.a; err = self.errors.append
         # versions described by the documents
@@ -85,6 +96,9 @@ class Check:
             got[p.get("id")] = p
         known = {p["id"] for p in POINTS["points"]}
         for i in got.keys() - known: err(f"unknown point {i}")
+        looks = {}
+        for x in a.get("second_look") or []:
+            if x.get("point") in known and isinstance(x.get("need"), int): looks.setdefault(x["point"], {})[x["need"]] = x
         out = []
         for p in POINTS["points"]:
             g = got.get(p["id"])
@@ -100,12 +114,16 @@ class Check:
                 if ans == "conflicting" and len({json.dumps(e, sort_keys=True) for e in ev}) < 2: changed = "a conflict needs two verified pieces of evidence"
                 if changed: self.removed.append({"where": w, "answer": ans, "why": changed})
                 new = "stated" if ans == "conflicting" and ev else "not stated"
+                if ev and all(e.get("readymade") for e in ev) and ans != "does not arise":
+                    changed, new = "it rests only on ticks that the form is handed out with", "not stated"; self.only_ready.append(f"{p['name']}: {q}")
                 res.append({"need": q, "answer": new if changed else ans, "changed": changed, "say": "" if changed and not ev else norm(n.get("say") or ""), "evidence": ev, "any_version": bool(n.get("any_version"))})
             if not ok: continue
             cond = None
             if "when" in p:
                 cond = g.get("condition", "not stated")
                 if cond == "not met" and not self.evidence(f"{p['id']} condition", g.get("condition_evidence")): self.removed.append({"where": f"{p['id']} condition", "answer": cond, "why": "no verified evidence"}); cond = "not stated"
+            for k, x in looks.get(p["id"], {}).items():
+                if 1 <= k <= len(res): self.lower(p["id"], k, res[k - 1], x)
             # a follow-up cannot "not arise" if the first answer fell
             if res and res[0]["answer"] not in ("stated", "conflicting"):
                 for r in res:
@@ -116,6 +134,7 @@ class Check:
             except ValueError as e: err(str(e)); continue
             out.append({"id": p["id"], "section": p["section"], "name": p["name"], "when": p.get("when"), "status": st, "other_version": other and st == "partial", "needs": res})
         result = {"product": s.get("product"), "version": s.get("version"), "template": POINTS["template"], "points_version": POINTS["version"], "points": out, "errors": self.errors, "removed": self.removed}
+        result["second_look"] = a.get("second_look") is not None
         result["documents"] = {d: {"file": x["file"], "sha256": x["sha256"], "form": x.get("form"), "version": version.get(d), "notes": x["notes"]} for d, x in s["docs"].items()}
         self.attention(result, version); self.leftovers(result)
         return result
@@ -143,7 +162,7 @@ class Check:
     def attention(self, result, version):
         a, P = [], {p["id"]: p for p in result["points"]}
         for p in result["points"]:
-            if p["status"] == "contradictory": a.append({"kind": "Contradiction", "text": p["name"] + ": " + " ".join(n["say"] for n in p["needs"] if n["answer"] == "conflicting" and n["say"]), "point": p["id"]})
+            if p["status"] == "contradictory": a.append({"kind": "Contradiction", "text": p["name"] + ": " + " ".join(x for n in p["needs"] if n["answer"] == "conflicting" for x in (n["say"], n.get("second")) if x), "point": p["id"]})
         vs = {v for v in version.values()}; want = self.s.get("version")
         if not want: a.append({"kind": "Version", "text": "No version was given, so versions were not compared." + (f" The documents describe: {', '.join(sorted(vs))}." if vs else "")})
         else:
@@ -162,6 +181,7 @@ class Check:
                 if not any(norm(e.get("quote") or "") in y["text"] for y in a): a.append({"kind": "Text aimed at AI?", "text": line})
         for d, x in self.s["docs"].items():
             if x.get("readymade"): a.append({"kind": "Ready-made ticks", "text": f"{d} {x['file']}: {len(x['readymade'])} ticks are the same as in the form as it is handed out. They may be answers, or the form's examples left in place."})
+        if self.only_ready: a.append({"kind": "Ready-made ticks", "text": f"{len(self.only_ready)} answers rest only on such ticks and are not counted: " + "; ".join(self.only_ready)})
         seen = {x.get("picture"): x for x in self.a.get("pictures") or []}; nr = []
         for d, x in self.s["docs"].items():
             for p in x["pictures"]:

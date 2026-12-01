@@ -27,8 +27,10 @@ this computer, and stops when its Terminal window is closed. On other systems:
 
 The documents go to the chosen AI service after you confirm it; nothing else leaves
 the computer. Documents, answers and reports are kept, unencrypted, in `data/` (not in git) until you
-delete the check. The AI is asked in four parts; after a stop or failure it continues
-where it was, if nothing has changed. Change the model with `DOCCHECK_MODEL`. The API
+delete the check. The AI is asked in four parts, and then once more to disprove every
+point called documented (the second look). That can lower an answer, never raise it.
+Copy and paste has no second look, and its report says so. After a stop or failure the
+check continues where it was, if nothing has changed. Change the model with `DOCCHECK_MODEL`. The API
 route lets the service use a fallback model if the first one declines; the report
 names the model that answered.
 
@@ -53,8 +55,8 @@ that wrote the documents**: the demonstration shows the report, not accuracy.
 neither an answer nor a leftover. Add one:
 `python forms.py add "Name" blank-file [copy-with-examples]`. A form handed out with
 example content (such as the HUS screening form) needs both: its examples count as
-form text, and ticks equal to its ready-made ticks are pointed out, because they
-cannot be told from real answers.
+form text. Ticks equal to its ready-made ticks cannot be told from real answers: they are
+pointed out, and an answer that rests only on them is not counted.
 
 `demo/clean_hus.py` makes the blank copy: no names, metadata, tracked changes,
 ticks, examples, pictures or intranet link. **What is an example is our reading.**

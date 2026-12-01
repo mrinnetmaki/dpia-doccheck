@@ -67,6 +67,9 @@ B_ = s2["docs"]["D1"]["blocks"]; place = {t: [l for l, u in B_ if u == t] for t 
 g, w = two({"doc": "D1", "quote": "☒ Yes"}); ok("a bare tick is not evidence", not g and w[0] == "a tick without its question", w)
 g, w = two({"doc": "D1", "quote": "☒ Yes ☐ No"}); ok("nor are several bare options", not g and w[0] == "a tick without its question", w)
 g, w = two({"doc": "D1", "tick": place["☒ Yes"][0], "quote": "☒ Yes"}); ok("a tick with its place is, with its question and a mark if ready-made", g and "Question number 1" in g[0]["question"] and g[0]["readymade"], (g, w))
+y_ = {"points": [dict(p) for p in blank_["points"]]}; y_["points"][0] = {"id": "controller", "needs": [{"answer": "stated", "say": "x", "evidence": [{"doc": "D1", "tick": place["☒ Yes"][0], "quote": "☒ Yes"}]}, {"answer": "not stated"}]}; r_ = verify(s2, y_)
+ok("an answer on ready-made ticks alone does not count, and is told", r_["points"][0]["status"] == "not found" and any("rest only on such ticks" in z["text"] for z in r_["attention"]))
+y_["points"][0]["needs"][0]["evidence"].append({"doc": "D1", "quote": "Our own answer."}); ok("with other evidence it counts", verify(s2, y_)["points"][0]["status"] == "partial")
 g, w = two({"doc": "D1", "tick": place["☒ Yes"][2], "quote": "☒ Yes"}); ok("a tick that differs from the form is not marked", g and "Question number 5" in g[0]["question"] and not g[0]["readymade"], (g, w))
 for n_, e_ in (("an unticked option", {"tick": place["☐ No"][0], "quote": "☐ No"}), ("another option", {"tick": place["☒ Yes"][0], "quote": "☒ No"}), ("no such place", {"tick": "paragraph 999", "quote": "☒ Yes"}), ("a place without a tick", {"tick": B_[0][0], "quote": "☒ Yes"})):
     g, w = two({"doc": "D1", **e_}); ok("refused: " + n_, not g and w, (g, w))

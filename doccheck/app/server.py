@@ -55,7 +55,7 @@ class Store:
     def view(self, i):
         c = self.get(i); c["files"] = self.files(i); d = self.dir(i)
         if c["state"] == "done" and (d / "result.json").is_file():
-            r = json.loads((d / "result.json").read_text(encoding="utf-8")); c["counts"] = {s: sum(p["status"] == s for p in r["points"]) for s in COUNTED}; c["removed"], c["not_read"] = len(r["removed"]), len(r["not_read"])
+            r = json.loads((d / "result.json").read_text(encoding="utf-8")); c["counts"] = {s: sum(p["status"] == s for p in r["points"]) for s in COUNTED}; c["removed"], c["not_read"] = len(r["removed"]), len(r["not_read"]); c["attention"] = [{"kind": a["kind"], "text": a["text"]} for a in r["attention"] if a["kind"] in ("Text aimed at AI?", "Contradiction", "Transfer", "Version")]; c["lowered"] = sum(bool(n.get("second")) for p in r["points"] for n in p["needs"])
         return c
     def idle(self, i):
         if self.get(i)["state"] in RUNNING or i in self.active: raise Problem("This check is running.", 409)
@@ -67,14 +67,14 @@ class Store:
         if not self.files(i): raise Problem("Add at least one document first.")
         c = self.get(i); w = d / "work"; shutil.rmtree(w, ignore_errors=True)
         s = build(d / "documents", w, c["product"] or None, c["version"] or None); self.write(d / "set.json", s); return s
-    def finish(self, i, parts):
-        d = self.dir(i); s = json.loads((d / "set.json").read_text(encoding="utf-8")); answers = ai.convert(parts)
+    def finish(self, i, parts, looks=None):
+        d = self.dir(i); s = json.loads((d / "set.json").read_text(encoding="utf-8")); answers = ai.convert(parts, looks)
         for p, why in ai.pictures(s, d / "work")[1]: answers["pictures"] = [x for x in answers["pictures"] if x["picture"] != p]
         r = verify(s, answers); self.write(d / "answers.json", answers); self.write(d / "result.json", r)
         if r["errors"]: raise ai.AIError("The answers could not be used: " + "; ".join(r["errors"][:3]))
         who = self.get(i)["route"]; names = {x["id"]: x["name"] for x in ai.routes()}; log = [json.loads(l) for l in (d / "log.jsonl").read_text().splitlines()] if (d / "log.jsonl").exists() else []
         models = sorted({m for x in log for m in x.get("models", [])})
-        self.write(d / "report.html", report_html(r, None, f"Answers by AI: {names.get(who, 'unknown')}{' (' + ', '.join(models) + ')' if models else ''}. Code has checked that the quotes exist, not that they support the answers."))
+        self.write(d / "report.html", report_html(r, None, f"Answers by AI: {names.get(who, 'unknown')}{' (' + ', '.join(models) + ')' if models else ''}. Code has checked that the quotes exist, not that they support the answers." + ("" if looks is not None else " No second look was made.")))
         self.update(i, state="done", message="", example=False)
     def start(self, i, route):
         if route not in ai.ASK or not next(x["ok"] for x in ai.routes() if x["id"] == route): raise Problem("This way of asking is not available.")
@@ -88,16 +88,20 @@ class Store:
         try:
             s = self.prepare(i); key = json.dumps([route, ai.MODEL, s["product"], s["version"], {k: x["sha256"] for k, x in s["docs"].items()}])
             part = d / "parts.json"; old = json.loads(part.read_text(encoding="utf-8")) if part.exists() else {}
-            done = old.get("parts", []) if old.get("key") == key else []      # continue only if nothing has changed
+            same = old.get("key") == key      # continue only if nothing has changed
+            done, seen = (old.get("parts", []), old.get("looks", [])) if same else ([], [])
             if not done: (d / "log.jsonl").unlink(missing_ok=True)
-            self.update(i, state="asking", step=len(done))
-            def progress(k, n, parts=None):
+            self.update(i, state="asking", step=len(done), steps=len(ai.BATCHES)); kept = {"key": key, "parts": done, "looks": seen}
+            def progress(k, **new):
                 self.update(i, step=k)
-                if parts is not None: self.write(part, {"key": key, "parts": parts})
+                if new: kept.update(new); self.write(part, kept)
             def log(x):
                 with open(d / "log.jsonl", "a", encoding="utf-8") as f: f.write(json.dumps(x) + "\n")
             parts = ai.ask_all(route, s, d / "work", progress, lambda: i in self.cancel, log, done)
-            self.update(i, state="checking"); self.finish(i, parts)
+            first = verify(s, ai.convert(parts)); tasks = ai.look_tasks(s, first)
+            self.update(i, steps=len(ai.BATCHES) + len(tasks), step=len(ai.BATCHES) + len(seen))
+            looks = ai.second_look(route, s, d / "work", tasks, progress, lambda: i in self.cancel, log, seen)
+            self.update(i, state="checking"); self.finish(i, parts, looks)
         except ai.Cancelled: self.update(i, state="failed", message="Stopped. Answers received so far are kept; start again to continue.")
         except (ai.AIError, Problem) as e: self.update(i, state="failed", message=str(e))
         except Exception as e: print("unexpected:", repr(e), file=sys.stderr); self.update(i, state="failed", message=f"Something went wrong ({type(e).__name__}).")

@@ -43,13 +43,16 @@ ok("start without consent is refused", req("POST", base + "/start", {"route": "c
 ok("unknown route is refused", req("POST", base + "/start", {"route": "rm", "agreed": True})[0] == 400)
 ok("not understood bodies are refused", req("POST", base + "/start", b"[1]")[0] == 400 and req("POST", base + "/start", b"{")[0] == 400)
 ok("no report yet", req("GET", f"/report/{C}")[0] == 404)
+def verify_(full, junk):
+    from verify import verify
+    return not verify(json.loads((DATA / C / "set.json").read_text()), ai.convert([full], [junk]))["errors"]
 # --- a stand-in for the AI
 E = lambda t, doc="D1": {"doc": doc, "kind": "quote", "place": "", "text": t}
 GOOD = {"documents": [{"doc": "D1", "version": "2.0", "quote": "Alpha 2.0."}], "pictures": [], "suspicious": [], "conditions": [], "answers": [
     {"point": "controller", "need": 1, "answer": "stated", "say": "Esimerkki Oy <script>", "any_version": False, "evidence": [E("The controller is Esimerkki Oy.")]},
     {"point": "retention-other", "need": 2, "answer": "stated", "say": "", "any_version": False, "evidence": [E("Backups are kept for 99 days.")]}]}
-REAL_CLI = ai.ask_cli; calls, behave = [], {"f": None}
-def fake(c, cancelled, log): calls.append(c); log({"route": "cli", "models": ["stand-in"]}); return behave["f"](len(calls), cancelled)
+REAL_CLI = ai.ask_cli; calls, kinds, behave = [], [], {"f": None}
+def fake(c, cancelled, log, rules=ai.RULES, schema=ai.SCHEMA): calls.append(c); kinds.append("look" if schema is ai.LOOK else "ask"); log({"route": "cli", "models": ["stand-in"]}); return behave["f"](len(calls), cancelled)
 ai.ASK["cli"] = fake; real_routes = ai.routes; ai.routes = lambda: [{**x, "ok": x["id"] != "api"} for x in real_routes()]
 def wait(until=("done", "failed"), n=200):
     for _ in range(n):
@@ -57,7 +60,7 @@ def wait(until=("done", "failed"), n=200):
         if d["state"] in until: return d
         time.sleep(.05)
     return d
-def go(f): calls.clear(); behave["f"] = f; return req("POST", base + "/start", {"route": "cli", "agreed": True})[0]
+def go(f): calls.clear(); kinds.clear(); behave["f"] = f; return req("POST", base + "/start", {"route": "cli", "agreed": True})[0]
 ok("a check runs to the end", go(lambda n, c: GOOD) == 200); d = wait()
 ok("it is ready, in four parts", d["state"] == "done" and len(calls) == 4, d)
 ok("verified answers count, invented quotes do not", d["counts"]["partial"] == 1 and d["removed"] == 2, d)
@@ -73,6 +76,19 @@ def third(n, c):
     return GOOD
 go(third); wait(); go(lambda n, c: GOOD); d = wait(); ok("it continues where it stopped", d["state"] == "done" and len(calls) == 2, len(calls))
 req("PUT", base + "/files/b.txt", b"More text here."); go(lambda n, c: GOOD); d = wait(); ok("changed documents start from the beginning", len(calls) == 4 and d["state"] == "done")
+FULL = {**GOOD, "answers": [GOOD["answers"][0], {"point": "controller", "need": 2, "answer": "stated", "say": "", "any_version": False, "evidence": [E("Alpha 2.0.")]}]}
+LOOKS = {"looks": [{"point": "controller", "need": 2, "verdict": "partly", "why": "Not a contact point.", "evidence": []}]}
+def both(n, c): return LOOKS if kinds[-1] == "look" else FULL
+(DATA / C / "parts.json").unlink(missing_ok=True); go(both); d = wait(); ok("a documented point gets a second look", kinds == ["ask"] * 4 + ["look"] and d["state"] == "done" and d["lowered"] == 1 and d["counts"]["documented"] == 0, (kinds, d.get("counts"), d["message"]))
+ok("the second look gets the documents and only the documented point", "Esimerkki Oy" in json.dumps(calls[-1]) and "controller (Controller)" in json.dumps(calls[-1]) and "dpo-advice" not in json.dumps(calls[-1]))
+def lookfail(n, c):
+    if kinds[-1] == "look": raise ai.AIError("Quota.")
+    return FULL
+(DATA / C / "parts.json").unlink(); go(lookfail); d = wait(); ok("no report without the second look", d["state"] == "failed")
+go(both); d = wait(); ok("only the second look is asked again", kinds == ["look"] and d["state"] == "done", kinds)
+for junk in ({"looks": [1, None, {"point": ["x"], "need": "1"}, {"point": "controller", "need": 1, "verdict": 5, "why": None, "evidence": 3}]}, {"looks": "x"}):
+    try: ok("odd second look does no harm", verify_(FULL, junk))
+    except Exception as e: ok("odd second look does no harm " + repr(e), False)
 def slow(n, cancelled):
     for _ in range(200):
         if cancelled(): raise ai.Cancelled()
