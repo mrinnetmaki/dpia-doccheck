@@ -1,6 +1,6 @@
 # DPIA records: plan for discussion
 
-Status: draft 6, 2026-12-01. Section structure now checked against the official EDPB file. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
+Status: draft 7, 2026-12-01. Phase 0 test material built (`phase0/README.md`); the comparison has not been run. Section structure now checked against the official EDPB file. Nothing is implemented. Replaces the transfer-tool plan (drafts 1–4, see git history).
 
 Labels: **[checked]** = tested or read in the files of `06_työtiedostot`. **[source]** = from a cited page. **[judgement]** = opinion. Effort figures are guesses and exclude expert review.
 

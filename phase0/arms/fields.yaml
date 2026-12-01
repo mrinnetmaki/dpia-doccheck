@@ -1,0 +1,59 @@
+# Draft field list for arm B. Sections follow EDPB v1.0; "X" marks our extensions.
+# owner: supplier = supplier fact, joint = both, controller = controller only.
+# sufficient: what an answer must contain to count as documented.
+fields:
+- {id: ctl.identity, section: "0.1", owner: controller, sufficient: "Controller's name and contact point"}
+- {id: ctl.dpo, section: "0.1", owner: controller, sufficient: "Controller's DPO and contact"}
+- {id: proc.main, section: "0.2", owner: supplier, sufficient: "Main processor, role and tasks"}
+- {id: proc.sub, section: "0.2", owner: supplier, sufficient: "Every subprocessor with task, place and contract status"}
+- {id: proc.contract, section: "2.3.c", owner: joint, sufficient: "Article 28 agreement and evidence of subprocessor agreements"}
+- {id: prod.version, section: "0.3", owner: joint, sufficient: "Product version assessed, matching what is bought"}
+- {id: plan.dates, section: "0.4", owner: controller, sufficient: "Launch date and end or review conditions"}
+- {id: dpia.reasons, section: "0.5", owner: controller, sufficient: "Criteria that apply, decided by the controller"}
+- {id: dpia.scope, section: "0.5", owner: controller, sufficient: "What is included, excluded and why"}
+- {id: data.items, section: "1.1.a", owner: joint, sufficient: "Complete list of data items, special categories marked"}
+- {id: data.subjects, section: "1.1.a", owner: joint, sufficient: "All categories of data subjects, including vulnerable groups"}
+- {id: data.hetu, section: "X", owner: joint, sufficient: "Whether personal identity codes are processed, and the ground"}
+- {id: purpose, section: "1.1.b", owner: controller, sufficient: "Controller's specific purposes, linked to data items"}
+- {id: secondary, section: "1.1.c", owner: controller, sufficient: "Every further use, with compatibility assessment"}
+- {id: scale, section: "1.1.d", owner: controller, sufficient: "Number of data subjects, area and frequency"}
+- {id: transfers, section: "1.1.d", owner: joint, sufficient: "Every country outside the EEA, with transfer basis"}
+- {id: flow, section: "1.2", owner: supplier, sufficient: "Processing phases from collection to deletion"}
+- {id: means, section: "1.3", owner: supplier, sufficient: "Systems and assets for each phase, including analytics"}
+- {id: codes, section: "1.4", owner: joint, sufficient: "Codes of conduct or certifications, validity checked"}
+- {id: legal.basis, section: "2.1.a", owner: controller, sufficient: "Article 6 basis for each purpose"}
+- {id: legal.art9, section: "2.1.b", owner: controller, sufficient: "Article 9 ground for each special category"}
+- {id: minimisation, section: "2.2.a", owner: joint, sufficient: "Need for each data item"}
+- {id: recipients, section: "2.2.a", owner: joint, sufficient: "Recipients of each data item"}
+- {id: ret.photos, section: "2.2.a", owner: joint, sufficient: "Retention period of photographs"}
+- {id: ret.messages, section: "2.2.a", owner: joint, sufficient: "Retention period of messages"}
+- {id: ret.backups, section: "2.2.a", owner: supplier, sufficient: "Retention period of backups"}
+- {id: ret.logs, section: "2.2.a", owner: joint, sufficient: "Retention period of logs"}
+- {id: deletion.end, section: "2.2.a", owner: joint, sufficient: "Return or deletion when the contract ends, with method and time"}
+- {id: quality, section: "2.2.b", owner: joint, sufficient: "Quality requirements and thresholds, or a reasoned exclusion"}
+- {id: ai.accuracy, section: "X", owner: supplier, sufficient: "Accuracy with test conditions and patient groups, for the version bought"}
+- {id: ai.training, section: "X", owner: joint, sufficient: "Whether customer data trains the model, and on what condition"}
+- {id: prin.transparency, section: "2.3.a", owner: controller, sufficient: "How and when data subjects are informed"}
+- {id: rights.access, section: "2.3.b", owner: joint, sufficient: "How access is delivered, and who does it"}
+- {id: rights.portability, section: "2.3.b", owner: joint, sufficient: "Applicability, format and method"}
+- {id: rights.rectification, section: "2.3.b", owner: joint, sufficient: "How corrections are made"}
+- {id: rights.erasure, section: "2.3.b", owner: joint, sufficient: "Process, including backups"}
+- {id: rights.restriction, section: "2.3.b", owner: joint, sufficient: "How processing is restricted"}
+- {id: rights.objection, section: "2.3.b", owner: joint, sufficient: "Applicability and process"}
+- {id: rights.automated, section: "2.3.b", owner: joint, sufficient: "Whether solely automated decisions occur, and safeguards"}
+- {id: sec.auth, section: "2.3.e", owner: supplier, sufficient: "Authentication of patients and professionals"}
+- {id: sec.access, section: "2.3.e", owner: joint, sufficient: "Access restriction model"}
+- {id: sec.encryption, section: "2.3.e", owner: supplier, sufficient: "Encryption in transit and at rest"}
+- {id: sec.logging, section: "2.3.e", owner: supplier, sufficient: "What is logged"}
+- {id: sec.updates, section: "2.3.e", owner: supplier, sufficient: "Update schedule and how update integrity is ensured"}
+- {id: sec.availability, section: "2.3.e", owner: supplier, sufficient: "Availability level and monitoring"}
+- {id: sec.integrity, section: "2.3.e", owner: supplier, sufficient: "How data integrity is verified"}
+- {id: sec.breach, section: "2.3.e", owner: joint, sufficient: "Process and notification time"}
+- {id: sec.training, section: "2.3.e", owner: supplier, sufficient: "Staff training and its frequency"}
+- {id: necessity, section: "3.2", owner: controller, sufficient: "Controller's assessment of effectiveness and less intrusive means"}
+- {id: proportionality, section: "3.3", owner: controller, sufficient: "Controller's weighing of benefits and impacts"}
+- {id: risks, section: "4.1", owner: controller, sufficient: "Controller's own risks and scores"}
+- {id: measures, section: "4.2", owner: controller, sufficient: "A measure and residual risk for every high risk"}
+- {id: dpo.advice, section: "5.1", owner: controller, sufficient: "Advice of the controller's DPO"}
+- {id: ds.views, section: "5.2", owner: controller, sufficient: "Views of data subjects, or why not sought"}
+- {id: decision, section: "6", owner: controller, sufficient: "Controller's decision"}

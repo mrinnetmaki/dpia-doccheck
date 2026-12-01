@@ -3,3 +3,9 @@
 /*
 !/.gitignore
 !/DPIA-tool-plan.md
+!/phase0/
+__pycache__/
+.DS_Store
+~$*
+# Test results may contain anything; add deliberately
+/phase0/results/
