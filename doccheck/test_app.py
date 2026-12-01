@@ -118,6 +118,10 @@ ok("Claude app: a long question", cli("good", size=3_000_000) == GOOD and len(js
 ok("Claude app: sign-in problem is explained", "claude auth login" in str(cli("auth")))
 ok("Claude app: other problems are passed on", "usage limit" in str(cli("quota")))
 ok("Claude app: no answer", "gave no answer" in str(cli("nothing")) and "it broke" in str(cli("crash")))
+for v, fine in (("2.1.133 (Claude Code)", False), ("2.1.280 (Claude Code)", True), ("2.2.0", True), ("3.0.1", True), ("unknown", True)):
+    (DATA.parent / "old").write_text(f"#!/bin/sh\necho '{v}'\n"); (DATA.parent / "old").chmod(0o755); ai.claude_cli = lambda: str(DATA.parent / "old")
+    r_ = real_routes()[0]; ok(f"Claude app: version {v}", r_["ok"] == fine and (fine or "claude update" in r_["why"]), r_)
+ai.claude_cli = lambda: None; ok("Claude app: not installed", "not found" in real_routes()[0]["why"]); ai.claude_cli = lambda: str(FAKE)
 t0 = time.time(); ok("Claude app: can be stopped", isinstance(cli("slow", lambda: True), ai.Cancelled) and time.time() - t0 < 5)
 del os.environ["ANTHROPIC_API_KEY"]
 # --- copy and paste

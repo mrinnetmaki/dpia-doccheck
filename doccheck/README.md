@@ -21,7 +21,7 @@ this computer, and stops when its Terminal window is closed. On other systems:
 
 | Who answers | Needs |
 |---|---|
-| Claude, signed in on this computer | The `claude` command, signed in: `claude auth login` |
+| Claude, signed in on this computer | The `claude` command, signed in (`claude auth login`) and new enough for the model (`claude update`) |
 | Anthropic API | `ANTHROPIC_API_KEY` set before starting, and `requirements-api.txt` installed in `.venv` |
 | Another AI service | Nothing: copy the prompt, paste the answer. Pictures are not included |
 

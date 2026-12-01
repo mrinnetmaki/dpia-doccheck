@@ -148,11 +148,23 @@ def convert(parts):
 def claude_cli():
     return shutil.which("claude") or next((str(p) for p in (Path.home() / ".local/bin/claude", Path("/opt/homebrew/bin/claude"), Path("/usr/local/bin/claude")) if p.exists()), None)
 
+NEEDS = {"claude-opus-5-5": (2, 1, 280)}   # as reported by the service on 1 December 2026
+def cli_problem():
+    """Why the claude command cannot be used, or an empty text."""
+    exe = claude_cli()
+    if not exe: return "The claude command was not found."
+    try: m = re.search(r"(\d+)\.(\d+)\.(\d+)", subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=15).stdout)
+    except (OSError, subprocess.TimeoutExpired): return "The claude command does not start."
+    need = NEEDS.get(MODEL)
+    if m and need and tuple(map(int, m.groups())) < need: return f"The claude command is version {m.group(0)}; {MODEL} needs {'.'.join(map(str, need))} or newer. In Terminal: claude update"
+    return ""
+
 def routes():
+    problem = cli_problem()
     try: import anthropic; sdk = True
     except ImportError: sdk = False
     key = any(os.environ.get(k) for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE")) or (Path.home() / ".config/anthropic").is_dir()
-    return [{"id": "cli", "name": "Claude, signed in on this computer", "where": "Anthropic, with the account of the Claude app", "ok": bool(claude_cli()), "why": "" if claude_cli() else "The claude command was not found."},
+    return [{"id": "cli", "name": "Claude, signed in on this computer", "where": "Anthropic, with the account of the Claude app", "ok": not problem, "why": problem},
             {"id": "api", "name": "Anthropic API", "where": "Anthropic, with the API key of this computer", "ok": sdk and key, "why": "" if sdk and key else "Set ANTHROPIC_API_KEY before starting the app." if not key else "Install the package anthropic."},
             {"id": "paste", "name": "Another AI service, by copy and paste", "where": "the service where you paste the prompt", "ok": True, "why": ""}]
 
