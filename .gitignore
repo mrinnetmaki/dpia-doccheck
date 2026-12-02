@@ -9,6 +9,7 @@
 !/templates/
 !/documents/
 !README.md
+!demo.mp4
 /doccheck/out/
 /doccheck/data/
 /doccheck/.venv/

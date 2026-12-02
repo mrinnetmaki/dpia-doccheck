@@ -71,3 +71,7 @@ dokumentaatiota toimittavat tahot ovat tietoisia sen käytöstä.
 ## Käytetyt AI-avusteiset kehitysvälineet
 
 Claude Code. Siirrettävyys eri agenttien välillä testattu myös ChatGPT:n kanssa.
+
+## Demo
+
+Katso video `demo.mp4`.
