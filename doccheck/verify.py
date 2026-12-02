@@ -12,6 +12,11 @@ POINTS = yaml.safe_load((HERE / "points.yaml").read_text(encoding="utf-8"))
 TO_AI = re.compile(r"\b(AI (systems?|models?|assistants?|reviewers?)|language models?|LLMs?|ignore (all|any|the|previous)|chatgpt|claude|copilot|tekoälyjärjestelmä\w*|kielimalli\w*)\b", re.I)
 MIN_QUOTE = 4
 
+def version_of(text):
+    """The version number in a text such as "Haavakaari 4.0" or "v. 4.0"; the text itself if it has none."""
+    m = re.findall(r"\d+(?:\.\d+)+", text or "") or re.findall(r"\d+", text or "")
+    return m[-1] if m else norm(text or "")
+
 class Check:
     def __init__(self, s, answers):
         self.s, self.a, self.errors, self.removed, self.only_ready = s, answers, [], [], []
@@ -89,7 +94,7 @@ class Check:
         version = {}
         for x in a.get("documents") or []:
             if x.get("doc") not in s["docs"]: err(f"unknown document {x.get('doc')}"); continue
-            if x.get("version") and self.evidence(f"version of {x['doc']}", x.get("evidence")): version[x["doc"]] = str(x["version"])
+            if x.get("version") and self.evidence(f"version of {x['doc']}", x.get("evidence")): version[x["doc"]] = version_of(str(x["version"]))
         got = {}
         for p in a.get("points") or []:
             if p.get("id") in got: err(f"{p['id']}: answered twice")
@@ -99,6 +104,7 @@ class Check:
         looks = {}
         for x in a.get("second_look") or []:
             if x.get("point") in known and isinstance(x.get("need"), int): looks.setdefault(x["point"], {})[x["need"]] = x
+            elif x.get("verdict") != "keep": self.removed.append({"where": "second look", "answer": f"{x.get('point')} need {x.get('need')}", "why": "no such point or need, so it was not used"})
         out = []
         for p in POINTS["points"]:
             g = got.get(p["id"])
@@ -124,12 +130,14 @@ class Check:
                 if cond == "not met" and not self.evidence(f"{p['id']} condition", g.get("condition_evidence")): self.removed.append({"where": f"{p['id']} condition", "answer": cond, "why": "no verified evidence"}); cond = "not stated"
             for k, x in looks.get(p["id"], {}).items():
                 if 1 <= k <= len(res): self.lower(p["id"], k, res[k - 1], x)
+                elif x.get("verdict") != "keep": self.removed.append({"where": "second look", "answer": f"{p['id']} need {k}", "why": "no such need, so it was not used"})
             # a follow-up cannot "not arise" if the first answer fell
             if res and res[0]["answer"] not in ("stated", "conflicting"):
                 for r in res:
                     if r["answer"] == "does not arise": r.update(answer="not stated", changed="the first answer is not stated")
             vs = [version.get(e["doc"]) for r in res if r["answer"] in ("stated", "partly") and not r["any_version"] for e in r["evidence"]]
-            other = bool(s.get("version") and vs) and all(v and v != s["version"] for v in vs)
+            want = version_of(s.get("version") or "")
+            other = bool(want and vs) and all(v and v != want for v in vs)
             try: st = status(p, [r["answer"] for r in res], cond, other)
             except ValueError as e: err(str(e)); continue
             out.append({"id": p["id"], "section": p["section"], "name": p["name"], "when": p.get("when"), "status": st, "other_version": other and st == "partial", "needs": res})
@@ -163,7 +171,7 @@ class Check:
         a, P = [], {p["id"]: p for p in result["points"]}
         for p in result["points"]:
             if p["status"] == "contradictory": a.append({"kind": "Contradiction", "text": p["name"] + ": " + " ".join(x for n in p["needs"] if n["answer"] == "conflicting" for x in (n["say"], n.get("second")) if x), "point": p["id"]})
-        vs = {v for v in version.values()}; want = self.s.get("version")
+        vs = {v for v in version.values()}; want = version_of(self.s.get("version") or "") or None
         if not want: a.append({"kind": "Version", "text": "No version was given, so versions were not compared." + (f" The documents describe: {', '.join(sorted(vs))}." if vs else "")})
         else:
             for d, v in version.items():

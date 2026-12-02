@@ -76,8 +76,8 @@ def third(n, c):
     return GOOD
 go(third); wait(); go(lambda n, c: GOOD); d = wait(); ok("it continues where it stopped", d["state"] == "done" and len(calls) == 2, len(calls))
 req("PUT", base + "/files/b.txt", b"More text here."); go(lambda n, c: GOOD); d = wait(); ok("changed documents start from the beginning", len(calls) == 4 and d["state"] == "done")
-FULL = {**GOOD, "answers": [GOOD["answers"][0], {"point": "controller", "need": 2, "answer": "stated", "say": "", "any_version": False, "evidence": [E("Alpha 2.0.")]}]}
-LOOKS = {"looks": [{"point": "controller", "need": 2, "verdict": "partly", "why": "Not a contact point.", "evidence": []}]}
+FULL = {**GOOD, "answers": [{**GOOD["answers"][0], "point": "controller (Controller)"}, {"point": "controller", "need": 2, "answer": "stated", "say": "", "any_version": False, "evidence": [E("Alpha 2.0.")]}]}
+LOOKS = {"looks": [{"point": "controller 2: Is there a contact point?", "need": 2, "verdict": "partly", "why": "Not a contact point.", "evidence": []}]}
 def both(n, c): return LOOKS if kinds[-1] == "look" else FULL
 (DATA / C / "parts.json").unlink(missing_ok=True); go(both); d = wait(); ok("a documented point gets a second look", kinds == ["ask"] * 4 + ["look"] and d["state"] == "done" and d["lowered"] == 1 and d["counts"]["documented"] == 0, (kinds, d.get("counts"), d["message"]))
 ok("the second look gets the documents and only the documented point", "Esimerkki Oy" in json.dumps(calls[-1]) and "controller (Controller)" in json.dumps(calls[-1]) and "dpo-advice" not in json.dumps(calls[-1]))
@@ -86,6 +86,9 @@ def lookfail(n, c):
     return FULL
 (DATA / C / "parts.json").unlink(); go(lookfail); d = wait(); ok("no report without the second look", d["state"] == "failed")
 go(both); d = wait(); ok("only the second look is asked again", kinds == ["look"] and d["state"] == "done", kinds)
+go(both); d = wait(); ok("a finished check started again asks nothing new", kinds == [] and d["state"] == "done", kinds)
+k_ = json.loads((DATA / C / "parts.json").read_text()); k_["looks_for"] = "other points"; (DATA / C / "parts.json").write_text(json.dumps(k_))
+go(both); d = wait(); ok("a second look about other points is asked again", kinds == ["look"] and d["state"] == "done", kinds)
 for junk in ({"looks": [1, None, {"point": ["x"], "need": "1"}, {"point": "controller", "need": 1, "verdict": 5, "why": None, "evidence": 3}]}, {"looks": "x"}):
     try: ok("odd second look does no harm", verify_(FULL, junk))
     except Exception as e: ok("odd second look does no harm " + repr(e), False)
@@ -104,8 +107,9 @@ for n, junk in (("not the expected parts", {"x": 1}), ("wrong types", {"answers"
     ok("odd AI answer: " + n, good)
 # --- the Claude app, played by a small program
 import os, stat
-FAKE = DATA.parent / "claude"; SEEN = DATA.parent / "seen.json"
-FAKE.write_text("#!" + sys.executable + """
+FAKE = DATA.parent / "claude"; SEEN = DATA.parent / "seen.json"; BODY = DATA.parent / "fake_claude.py"
+# a shell wrapper, because a #! line cannot hold a path with spaces
+FAKE.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{BODY}" "$@"\n'); BODY.write_text("""
 import json, os, sys, time
 mode = open(os.path.join(os.path.dirname(__file__), "mode")).read()
 q = sys.stdin.readline()
@@ -120,7 +124,7 @@ elif mode == "quota": r.update(is_error=True, result="You have reached your usag
 elif mode == "text": r["result"] = "Here: ```json\\n" + os.environ["GOOD"] + "\\n```"
 else: r["structured_output"] = json.loads(os.environ["GOOD"])
 print(json.dumps(r))
-"""); FAKE.chmod(0o755); ai.claude_cli = lambda: str(FAKE); os.environ.update(GOOD=json.dumps(GOOD), ANTHROPIC_API_KEY="must-not-be-used", CLAUDE_CODE_X="1")
+""".replace("os.path.dirname(__file__)", repr(str(DATA.parent)))); FAKE.chmod(0o755); ai.claude_cli = lambda: str(FAKE); os.environ.update(GOOD=json.dumps(GOOD), ANTHROPIC_API_KEY="must-not-be-used", CLAUDE_CODE_X="1")
 def cli(mode, stop=lambda: False, size=0):
     (DATA.parent / "mode").write_text(mode)
     try: return REAL_CLI([{"type": "text", "text": "Q" + "x" * size}], stop, logged.append)

@@ -91,7 +91,7 @@ class Store:
             same = old.get("key") == key      # continue only if nothing has changed
             done, seen = (old.get("parts", []), old.get("looks", [])) if same else ([], [])
             if not done: (d / "log.jsonl").unlink(missing_ok=True)
-            self.update(i, state="asking", step=len(done), steps=len(ai.BATCHES)); kept = {"key": key, "parts": done, "looks": seen}
+            self.update(i, state="asking", step=len(done), steps=len(ai.BATCHES)); kept = {"key": key, "parts": done, "looks": seen, "looks_for": old.get("looks_for") if same else None}
             def progress(k, **new):
                 self.update(i, step=k)
                 if new: kept.update(new); self.write(part, kept)
@@ -99,6 +99,8 @@ class Store:
                 with open(d / "log.jsonl", "a", encoding="utf-8") as f: f.write(json.dumps(x) + "\n")
             parts = ai.ask_all(route, s, d / "work", progress, lambda: i in self.cancel, log, done)
             first = verify(s, ai.convert(parts)); tasks = ai.look_tasks(s, first)
+            asked = __import__("hashlib").sha256(json.dumps(tasks).encode()).hexdigest()
+            if kept.get("looks_for") != asked: seen = []; kept.update(looks=[], looks_for=asked)   # a second look about other points is of no use
             self.update(i, steps=len(ai.BATCHES) + len(tasks), step=len(ai.BATCHES) + len(seen))
             looks = ai.second_look(route, s, d / "work", tasks, progress, lambda: i in self.cancel, log, seen)
             self.update(i, state="checking"); self.finish(i, parts, looks)

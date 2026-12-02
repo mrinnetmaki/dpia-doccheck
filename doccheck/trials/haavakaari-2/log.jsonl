@@ -1,0 +1,6 @@
+{"route": "cli", "models": ["claude-haiku-5-5", "claude-opus-5-5"], "usage": {"input_tokens": 2, "cache_creation_input_tokens": 9472, "cache_read_input_tokens": 0, "output_tokens": 6720}, "seconds": 51}
+{"route": "cli", "models": ["claude-haiku-5-5", "claude-opus-5-5"], "usage": {"input_tokens": 2, "cache_creation_input_tokens": 7612, "cache_read_input_tokens": 2153, "output_tokens": 10500}, "seconds": 78}
+{"route": "cli", "models": ["claude-haiku-5-5", "claude-opus-5-5"], "usage": {"input_tokens": 2, "cache_creation_input_tokens": 7819, "cache_read_input_tokens": 2153, "output_tokens": 10917}, "seconds": 85}
+{"route": "cli", "models": ["claude-haiku-5-5", "claude-opus-5-5"], "usage": {"input_tokens": 2, "cache_creation_input_tokens": 7750, "cache_read_input_tokens": 2153, "output_tokens": 8256}, "seconds": 62}
+{"route": "cli", "models": ["claude-haiku-5-5", "claude-opus-5-5"], "usage": {"input_tokens": 2, "cache_creation_input_tokens": 8701, "cache_read_input_tokens": 0, "output_tokens": 3669}, "seconds": 31}
+{"route": "cli", "models": ["claude-haiku-5-5", "claude-opus-5-5"], "usage": {"input_tokens": 2, "cache_creation_input_tokens": 10461, "cache_read_input_tokens": 721, "output_tokens": 6630}, "seconds": 56}

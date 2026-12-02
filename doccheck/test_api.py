@@ -5,6 +5,8 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent / "app"), str(Path(__file__).resolve().parent)]
 os.environ.update(ANTHROPIC_API_KEY="test-key-not-real")
 import ai
+try: import anthropic
+except ImportError: print("SKIPPED: the package anthropic is not installed (requirements-api.txt)."); sys.exit(0)
 GOOD = {"documents": [], "pictures": [], "suspicious": [], "conditions": [], "answers": []}; mode, seen = {}, {}
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
