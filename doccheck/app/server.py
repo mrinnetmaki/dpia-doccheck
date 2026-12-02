@@ -131,7 +131,7 @@ class Store:
                 s = self.prepare(i); ready = answers.build(f.__name__, POINTS["points"]); r = verify(s, ready)
                 if r["errors"] or r["removed"]: raise Problem("The examples do not match this version.")
                 self.write(d / "answers.json", ready); self.write(d / "result.json", r); self.write(d / "report.html", report_html(r, None, NOTICE)); self.update(i, state="done", example=True)
-            except StopIteration: shutil.rmtree(d); raise Problem("The examples need the blank forms in the folder above the tool.")
+            except StopIteration: shutil.rmtree(d); raise Problem("The examples need the blank forms in the templates folder next to the tool.")
             except BaseException: shutil.rmtree(d, ignore_errors=True); raise
 
 def handler(store, token, port):

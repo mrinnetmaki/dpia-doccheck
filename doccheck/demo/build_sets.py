@@ -4,7 +4,7 @@ import shutil, sys
 from pathlib import Path
 import docx
 import clean_hus, fill
-HERE = Path(__file__).resolve().parent; FORMS = HERE.parent.parent; OUT = None
+HERE = Path(__file__).resolve().parent; WORK = HERE.parent.parent; FORMS = WORK / "templates"; OUT = None
 form = lambda pattern: next(p for p in sorted(FORMS.glob(pattern)) if not p.name.startswith("~$"))
 
 def folder(name):
@@ -124,7 +124,7 @@ def tuikku(d):
 
 def haavakaari(d):
     """Contradictory: the mixed pack from phase 0."""
-    for f in sorted((FORMS / "phase0/pack").glob("0[1-5]_*")): shutil.copy(f, d / f.name)
+    for f in sorted((WORK / "phase0/pack").glob("0[1-5]_*")): shutil.copy(f, d / f.name)
 
 SETS = [askelpolku, muistikello, laakepolku, haavakaari, kuntokirja, etavire, tuikku]
 if __name__ == "__main__":
