@@ -8,6 +8,7 @@
 !/doccheck/
 !/templates/
 !/documents/
+!README.md
 /doccheck/out/
 /doccheck/data/
 /doccheck/.venv/
