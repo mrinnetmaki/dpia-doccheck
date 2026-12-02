@@ -41,7 +41,7 @@ Result: 1 documented, 53 partial, 10 contradictory, 1 described elsewhere, 13 no
 
 ## Cost
 
-Four questions and the second look: about 36 000 output tokens, 5–6 minutes. The discarded first
+Four questions and the second look: about 43 000 output tokens, 5.5 minutes of answering. The discarded first
 look added 3 700. Two-thirds of the time goes to the first four questions.
 
 ## What it means
