@@ -6,6 +6,8 @@
 !/phase0/
 !/dpia/
 !/doccheck/
+!/templates/
+!/documents/
 /doccheck/out/
 /doccheck/data/
 /doccheck/.venv/
